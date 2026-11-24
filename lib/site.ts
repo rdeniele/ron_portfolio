@@ -507,6 +507,32 @@ export const works: Work[] = [
 
   // video editing
   {
+    title: "still here - higgsfield talent contest",
+    category: "video editing",
+    description:
+      "still here, a short animated film i made for the higgsfield talent contest.",
+    image: "https://i.ytimg.com/vi/oyucquso8hY/hqdefault.jpg",
+    links: [
+      {
+        label: "watch",
+        href: "https://youtu.be/oyucquso8hY",
+      },
+    ],
+  },
+  {
+    title: "glass skeleton - ai explainer",
+    category: "video editing",
+    description:
+      "short-form explainer starring an ai-generated glass-body character whose skeleton shows through, cut with bold word-by-word captions.",
+    image: "/works/video/glass-skeleton.webp",
+    links: [
+      {
+        label: "watch",
+        href: "https://drive.google.com/file/d/1iQ7lCwKsWPkpJQF4dF35IiOx828l6waI/view?usp=sharing",
+      },
+    ],
+  },
+  {
     title: "ronddpixels - my tiktok",
     category: "video editing",
     description:
@@ -738,6 +764,16 @@ export const works: Work[] = [
   },
 
   // digital art
+  {
+    title: "glass skeleton character - ai image generation",
+    category: "digital art",
+    description:
+      "ai-generated character model for a short-form explainer series: a translucent glass body with the full skeleton visible, shown plain and in a lab coat.",
+    images: [
+      "/works/graphics/glass-skeleton/glass-body.webp",
+      "/works/graphics/glass-skeleton/lab-coat.webp",
+    ],
+  },
   {
     title: "copyup ai carousel",
     category: "digital art",
