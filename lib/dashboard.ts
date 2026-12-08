@@ -1,4 +1,5 @@
 import { blogPosts } from "@/lib/blog";
+import { products } from "@/lib/shop";
 import {
   experience,
   services,
@@ -14,7 +15,8 @@ export type PanelId =
   | "career"
   | "skills"
   | "contact"
-  | "blog";
+  | "blog"
+  | "shop";
 
 export type Panel = {
   id: PanelId;
@@ -179,6 +181,14 @@ const basePanels: Panel[] = [
     meta: `${blogPosts.length} posts`,
     span: { col: 4, row: 1 },
   },
+  {
+    id: "shop",
+    index: "08",
+    label: "shop",
+    blurb: "guides and prompt packs i sell, from what i actually make.",
+    meta: `${products.length} ${products.length === 1 ? "product" : "products"}`,
+    span: { col: 4, row: 1 },
+  },
 ];
 
 export function panelsById(panels: Panel[]) {
@@ -201,5 +211,6 @@ export const defaultOrder: PanelId[] = [
   "skills",
   "contact",
   "blog",
+  "shop",
 ];
 

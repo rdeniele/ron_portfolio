@@ -28,6 +28,7 @@ import BlogCard from "@/components/dashboard/cards/BlogCard";
 import CareerCard from "@/components/dashboard/cards/CareerCard";
 import ContactCard from "@/components/dashboard/cards/ContactCard";
 import ServicesCard from "@/components/dashboard/cards/ServicesCard";
+import ShopCard from "@/components/dashboard/cards/ShopCard";
 import SkillsCard from "@/components/dashboard/cards/SkillsCard";
 import WorksCard from "@/components/dashboard/cards/WorksCard";
 import AboutModal from "@/components/dashboard/modals/AboutModal";
@@ -35,6 +36,7 @@ import BlogModal from "@/components/dashboard/modals/BlogModal";
 import CareerModal from "@/components/dashboard/modals/CareerModal";
 import ContactModal from "@/components/dashboard/modals/ContactModal";
 import ServicesModal from "@/components/dashboard/modals/ServicesModal";
+import ShopModal from "@/components/dashboard/modals/ShopModal";
 import SkillsModal from "@/components/dashboard/modals/SkillsModal";
 import WorksModal from "@/components/dashboard/modals/WorksModal";
 import ForgeWelcome, { subscribeWelcome, welcomeSnapshot, welcomeServerSnapshot } from "@/components/dashboard/ForgeWelcome";
@@ -64,6 +66,7 @@ const cardsFor = (
   skills: <SkillsCard />,
   contact: <ContactCard />,
   blog: <BlogCard />,
+  shop: <ShopCard />,
 });
 
 const modalsFor = (
@@ -83,6 +86,7 @@ const modalsFor = (
   skills: { node: <SkillsModal />, size: "lg" },
   contact: { node: <ContactModal />, size: "md" },
   blog: { node: <BlogModal />, size: "lg" },
+  shop: { node: <ShopModal />, size: "lg" },
 });
 
 export default function PortfolioDashboard({

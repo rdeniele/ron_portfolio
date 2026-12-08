@@ -99,7 +99,7 @@
 @keyframes forge-spark-rise { 0% { transform:translate(0,0); opacity:0; } 18% { opacity:.7; } 100% { transform:translate(7px,-65px); opacity:0; } }
 body:has([role="dialog"]) .forge-effects *, body:has([role="dialog"]) .forge-impact, body:has([role="dialog"]) .forge-mascot-idle, body:has([role="dialog"]) .forge-mascot-idle img { animation-play-state:paused; }
 .forge-dock { display:flex; justify-content:center; flex-shrink:0; align-items:stretch; gap:12px; padding:12px 24px 5px; z-index:10; border-top:3px solid #c99750; background:linear-gradient(#68472e,#41291c); box-shadow:0 -5px 20px #28170f55; }
-.forge-dock .bento-card { display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; width:126px; height:100px; min-height:0; padding:4px 10px 8px; border:1px solid #b48b55; border-radius:15px; outline:1px solid #deba7e55; outline-offset:-5px; background:linear-gradient(135deg,#fff0cf,#e8ca94); color:#4b2e1b; box-shadow:inset 0 1px #fff8e3,0 4px 9px #1e120b55; overflow:visible; cursor:pointer; touch-action:none; transition:transform 180ms ease-out,border-color 180ms ease-out; container-type:normal; }
+.forge-dock .bento-card { display:flex; flex-direction:column; align-items:center; justify-content:center; position:relative; width:min(126px, calc((100vw - 132px) / 8)); height:100px; min-height:0; padding:4px 10px 8px; border:1px solid #b48b55; border-radius:15px; outline:1px solid #deba7e55; outline-offset:-5px; background:linear-gradient(135deg,#fff0cf,#e8ca94); color:#4b2e1b; box-shadow:inset 0 1px #fff8e3,0 4px 9px #1e120b55; overflow:visible; cursor:pointer; touch-action:none; transition:transform 180ms ease-out,border-color 180ms ease-out; container-type:normal; }
 .forge-dock .bento-card:hover { transform:translateY(-5px); border-color:#ffdda0; box-shadow:inset 0 1px #fff8e3,0 8px 15px #21120866; }
 .forge-dock .bento-card:active { transform:scale(.97); }
 .forge-dock .bento-card[data-focused] { border-color:#fff3c6; outline-color:#916128; }
@@ -159,7 +159,7 @@ body .thumb-duotone::before, body .thumb-duotone::after { display:none; }
   .forge-brand p { font-size:25px; }
   .forge-brand > svg { width:36px; height:36px; }
   .forge-dock { gap:8px; padding:10px 14px 4px; }
-  .forge-dock .bento-card { width:calc((100vw - 76px) / 7); height:92px; padding:5px; }
+  .forge-dock .bento-card { width:calc((100vw - 84px) / 8); height:92px; padding:5px; }
   .forge-item { width:50px;height:43px; }
   .forge-slot-label { font-size:16px; }
   .forge-slot-meta { font-size:8px; }
@@ -199,8 +199,6 @@ body .thumb-duotone::before, body .thumb-duotone::after { display:none; }
   .forge-greeting-actions button { min-height:40px; padding:7px 10px; font-size:12px; }
   .forge-dock { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:7px; padding:12px 12px 5px; }
   .forge-dock .bento-card { width:auto; height:82px; padding:3px 2px 6px; border-radius:12px; }
-  .forge-dock .bento-card:last-child { grid-column:span 2 !important; flex-direction:row; gap:8px; }
-  .forge-dock .bento-card:last-child .forge-slot-meta { position:absolute; bottom:10px; right:15px; }
   .forge-slot-label { font-size:16px; }
   .forge-slot-meta { font-size:8px; }
   .forge-item { width:45px;height:39px; }
