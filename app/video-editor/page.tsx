@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
-import PortfolioDashboard from "@/components/dashboard/PortfolioDashboard";
-import { disciplineById } from "@/lib/dashboard";
+import PersonaRoot from "@/components/persona/PersonaRoot";
+import VideoPersona from "@/components/persona/video/VideoPersona";
+import { videoFonts } from "@/lib/fonts";
+import { personaMeta } from "@/lib/personas";
 
-const discipline = disciplineById["video-editor"];
+const meta = personaMeta.video;
 
 export const metadata: Metadata = {
-  title: discipline.title,
-  description: discipline.description,
-  alternates: { canonical: discipline.path },
+  title: meta.title,
+  description: meta.description,
+  alternates: { canonical: meta.path },
 };
 
 export default function Page() {
-  return <PortfolioDashboard discipline={discipline} />;
+  return (
+    <PersonaRoot persona="video" fonts={videoFonts}>
+      <VideoPersona />
+    </PersonaRoot>
+  );
 }

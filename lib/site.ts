@@ -4,7 +4,7 @@ export const siteConfig = {
   name: "ron deniele d. paragoso",
   alternateName: "ronddpixels",
   initials: "rdp",
-  title: "ron deniele d. paragoso, digital marketer, web developer & designer",
+  title: "ron deniele d. paragoso, digital marketer, web & app developer",
   description:
     "portfolio of ron deniele d. paragoso, digital marketing specialist and content creator, web developer and designer, video editor, and digital artist. explore projects, services, and creative work.",
   email: "work.rparagoso@gmail.com",
@@ -28,6 +28,11 @@ export const siteConfig = {
     "creative web developer",
     "web design",
     "web designer",
+    "app developer",
+    "mobile app developer",
+    "android app developer",
+    "windows app developer",
+    "desktop app developer",
     "frontend developer",
     "full-stack marketer",
     "ui ux designer",
@@ -61,6 +66,7 @@ export const siteConfig = {
 export type WorkCategory =
   | "digital marketing and content creation"
   | "web development & design"
+  | "game development"
   | "video editing"
   | "digital art";
 
@@ -200,6 +206,22 @@ export const works: Work[] = [
     ],
     links: [
       { label: "view code", href: "https://github.com/rdeniele/AnimeDelta" },
+    ],
+  },
+  {
+    title: "otter lane",
+    category: "web development & design",
+    role: "app developer",
+    description:
+      "a group-ride app for cyclists and bike clubs in bacolod city, with runs as a second sport. riders host or join rides filtered by sport, time, and pace, chat with each ride's group, share live location during the ride, and add friends and groups. ollie the otter, the app's mascot, cheers you on. in development, built solo.",
+    image: "/works/web development and design/otter-lane-home.webp",
+    technologies: [
+      "expo",
+      "react native",
+      "typescript",
+      "supabase",
+      "prisma",
+      "react native maps",
     ],
   },
   {
@@ -503,6 +525,20 @@ export const works: Work[] = [
     category: "web development & design",
     description: "website design for thoughts.",
     image: "/works/web development and design/thoughts.png",
+  },
+
+  // game development
+  {
+    title: "habal-habal simulator",
+    category: "game development",
+    role: "game developer",
+    description:
+      "low-poly 3d motorcycle-taxi simulator for pc, set in bacolod city. take bookings on sakay, a fictional rider app, follow the gps to each passenger, ride smoothly for a good rating, and get home before the day ends. there is a story mode with driving school and a license, a motor shop to buy, rent, or repair, daily needs, and passenger dialogue in hiligaynon.",
+    images: [
+      "/works/game development/habal-habal-city.webp",
+      "/works/game development/habal-habal-nanay.webp",
+    ],
+    technologies: ["godot 4", "gdscript", "windows"],
   },
 
   // video editing
@@ -927,7 +963,7 @@ export const experience: Experience[] = [
         period: "jan 2026 - mar 2026",
         bullets: [
           "built and optimized responsive web applications and landing pages, translating figma and canva designs into high-quality ui with strong ux consistency across devices.",
-          "developed 5+ responsive websites from figma and canva designs, contributing to a 30–40% improvement in engagement.",
+          "developed 5+ responsive websites from figma and canva designs, contributing to a 30-40% improvement in engagement.",
         ],
       },
       {

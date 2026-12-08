@@ -50,7 +50,8 @@ One merged point of view for this repo, built from several pasted skills (Emil K
 ## Stack notes (this repo, check before assuming otherwise)
 
 - Next.js 16 here is **not** the Next.js in most training data - read the docs under `node_modules/next/dist/docs/` before using an unfamiliar API (already required by [AGENTS.md](../../../AGENTS.md)).
-- React 19, Tailwind CSS v4, no shadcn/ui, no framer-motion/motion, no @phosphor-icons/react, no sonner installed as of this writing - write plain Tailwind + CSS transitions/animations unless a library is deliberately added first. Verify with `package.json` before assuming any of these exist.
+- React 19, Tailwind CSS v4, `motion` and `@phosphor-icons/react` installed (Phosphor is the only icon set; no hand-drawn SVG icons). No shadcn/ui or sonner. Verify with `package.json` before assuming anything else exists.
+- The site is four personas sharing one token system; read [DESIGN.md](../../../DESIGN.md) before touching any page.
 - Lint is `npm run lint` (ESLint via `eslint-config-next`) - there is no backend and no `developer-cli` in this repo.
 
 ## Definition of done

@@ -1,7 +1,7 @@
 import { redirect } from "next/navigation";
-import { defaultDiscipline } from "@/lib/dashboard";
+import { defaultPath } from "@/lib/personas";
 
 /** the site opens on the web page; the other crafts live at their own routes */
 export default function Home() {
-  redirect(defaultDiscipline.path);
+  redirect(defaultPath);
 }

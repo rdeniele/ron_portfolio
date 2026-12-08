@@ -1,15 +1,21 @@
 import type { Metadata } from "next";
-import PortfolioDashboard from "@/components/dashboard/PortfolioDashboard";
-import { disciplineById } from "@/lib/dashboard";
+import PersonaRoot from "@/components/persona/PersonaRoot";
+import WebPersona from "@/components/persona/web/WebPersona";
+import { webFonts } from "@/lib/fonts";
+import { personaMeta } from "@/lib/personas";
 
-const discipline = disciplineById["web"];
+const meta = personaMeta.web;
 
 export const metadata: Metadata = {
-  title: discipline.title,
-  description: discipline.description,
-  alternates: { canonical: discipline.path },
+  title: meta.title,
+  description: meta.description,
+  alternates: { canonical: meta.path },
 };
 
 export default function Page() {
-  return <PortfolioDashboard discipline={discipline} />;
+  return (
+    <PersonaRoot persona="web" fonts={webFonts}>
+      <WebPersona />
+    </PersonaRoot>
+  );
 }

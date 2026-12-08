@@ -1,26 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Nunito, Baloo_2, JetBrains_Mono } from "next/font/google";
+import { webFonts } from "@/lib/fonts";
 import { siteConfig } from "@/lib/site";
 import "./globals.css";
-import "./forge.css";
-
-const instrumentSans = Nunito({
-  variable: "--font-instrument-sans",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const instrumentSerif = Baloo_2({
-  variable: "--font-instrument-serif",
-  subsets: ["latin"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  display: "swap",
-});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -64,12 +45,11 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f7f6f3" },
-    { media: "(prefers-color-scheme: dark)", color: "#121110" },
+    { media: "(prefers-color-scheme: light)", color: "#f2f3f5" },
+    { media: "(prefers-color-scheme: dark)", color: "#0d0f13" },
   ],
   width: "device-width",
   initialScale: 1,
-  // the dashboard is a fixed single screen - let it use the full dynamic viewport
   viewportFit: "cover",
 };
 
@@ -83,13 +63,11 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" className={webFonts} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInit }} />
       </head>
-      <body
-        className={`${instrumentSans.variable} ${instrumentSerif.variable} ${jetbrainsMono.variable} font-sans antialiased`}
-      >
+      <body className="font-sans antialiased">
         {children}
       </body>
     </html>
