@@ -801,6 +801,16 @@ export const works: Work[] = [
 
   // digital art
   {
+    title: "pulse cola can label",
+    category: "digital art",
+    description:
+      "packaging design for pulse cola, a concept sports soda with vitamin b complex for athletes 18 to 35: a wraparound can label and a three view can mockup.",
+    images: [
+      "/works/graphics/pulse-cola/can-mockup.webp",
+      "/works/graphics/pulse-cola/label.webp",
+    ],
+  },
+  {
     title: "glass skeleton character - ai image generation",
     category: "digital art",
     description:
