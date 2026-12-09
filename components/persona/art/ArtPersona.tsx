@@ -14,17 +14,12 @@ const pieces = personaWorks.art;
 const primaries = ["var(--accent)", "var(--blue)", "var(--yellow)"];
 
 /**
- * Hang plan, so every wall is full with no empty cells for 14 pieces:
- * phone, 2 columns: the lead and the third piece span both (2 + 2 + 12 = 16 cells, 8 rows).
- * tablet, 3 x 5: the lead takes two cells (2 + 13 = 15).
- * desktop, 6 x 3: lead 2 x 2, one double, twelve singles (4 + 2 + 12 = 18).
+ * Hang plan, so every wall is full with no empty cells for 15 pieces:
+ * phone, 2 columns: the lead spans both (2 + 14 = 16 cells, 8 rows).
+ * tablet, 3 x 5: fifteen singles (15).
+ * desktop, 6 x 3: lead 2 x 2, fourteen singles (4 + 14 = 18).
  */
-const hang = (i: number) =>
-  i === 0
-    ? "col-span-2 lg:row-span-2"
-    : i === 2
-      ? "col-span-2 md:col-span-1 lg:col-span-2"
-      : "";
+const hang = (i: number) => (i === 0 ? "col-span-2 md:col-span-1 lg:col-span-2 lg:row-span-2" : "");
 
 const links: PanelId[] = ["about", "skills", "career", "services", "blog", "shop"];
 

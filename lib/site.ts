@@ -801,6 +801,18 @@ export const works: Work[] = [
 
   // digital art
   {
+    title: "vi+cola can design",
+    category: "digital art",
+    description:
+      "packaging design for vi+cola, a concept cola with vitamin b complex: a wraparound can label, a three view can mockup, and two splash renders. made while studying color psychology, typefaces, the psychology of shapes, and visual hierarchy.",
+    images: [
+      "/works/graphics/vi-cola/splash.webp",
+      "/works/graphics/vi-cola/splash-teal.webp",
+      "/works/graphics/vi-cola/can-mockup.webp",
+      "/works/graphics/vi-cola/label.webp",
+    ],
+  },
+  {
     title: "pulse cola can label",
     category: "digital art",
     description:

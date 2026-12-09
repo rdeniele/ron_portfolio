@@ -179,8 +179,10 @@ export default function WorksPanel({
                 className={`grid h-full gap-px bg-line ${
                   selected.images.length > 6
                     ? "scroll-area grid-cols-3 content-start sm:grid-cols-4"
-                    : selected.images.length > 2
-                      ? "grid-cols-3 grid-rows-2"
+                    : selected.images.length === 4
+                      ? "grid-cols-2 grid-rows-2"
+                      : selected.images.length > 2
+                        ? "grid-cols-3 grid-rows-2"
                       : "grid-cols-2"
                 }`}
               >
