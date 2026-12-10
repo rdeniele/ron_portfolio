@@ -801,11 +801,11 @@ export const works: Work[] = [
 
   // digital art
   {
-    title: "vi+cola christmas poster",
+    title: "vi+cola new year poster",
     category: "digital art",
     description:
-      "holiday poster for vi+cola: a three can gift box of the flavor line under a red sunburst, with the headline say yes to one more toast and a 20% off badge. made for the vitmas campaign.",
-    image: "/works/graphics/vi-cola-christmas/poster.webp",
+      "new year poster for vi+cola: a three can gift box of the flavor line under red spotlights and fireworks, with the headline taste the new beginnings and a 20% off badge.",
+    image: "/works/graphics/vi-cola-new-year/poster.webp",
   },
   {
     title: "vi+cola glow poster",
