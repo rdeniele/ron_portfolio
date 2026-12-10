@@ -808,6 +808,27 @@ export const works: Work[] = [
     image: "/works/graphics/vi-cola-christmas/poster.webp",
   },
   {
+    title: "vi+cola glow poster",
+    category: "digital art",
+    description:
+      "poster for the vi+cola glow flavor, enriched with collagen: a pink poster with the headline taste the glow in every sip, a can splashing out of a cola wave, and the flavor's benefit list.",
+    image: "/works/graphics/vi-cola-posters/glow.webp",
+  },
+  {
+    title: "vi+cola recovery poster",
+    category: "digital art",
+    description:
+      "poster for the vi+cola recovery flavor, enriched with magnesium glycinate: a teal poster with the headline taste the recovery in every sip and the line recharge your day.",
+    image: "/works/graphics/vi-cola-posters/recovery.webp",
+  },
+  {
+    title: "vi+cola strength poster",
+    category: "digital art",
+    description:
+      "poster for the vi+cola strength flavor, enriched with b-complex vitamins and electrolytes: a charcoal poster with the headline taste the vitality in every sip and the line unleash your power.",
+    image: "/works/graphics/vi-cola-posters/strength.webp",
+  },
+  {
     title: "vi+cola flavor line",
     category: "digital art",
     description:
