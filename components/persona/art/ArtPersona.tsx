@@ -14,12 +14,13 @@ const pieces = personaWorks.art;
 const primaries = ["var(--accent)", "var(--blue)", "var(--yellow)"];
 
 /**
- * Hang plan, so every wall is full with no empty cells for 15 pieces:
- * phone, 2 columns: the lead spans both (2 + 14 = 16 cells, 8 rows).
- * tablet, 3 x 5: fifteen singles (15).
- * desktop, 6 x 3: lead 2 x 2, fourteen singles (4 + 14 = 18).
+ * Hang plan, so every wall is full with no empty cells for 16 pieces. Pieces 0 and 2 are doubles,
+ * the other fourteen are singles, so every grid takes 18 cells (2 + 2 + 14):
+ * phone, 2 columns: 9 rows.
+ * tablet, 3 columns: 6 rows.
+ * desktop, 6 columns: 3 rows.
  */
-const hang = (i: number) => (i === 0 ? "col-span-2 md:col-span-1 lg:col-span-2 lg:row-span-2" : "");
+const hang = (i: number) => (i === 0 || i === 2 ? "col-span-2 md:col-span-2 lg:col-span-2" : "");
 
 const links: PanelId[] = ["about", "skills", "career", "services", "blog", "shop"];
 
@@ -137,7 +138,7 @@ export default function ArtPersona() {
               <ArrowUpRight size={14} aria-hidden="true" />
             </button>
           </div>
-          <ul className="grid min-h-0 flex-1 auto-rows-[9.5rem] grid-cols-2 gap-3 [grid-auto-flow:dense] md:auto-rows-auto md:grid-cols-3 md:grid-rows-5 lg:grid-cols-6 lg:grid-rows-3">
+          <ul className="grid min-h-0 flex-1 auto-rows-[9.5rem] grid-cols-2 gap-3 [grid-auto-flow:dense] md:auto-rows-auto md:grid-cols-3 md:grid-rows-6 lg:grid-cols-6 lg:grid-rows-3">
             {pieces.map((work, i) => {
               const src = thumbOf(work);
               return (

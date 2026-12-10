@@ -801,6 +801,18 @@ export const works: Work[] = [
 
   // digital art
   {
+    title: "vi+cola flavor line",
+    category: "digital art",
+    description:
+      "packaging design for the vi+cola flavor line: strength, recovery, and glow. each flavor gets its own wraparound can label on the same black base, with its own accent color and one benefit icon: magnesium glycinate for recovery, collagen for glow. shown as three wraps and a three can mockup of the full line.",
+    images: [
+      "/works/graphics/vi-cola-flavors/mockup.webp",
+      "/works/graphics/vi-cola-flavors/strength.webp",
+      "/works/graphics/vi-cola-flavors/recovery.webp",
+      "/works/graphics/vi-cola-flavors/glow.webp",
+    ],
+  },
+  {
     title: "vi+cola can design",
     category: "digital art",
     description:
