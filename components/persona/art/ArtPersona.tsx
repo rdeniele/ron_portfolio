@@ -14,13 +14,13 @@ const pieces = personaWorks.art;
 const primaries = ["var(--accent)", "var(--blue)", "var(--yellow)"];
 
 /**
- * Hang plan, so every wall is full with no empty cells for 16 pieces. Pieces 0 and 2 are doubles,
- * the other fourteen are singles, so every grid takes 18 cells (2 + 2 + 14):
+ * Hang plan, so every wall is full with no empty cells for 17 pieces. The lead is the only double,
+ * the other sixteen are singles, so every grid takes 18 cells (2 + 16):
  * phone, 2 columns: 9 rows.
  * tablet, 3 columns: 6 rows.
  * desktop, 6 columns: 3 rows.
  */
-const hang = (i: number) => (i === 0 || i === 2 ? "col-span-2 md:col-span-2 lg:col-span-2" : "");
+const hang = (i: number) => (i === 0 ? "col-span-2 md:col-span-2 lg:col-span-2" : "");
 
 const links: PanelId[] = ["about", "skills", "career", "services", "blog", "shop"];
 
