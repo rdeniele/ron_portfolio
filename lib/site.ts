@@ -808,6 +808,16 @@ export const works: Work[] = [
     image: "/works/graphics/vi-cola-new-year/poster.webp",
   },
   {
+    title: "vi+cola logo",
+    category: "digital art",
+    description:
+      "logo for vi+cola, a concept cola with vitamin b complex: the wordmark with a yellow plus sign and an orange cola, shown horizontal and as a vertical version for the can.",
+    images: [
+      "/works/graphics/vi-cola-logo/horizontal.webp",
+      "/works/graphics/vi-cola-logo/vertical.webp",
+    ],
+  },
+  {
     title: "vi+cola glow poster",
     category: "digital art",
     description:
