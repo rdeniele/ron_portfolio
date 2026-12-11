@@ -147,6 +147,13 @@ export const works: Work[] = [
       { label: "read the story", href: "/blog/how-i-built-tambay" },
     ],
   },
+  webProject(
+    "vi+cola store",
+    "storefront for vi+cola, a concept cola with b-complex vitamins and electrolytes and no caffeine. a shakeable can hero over a fizzing cola wave, scroll-driven sections for the strength, recovery, and glow flavors, an athletes section, and a fridge cart for ordering 12-packs.",
+    "live-vicola-store",
+    "https://vitcola-store.vercel.app",
+    [...STATIC_SITE, "gsap", "lenis", "vercel"],
+  ),
   {
     title: "wisker",
     category: "web development & design",
