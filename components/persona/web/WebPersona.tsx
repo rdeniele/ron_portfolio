@@ -1,10 +1,14 @@
 "use client";
 
 import {
+  ArrowDown,
   ArrowRight,
+  ArrowUp,
   ArrowUpRight,
   Briefcase,
   GameController,
+  Globe,
+  Info,
   NotePencil,
   Stack,
   Storefront,
@@ -13,9 +17,11 @@ import {
 } from "@phosphor-icons/react";
 import Image from "next/image";
 import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { usePanels } from "@/components/persona/PanelProvider";
 import ThemeToggle from "@/components/persona/ThemeToggle";
-import { useCountUp } from "@/components/persona/motion";
+import { TitleCard, thumbOf } from "@/components/persona/media";
+import { useReducedMotion } from "@/components/persona/motion";
 import { postsByDate } from "@/components/persona/panels/BlogPanel";
 import {
   counts,
@@ -27,14 +33,17 @@ import {
   type PanelId,
   type Platform,
 } from "@/lib/personas";
-
-const platformLabel: Record<Platform, string> = { web: "web", mobile: "android", desktop: "desktop" };
 import { products } from "@/lib/shop";
 import { identity, services } from "@/lib/site";
 
+const platformLabel: Record<Platform, string> = { web: "web", mobile: "android", desktop: "desktop" };
+
 const webWorks = personaWorks.web;
 
-/** the six technologies that show up most across the web work */
+/** the feed: featured work first, then every other project */
+const feed = [...webFeatured, ...webWorks.filter((w) => !webFeatured.includes(w))];
+
+/** the technologies that show up most across the web work */
 const topStack = Object.entries(
   webWorks
     .flatMap((w) => w.technologies ?? [])
@@ -42,7 +51,7 @@ const topStack = Object.entries(
     .reduce<Record<string, number>>((acc, t) => ({ ...acc, [t]: (acc[t] ?? 0) + 1 }), {}),
 )
   .sort((a, b) => b[1] - a[1])
-  .slice(0, 6)
+  .slice(0, 3)
   .map(([t]) => t);
 
 export function DisciplineNav({ active, className = "" }: { active: string; className?: string }) {
@@ -67,58 +76,201 @@ export function DisciplineNav({ active, className = "" }: { active: string; clas
   );
 }
 
-function Tile({
+/** one row of the profile's link list */
+function ProfileLink({
   panel,
   icon: Icon,
-  children,
+  hint,
 }: {
   panel: PanelId;
   icon: React.ElementType;
-  children: React.ReactNode;
+  hint: string;
 }) {
   const { openPanel, name } = usePanels();
   return (
-    <button
-      type="button"
-      onClick={() => openPanel(panel)}
-      className="press group flex min-h-24 min-w-0 flex-col justify-between gap-3 rounded-lg border border-line bg-surface p-4 text-left hover:border-line-strong"
-    >
-      <span className="flex w-full items-center justify-between text-muted">
-        <span className="flex items-center gap-2 text-fine font-medium text-ink">
-          <Icon size={18} aria-hidden="true" className="text-accent" />
-          {name(panel)}
-        </span>
+    <li>
+      <button
+        type="button"
+        onClick={() => openPanel(panel)}
+        className="press group flex min-h-12 w-full items-center gap-3 rounded-md px-2 text-left hover:bg-sunk"
+      >
+        <Icon size={18} aria-hidden="true" className="shrink-0 text-accent" />
+        <span className="shrink-0 text-fine font-medium text-ink">{name(panel)}</span>
+        <span className="min-w-0 flex-1 truncate text-right text-micro text-faint">{hint}</span>
         <ArrowUpRight
           size={16}
           aria-hidden="true"
-          className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          className="shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
         />
-      </span>
-      <span className="block min-w-0">{children}</span>
-    </button>
+      </button>
+    </li>
   );
 }
 
-function Stat({ value, label }: { value: number; label: string }) {
-  const n = useCountUp(value);
+const pad = (n: number) => String(n).padStart(2, "0");
+
+/** every project as a full height post: scroll, swipe, or arrow through them */
+function ProjectFeed() {
+  const { openPanel } = usePanels();
+  const reduced = useReducedMotion();
+  const list = useRef<HTMLUListElement>(null);
+  const [at, setAt] = useState(0);
+
+  // the post that fills most of the feed is the current one
+  useEffect(() => {
+    const root = list.current;
+    if (!root) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) setAt(Number((e.target as HTMLElement).dataset.i));
+        }
+      },
+      { root, threshold: 0.6 },
+    );
+    root.querySelectorAll("[data-i]").forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
+
+  const go = useCallback(
+    (i: number) => {
+      const root = list.current;
+      const target = root?.children[Math.max(0, Math.min(feed.length - 1, i))] as HTMLElement | undefined;
+      if (root && target) root.scrollTo({ top: target.offsetTop, behavior: reduced ? "auto" : "smooth" });
+    },
+    [reduced],
+  );
+
+  const arrow =
+    "press grid h-10 w-10 place-items-center rounded-md border border-line bg-surface text-ink hover:border-line-strong disabled:pointer-events-none disabled:opacity-40";
+
   return (
-    <div>
-      <dt className="sr-only">{label}</dt>
-      <dd>
-        <span className="block font-mono text-title font-medium tabular-nums text-ink" aria-label={String(value)}>
-          {n}
-        </span>
-        <span className="mt-1 block text-micro leading-snug text-faint">{label}</span>
-      </dd>
-    </div>
+    <section aria-labelledby="web-work" className="flex h-[82svh] min-h-0 flex-col gap-3 md:col-span-7 md:h-auto lg:col-span-8">
+      <div className="flex items-center justify-between gap-3">
+        <h2 id="web-work" className="flex items-baseline gap-3 text-body font-semibold text-ink">
+          Projects
+          <span className="font-mono text-micro font-normal tabular-nums text-faint" aria-live="polite">
+            {pad(at + 1)} / {feed.length}
+          </span>
+        </h2>
+        <div className="flex items-center gap-2">
+          <span className="hidden font-mono text-micro text-faint lg:block">scroll for more</span>
+          <button type="button" onClick={() => go(at - 1)} disabled={at === 0} aria-label="previous project" className={arrow}>
+            <ArrowUp size={16} aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            onClick={() => go(at + 1)}
+            disabled={at === feed.length - 1}
+            aria-label="next project"
+            className={arrow}
+          >
+            <ArrowDown size={16} aria-hidden="true" />
+          </button>
+        </div>
+      </div>
+
+      <ul
+        ref={list}
+        tabIndex={0}
+        aria-label={`all ${feed.length} projects, use the arrow keys to move between them`}
+        onKeyDown={(e) => {
+          if (e.target !== e.currentTarget) return;
+          const step = { ArrowDown: 1, PageDown: 1, j: 1, ArrowUp: -1, PageUp: -1, k: -1 }[e.key];
+          if (!step) return;
+          e.preventDefault();
+          go(at + step);
+        }}
+        className="relative min-h-0 flex-1 snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-lg [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
+        {feed.map((work, i) => {
+          const thumb = thumbOf(work);
+          const platforms = platformsOfWork(work).map((p) => platformLabel[p]).join(" + ");
+          return (
+            <li key={work.title} data-i={i} className="h-full snap-start snap-always pb-3 last:pb-0">
+              <article className="relative h-full overflow-hidden rounded-lg border border-line bg-sunk">
+                {thumb ? (
+                  <Image
+                    src={thumb}
+                    alt=""
+                    fill
+                    sizes="(max-width: 768px) 94vw, 62vw"
+                    className={`object-cover object-top ${work.blurImage ? "scale-105 blur-md" : ""}`}
+                    priority={i === 0}
+                  />
+                ) : (
+                  <TitleCard title={work.title} />
+                )}
+
+                {/* a scrim so the caption reads over any screenshot */}
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-3/4 bg-linear-to-t from-black/95 via-black/75 to-transparent"
+                />
+
+                <div className="absolute inset-x-0 bottom-0 flex items-end gap-4 p-4 text-white sm:p-6">
+                  <div className="min-w-0 flex-1">
+                    <p className="font-mono text-micro uppercase tracking-wide text-white/70">{platforms}</p>
+                    <h3 className="mt-1 text-[clamp(1.25rem,1rem+1.2vw,2rem)] font-semibold capitalize leading-tight tracking-[-0.02em]">
+                      {work.title}
+                    </h3>
+                    <p className="mt-2 line-clamp-2 max-w-[60ch] text-fine leading-relaxed text-white/80">
+                      {work.description}
+                    </p>
+                    {work.technologies && (
+                      <ul aria-label="built with" className="mt-3 flex flex-wrap gap-1.5">
+                        {work.technologies.slice(0, 5).map((t) => (
+                          <li
+                            key={t}
+                            className="rounded-sm border border-white/25 bg-black/30 px-1.5 py-0.5 font-mono text-micro text-white/85"
+                          >
+                            {t}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+
+                  {/* the action rail */}
+                  <div className="flex shrink-0 flex-col items-center gap-3">
+                    <button
+                      type="button"
+                      onClick={() => openPanel("works", { work: work.title })}
+                      aria-label={`${work.title} details`}
+                      className="press group flex flex-col items-center gap-1"
+                    >
+                      <span className="grid h-12 w-12 place-items-center rounded-full bg-white/15 backdrop-blur-sm transition-colors group-hover:bg-white/25">
+                        <Info size={22} aria-hidden="true" />
+                      </span>
+                      <span className="text-micro text-white/80">details</span>
+                    </button>
+                    {work.liveUrl && (
+                      <a
+                        href={work.liveUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`visit ${work.title}`}
+                        className="press group flex flex-col items-center gap-1"
+                      >
+                        <span className="grid h-12 w-12 place-items-center rounded-full bg-accent text-on-accent transition-colors group-hover:bg-accent-ink">
+                          <Globe size={22} aria-hidden="true" />
+                        </span>
+                        <span className="text-micro text-white/80">visit</span>
+                      </a>
+                    )}
+                  </div>
+                </div>
+              </article>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }
-
-const rise = (i: number) => ({ "--i": i }) as React.CSSProperties;
 
 export default function WebPersona() {
   const { openPanel } = usePanels();
-  const [lead, ...rest] = webFeatured;
   const latestPost = postsByDate[0];
 
   return (
@@ -143,12 +295,11 @@ export default function WebPersona() {
         </div>
       </header>
 
-      <main className="grid flex-1 gap-3 p-3 md:min-h-0 md:grid-cols-12 md:grid-rows-[minmax(0,1fr)_auto] md:p-4 lg:gap-4 lg:p-6">
-        {/* intro */}
+      <main className="grid flex-1 gap-3 p-3 md:min-h-0 md:grid-cols-12 md:p-4 lg:gap-4 lg:p-6">
+        {/* profile: who i am, then everything else one click away */}
         <section
           aria-labelledby="web-intro"
-          style={rise(0)}
-          className="rise flex flex-col justify-between gap-5 rounded-lg border border-line bg-surface p-5 md:col-span-5 md:min-h-0 lg:col-span-4 lg:p-7 [@media(max-height:760px)]:lg:p-5"
+          className="rise scroll-area flex flex-col gap-5 rounded-lg border border-line bg-surface p-5 md:col-span-5 md:min-h-0 lg:col-span-4 lg:p-7 [@media(max-height:760px)]:lg:p-5"
         >
           <div>
             <div className="flex items-center gap-3">
@@ -162,14 +313,14 @@ export default function WebPersona() {
             </div>
             <h1
               id="web-intro"
-              className="mt-5 text-[clamp(1.5rem,min(3vh,2.4vw)+0.75rem,2.6rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink"
+              className="mt-5 text-[clamp(1.4rem,min(2.6vh,2.1vw)+0.7rem,2.3rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink"
             >
               I design and build websites, mobile apps, and Windows apps.
             </h1>
-            <p className="mt-4 max-w-[42ch] text-body leading-relaxed text-muted">
+            <p className="mt-3 max-w-[42ch] text-body leading-relaxed text-muted [@media(max-height:760px)]:md:hidden">
               Sites and web apps for brands, plus Android and desktop apps like Tambay, Alphadron, and BetaCode.
             </p>
-            <div className="mt-6 flex flex-wrap gap-2 [@media(max-height:760px)]:mt-4">
+            <div className="mt-5 flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => openPanel("contact")}
@@ -189,102 +340,22 @@ export default function WebPersona() {
             </div>
           </div>
 
-          <dl className="grid grid-cols-3 gap-3 border-t border-line pt-4 [@media(max-height:760px)]:hidden">
-            {(
-              [
-                [webWorks.length, "projects"],
-                [counts.companies, "companies"],
-                [336, "Tambay signups in 3 days"],
-              ] as const
-            ).map(([value, label]) => (
-              <Stat key={label} value={value} label={label} />
-            ))}
-          </dl>
+          <nav aria-label="more about ron" className="mt-auto border-t border-line pt-3">
+            <ul className="-mx-2 flex flex-col">
+              <ProfileLink
+                panel="career"
+                icon={Briefcase}
+                hint={`${latestRole.company}, ${counts.companies} companies`}
+              />
+              <ProfileLink panel="skills" icon={Stack} hint={topStack.join(", ")} />
+              <ProfileLink panel="services" icon={Wrench} hint={`${services.length} services`} />
+              <ProfileLink panel="blog" icon={NotePencil} hint={latestPost.shortTitle ?? latestPost.title} />
+              <ProfileLink panel="shop" icon={Storefront} hint={`${products[0].name}, ${products[0].price}`} />
+            </ul>
+          </nav>
         </section>
 
-        {/* selected work */}
-        <section aria-labelledby="web-work" className="flex min-h-0 flex-col gap-3 md:col-span-7 lg:col-span-8">
-          <div className="flex items-center justify-between gap-3">
-            <h2 id="web-work" className="text-body font-semibold text-ink">
-              Selected work
-            </h2>
-            <button
-              type="button"
-              onClick={() => openPanel("works")}
-              className="press inline-flex min-h-10 items-center gap-2 rounded-md border border-line bg-surface px-3.5 text-fine text-ink hover:border-line-strong"
-            >
-              All {webWorks.length} projects
-              <ArrowRight size={16} aria-hidden="true" />
-            </button>
-          </div>
-          <ul className="grid min-h-0 flex-1 grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-2">
-            {[lead, ...rest].map((work, i) => (
-              <li key={work.title} style={rise(i + 1)} className={`rise ${i === 0 ? "col-span-2 md:row-span-2" : ""}`}>
-                <button
-                  type="button"
-                  onClick={() => openPanel("works", { work: work.title })}
-                  className="w-lift group relative flex h-full min-h-40 w-full flex-col overflow-hidden rounded-lg border border-line bg-surface text-left hover:border-line-strong"
-                >
-                  <span className="relative block min-h-0 flex-1 overflow-hidden bg-sunk">
-                    <Image
-                      src={work.image!}
-                      alt=""
-                      fill
-                      sizes={i === 0 ? "(max-width: 768px) 92vw, 33vw" : "(max-width: 768px) 46vw, 17vw"}
-                      className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                      priority={i === 0}
-                    />
-                    <span className="w-hint absolute right-2 bottom-2 inline-flex items-center gap-1 rounded-sm bg-ink/85 px-2 py-1 font-mono text-micro text-paper backdrop-blur-sm">
-                      view project
-                      <ArrowRight size={12} aria-hidden="true" />
-                    </span>
-                  </span>
-                  <span className="flex items-center justify-between gap-2 border-t border-line px-3 py-2.5">
-                    <span className="min-w-0">
-                      <span className="block truncate text-fine font-semibold capitalize text-ink">{work.title}</span>
-                      <span className="block truncate font-mono text-micro text-faint">
-                        {[platformsOfWork(work).map((p) => platformLabel[p]).join(" + "), ...(work.technologies ?? []).slice(0, i === 0 ? 3 : 1)].join(", ")}
-                      </span>
-                    </span>
-                    <ArrowUpRight size={16} aria-hidden="true" className="shrink-0 text-muted transition-colors group-hover:text-accent" />
-                  </span>
-                </button>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        {/* everything else, one click away */}
-        <section aria-label="more about ron" style={rise(6)} className="rise grid grid-cols-2 gap-3 md:col-span-12 md:grid-cols-5">
-          <Tile panel="career" icon={Briefcase}>
-            <span className="block truncate text-fine text-ink">{latestRole.title}</span>
-            <span className="block truncate text-micro text-faint">
-              {latestRole.company}, {counts.companies} companies in total
-            </span>
-          </Tile>
-          <Tile panel="skills" icon={Stack}>
-            <span className="flex gap-1 overflow-hidden">
-              {topStack.slice(0, 4).map((t) => (
-                <span key={t} className="shrink-0 rounded-sm border border-line px-1.5 py-0.5 font-mono text-micro text-muted">
-                  {t}
-                </span>
-              ))}
-            </span>
-          </Tile>
-          <Tile panel="services" icon={Wrench}>
-            <span className="block truncate text-fine text-ink">Sites, apps, and APIs</span>
-            <span className="block truncate text-micro text-faint">{services.length} services</span>
-          </Tile>
-          <Tile panel="blog" icon={NotePencil}>
-            <span className="line-clamp-2 text-fine leading-snug text-ink">
-              {latestPost.shortTitle ?? latestPost.title}
-            </span>
-          </Tile>
-          <Tile panel="shop" icon={Storefront}>
-            <span className="block truncate text-fine text-ink">{products[0].name}</span>
-            <span className="block text-micro text-faint">{products[0].price}</span>
-          </Tile>
-        </section>
+        <ProjectFeed />
       </main>
     </div>
   );

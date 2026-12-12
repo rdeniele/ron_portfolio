@@ -1058,7 +1058,7 @@ export const experience: Experience[] = [
     roles: [
       {
         title: "front-end and ai developer",
-        period: "jun 2025",
+        period: "jun 2025 - feb 2026",
         type: "full-time",
         bullets: [
           "developed and maintained responsive front-end interfaces for ai-powered saas platforms using next.js and tailwind css, as part of a 3-person front-end team within a 6-developer team.",
