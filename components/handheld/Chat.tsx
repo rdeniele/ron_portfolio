@@ -6,12 +6,31 @@ type Line = { role: "user" | "assistant"; content: string };
 export type ChatInput = "up" | "down" | "left" | "right" | "a" | "start";
 export type ChatHandle = { press: (button: ChatInput) => void };
 
-const SUGGESTIONS = [
+/** questions worth asking, the kind a recruiter or client would; the first four open the chat */
+const QUESTIONS = [
   "what does ron build?",
   "what ai work has he done?",
   "is he open to work?",
   "what's his stack?",
+  "what's his best project?",
+  "where has he worked?",
+  "what video work has he done?",
+  "what design work has he done?",
+  "what services does he offer?",
+  "how does he work with clients?",
+  "what's his story?",
+  "how do i contact him?",
 ];
+const SUGGESTIONS = QUESTIONS.slice(0, 4);
+
+/** three questions not asked yet, turning through the list as the chat goes on */
+function nextQuestions(log: Line[]): string[] {
+  const asked = new Set(log.filter((l) => l.role === "user").map((l) => l.content.trim().toLowerCase()));
+  const rest = QUESTIONS.filter((q) => !asked.has(q));
+  if (!rest.length) return [];
+  const start = (asked.size * 3) % rest.length;
+  return [...rest.slice(start), ...rest.slice(0, start)].slice(0, 3);
+}
 
 const KEY = "hh-chat";
 /** the site writes without long dashes, and so does its chat */
@@ -129,12 +148,28 @@ export default function Chat({ ref, art }: { ref?: Ref<ChatHandle>; art?: ReactN
             </ul>
           </>
         ) : (
-          log.map((line, i) => (
-            <p key={i} className={`hh-chat-line is-${line.role}`}>
-              <b>{line.role === "user" ? "you" : "ai"}</b>
-              {line.content || (busy && i === log.length - 1 ? <span className="hh-chat-dots" aria-label="thinking">...</span> : null)}
-            </p>
-          ))
+          <>
+            {log.map((line, i) => (
+              <p key={i} className={`hh-chat-line is-${line.role}`}>
+                <b>{line.role === "user" ? "you" : "ai"}</b>
+                {line.content || (busy && i === log.length - 1 ? <span className="hh-chat-dots" aria-label="thinking">...</span> : null)}
+              </p>
+            ))}
+            {!busy && nextQuestions(log).length > 0 && (
+              <div className="hh-chat-next">
+                <p className="hh-chat-next-label">try asking</p>
+                <ul className="hh-chat-picks">
+                  {nextQuestions(log).map((q) => (
+                    <li key={q}>
+                      <button type="button" onClick={() => ask(q)}>
+                        <span className="hh-cursor" aria-hidden="true">{"\u25B6"}</span>{q}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </>
         )}
       </div>
       <form className={`hh-chat-form${log.length === 0 && pick === SUGGESTIONS.length ? " is-on" : ""}`} onSubmit={submit}>

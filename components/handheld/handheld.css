@@ -981,3 +981,8 @@
   font: 2.8cqw/1 var(--f-pixel); text-transform: uppercase; cursor: pointer;
 }
 .hh-chat-form :disabled { opacity: .55; cursor: default; }
+.hh-chat-next { display: grid; gap: 4px; padding-top: 8px; border-top: 3px dotted var(--s2); }
+.hh-chat-next-label { font: 9px/1.4 var(--f-pixel); text-transform: uppercase; opacity: .7; }
+.hh-chat-next .hh-chat-picks button:hover,
+.hh-chat-next .hh-chat-picks button:focus-visible { background: var(--s1); color: var(--s4); outline: none; }
+.hh-chat-picks button:hover { background: var(--s1); color: var(--s4); }
