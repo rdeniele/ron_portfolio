@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore, type CSSProperties, type ReactNode } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
 import {
@@ -14,6 +14,7 @@ import {
   FolderOpen,
   Handshake,
   Joystick,
+  Sparkle,
   MagnifyingGlassMinus,
   MagnifyingGlassPlus,
   PaintBrush,
@@ -26,6 +27,7 @@ import {
 import { playersOf, thumbOf } from "@/components/persona/media";
 import Assist, { type AssistControl, type AssistInfo } from "./Assist";
 import Body3D from "./Body3D";
+import Chat, { type ChatHandle } from "./Chat";
 import Snake, { type SnakeHandle } from "./Snake";
 import { carts, type CartData, type CartJob, type CartLink, type CartPage, type CartWork } from "./data";
 import "./handheld.css";
@@ -45,7 +47,8 @@ type Screen =
   | { type: "page"; title: string; page: CartPage; portrait?: string }
   | { type: "work"; list: CartWork[]; index: number }
   | { type: "job"; job: CartJob }
-  | { type: "snake" };
+  | { type: "snake" }
+  | { type: "chat" };
 
 type MenuItem = { key: string; label: string; icon: Icon; open: () => Screen };
 
@@ -157,6 +160,7 @@ function menuBlurb(key: string, data: CartData): string {
     shop: "a guide i wrote and the gym gear i use.",
     contact: "email and socials. say hi, i reply.",
     snake: "a quick round of snake. beat your best score.",
+    ask: "chat with an ai that knows this portfolio. ask it anything about me.",
     carts: "swap to the dev, video or art cart.",
   };
   return lines[key] ?? "";
@@ -265,6 +269,14 @@ const workLinks = (work: CartWork): CartLink[] => {
 
 /* ---------------------------------------------------------------- handheld */
 
+/** the same query that shows the side panels in handheld.css */
+const WIDE = "(min-width: 1100px) and (min-height: 640px)";
+const subscribeWide = (notify: () => void) => {
+  const mq = window.matchMedia(WIDE);
+  mq.addEventListener("change", notify);
+  return () => mq.removeEventListener("change", notify);
+};
+
 export default function Handheld({ data, children }: { data: CartData; children?: ReactNode }) {
   const router = useRouter();
   const [stack, setStack] = useState<Screen[]>([{ type: "boot" }]);
@@ -280,6 +292,9 @@ export default function Handheld({ data, children }: { data: CartData; children?
   const screenRef = useRef<HTMLDivElement>(null);
   const body = useRef<HTMLDivElement>(null);
   const snake = useRef<SnakeHandle>(null);
+  const chat = useRef<ChatHandle>(null);
+  /** wide screens chat in the side panel; smaller ones get ai assist in the menu */
+  const wide = useSyncExternalStore(subscribeWide, () => window.matchMedia(WIDE).matches, () => false);
   /** which watch link is playing inside the screen, on a project view */
   const [playing, setPlaying] = useState<number | null>(null);
   /** the server-rendered text version, for reading, search and screen readers */
@@ -321,7 +336,7 @@ export default function Handheld({ data, children }: { data: CartData; children?
     rows: workRows(data.other, data.other),
   }), [data.other, workRows]);
 
-  const menu: MenuItem[] = [
+  const allMenu: MenuItem[] = [
     { key: "about", label: "about me", icon: UserCircle, open: () => ({ type: "page", title: "about me", page: data.about, portrait: data.portrait }) },
     {
       key: "works",
@@ -383,6 +398,7 @@ export default function Handheld({ data, children }: { data: CartData; children?
         rows: data.contact.map((l) => ({ kind: "item" as const, key: l.href, label: l.label, sub: l.sub, open: () => go(l.href) })),
       }),
     },
+    { key: "ask", label: "ai assist", icon: Sparkle, open: () => ({ type: "chat" }) },
     { key: "snake", label: "play snake", icon: Joystick, open: () => ({ type: "snake" }) },
     {
       key: "carts",
@@ -401,6 +417,9 @@ export default function Handheld({ data, children }: { data: CartData; children?
       }),
     },
   ];
+  const menu = allMenu.filter((m) => m.key !== "ask" || !wide);
+  // the menu shrinks when the screen gets wide enough for the side panels
+  const menuCursor = Math.min(cursor, menu.length - 1);
 
   /* ---- first selectable row of a list, for initial cursor */
   const firstItem = (rows: Row[]) => Math.max(0, rows.findIndex((r) => r.kind === "item"));
@@ -434,9 +453,9 @@ export default function Handheld({ data, children }: { data: CartData; children?
         }
         return;
       case "menu":
-        if (button === "left" || button === "up") { setMenuDir(-1); setCursor((cursor - 1 + menu.length) % menu.length); }
-        if (button === "right" || button === "down") { setMenuDir(1); setCursor((cursor + 1) % menu.length); }
-        if (button === "a" || button === "start") openScreen(menu[cursor].open());
+        if (button === "left" || button === "up") { setMenuDir(-1); setCursor((menuCursor - 1 + menu.length) % menu.length); }
+        if (button === "right" || button === "down") { setMenuDir(1); setCursor((menuCursor + 1) % menu.length); }
+        if (button === "a" || button === "start") openScreen(menu[menuCursor].open());
         return;
       case "list": {
         const rows = screen.rows;
@@ -488,6 +507,10 @@ export default function Handheld({ data, children }: { data: CartData; children?
         }
         return;
       }
+      case "chat":
+        if (button === "b") pop();
+        else chat.current?.press(button);
+        return;
       case "snake":
         if (button === "b") pop();
         else if (button === "start") snake.current?.press("a");
@@ -581,6 +604,7 @@ export default function Handheld({ data, children }: { data: CartData; children?
     screen.type === "work" ? `${screen.index + 1} / ${screen.list.length}` :
     screen.type === "job" ? "experience" :
     screen.type === "snake" ? "snake" :
+    screen.type === "chat" ? "ai assist" :
     screen.title;
 
   const hint =
@@ -588,6 +612,7 @@ export default function Handheld({ data, children }: { data: CartData; children?
     screen.type === "menu" ? "◀ ▶ choose   A open" :
     screen.type === "list" ? "▲ ▼ move   A open   B back" :
     screen.type === "snake" ? "◀▲▼▶ steer   A start   B quit" :
+    screen.type === "chat" ? "▲ ▼ pick   A ask   B back" :
 
     screen.type === "work" ? `\u25C0\u25B6 next  \u25B2\u25BC pick  A ${playersOf(screen.list[screen.index]).some((p) => p.label === workLinks(screen.list[screen.index])[cursor]?.label) ? "play" : "open"}  B back` :
     "▲ ▼ scroll   B back";
@@ -609,9 +634,9 @@ export default function Handheld({ data, children }: { data: CartData; children?
           controls: [{ caps: ["start"], keys: "enter", does: "turn it on" }, ...base],
         };
       case "menu": {
-        const item = menu[cursor];
+        const item = menu[menuCursor];
         return {
-          kicker: `menu, ${cursor + 1} of ${menu.length}`, title: item.label, icon: item.icon,
+          kicker: `menu, ${menuCursor + 1} of ${menu.length}`, title: item.label, icon: item.icon,
           body: menuBlurb(item.key, data),
           controls: [{ caps: ["◀", "▶"], keys: "arrow keys", does: "choose" }, { caps: ["A"], keys: "z or enter", does: `open ${item.label}` }, ...base],
         };
@@ -660,6 +685,12 @@ export default function Handheld({ data, children }: { data: CartData; children?
           controls: [{ caps: ["▲", "▼"], keys: "arrow keys", does: "scroll" }, back, ...base],
         };
       }
+      case "chat":
+        return {
+          kicker: "ai assist", title: "ask about ron", icon: Sparkle,
+          body: "ask anything about ron's work, skills or availability. it only knows what this portfolio says.",
+          controls: [{ caps: ["\u25B2", "\u25BC"], does: "pick a question or scroll" }, { caps: ["A"], keys: "z or enter", does: "ask or start typing" }, { caps: ["B"], does: "back" }, { caps: ["space"], does: "zoom into the screen" }],
+        };
       case "snake":
         return {
           kicker: "mini game", title: "snake", icon: Joystick,
@@ -670,7 +701,7 @@ export default function Handheld({ data, children }: { data: CartData; children?
   })();
 
   const announce =
-    screen.type === "menu" ? `${menu[cursor].label}` :
+    screen.type === "menu" ? `${menu[menuCursor].label}` :
     screen.type === "work" ? screen.list[screen.index].title :
     screen.type === "list" ? `${screen.title}` :
     screen.type === "page" ? screen.title :
@@ -679,12 +710,13 @@ export default function Handheld({ data, children }: { data: CartData; children?
   let view: ReactNode;
   switch (screen.type) {
     case "boot": view = <Boot cart={data.cart} ready={bootReady} />; break;
-    case "menu": view = <Menu items={menu} at={cursor} dir={menuDir} onStep={(d) => press(d < 0 ? "left" : "right")} onPick={(i) => { setCursor(i); openScreen(menu[i].open()); }} />; break;
+    case "menu": view = <Menu items={menu} at={menuCursor} dir={menuDir} onStep={(d) => press(d < 0 ? "left" : "right")} onPick={(i) => { setCursor(i); openScreen(menu[i].open()); }} />; break;
     case "list": view = <List rows={screen.rows} at={cursor} onPick={(i) => { const row = screen.rows[i]; setCursor(i); if (row.kind === "item") row.open(); }} />; break;
     case "page": view = <Page page={screen.page} portrait={screen.portrait} />; break;
     case "work": view = <WorkView work={screen.list[screen.index]} linkAt={cursor} playing={playing} reduced={reduced} />; break;
     case "job": view = <JobView job={screen.job} />; break;
     case "snake": view = <Snake ref={snake} />; break;
+    case "chat": view = <Chat ref={chat} />; break;
 
   }
 
@@ -723,7 +755,7 @@ export default function Handheld({ data, children }: { data: CartData; children?
             <div className="hh-led" aria-hidden="true"><span className="hh-led-dot" /><span>power</span></div>
             <div className="hh-screen" ref={screenRef} role="region" aria-label="Screen" aria-roledescription="handheld screen">
               <div className="hh-screen-inner">
-                {title && <header className="hh-screen-head"><span>{title}</span><span>{screen.type === "menu" ? `${cursor + 1}/${menu.length}` : data.cart}</span></header>}
+                {title && <header className="hh-screen-head"><span>{title}</span><span>{screen.type === "menu" ? `${menuCursor + 1}/${menu.length}` : data.cart}</span></header>}
                 <div className="hh-screen-body" ref={body} key={stack.length + screen.type}>{view}</div>
                 {hint && <footer className="hh-screen-foot">{hint}</footer>}
               </div>
