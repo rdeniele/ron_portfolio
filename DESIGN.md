@@ -1,19 +1,32 @@
-# Design System: Personas
+# Design System
 
-One portfolio, four personas. Each discipline page is a single screen on
-tablet and desktop (no page scroll); every detail opens in a modal. Phones
-scroll normally.
+The three portfolio versions share a vertical layout with a 3D portrait,
+experience timeline, project gallery, and contact footer. Their paths are on
+shared résumés and must stay stable.
 
-| Route | Persona | Feel | Type (max 3) | Color harmony |
-|---|---|---|---|---|
-| `/web` | web & app dev (web, mobile, desktop) | professional, quiet | Geist, Geist Mono | monochromatic cool neutrals + cobalt `#2340e0` (light/dark toggle) |
-| `/web/game` | game dev | pixel level-select screen | Pixelify Sans, Press Start 2P | triadic: coin yellow `#ffcc33`, pink `#ff5e8a`, cyan `#46e0ff` on indigo `#120e24` |
-| `/video-editor` | video | dark edit suite: auto-rolling program monitor + up next + timeline (j/k/l keys) | Bebas Neue, Archivo, Geist Mono | near-black + bone, tally red `#ff4a2b` |
-| `/art` | art | gallery salon wall | Syne, DM Sans | triadic primaries: red `#df3b25`, blue `#2148c8`, yellow `#f2b91b` on neutral white |
+| Route | Discipline | Palette |
+|---|---|---|
+| `/web` | Development | Deep olive and lime |
+| `/video-editor` | Video editing | Warm charcoal and coral |
+| `/art` | Art and design | Dark violet and lilac |
 
-The three discipline routes are on shared resumes. Never change them.
+Syne is used for display text, Geist for body text, and Geist Mono for
+metadata. Stage styles live in `components/stage/ref.css`. On wide screens,
+the portrait stays beside the experience timeline and the camera follows
+the entries. On phones the portrait sits in the page flow. Reduced motion
+and unavailable WebGL use Ron’s portrait image.
 
-## How it is built
+Projects flow vertically in categories drawn from `lib/site.ts`. Open a
+project to see its media, notes, and links. Escape closes the project and
+returns focus to its trigger.
+
+The character and its props are in `components/stage/world`. The shirt and
+collar meshes are edited in `blender/ron-shirt.blend` and exported together
+as `public/assets/3d/ron-shirt.glb`. Camera stops live in
+`components/stage/config.ts`. The scene structure follows Sen Zheng’s
+[3D résumé](https://github.com/dayinji/sen-3d-resume).
+
+## Game and shared persona components
 
 - `app/globals.css` holds every token. `:root` is the web persona (and the
   blog). `[data-persona="game|video|art"]` overrides the same names: `--paper`,

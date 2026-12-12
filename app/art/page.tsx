@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import PersonaRoot from "@/components/persona/PersonaRoot";
-import ArtPersona from "@/components/persona/art/ArtPersona";
-import { artFonts } from "@/lib/fonts";
+import RefApp from "@/components/stage/RefApp";
+import { stageFonts } from "@/lib/fonts";
 import { personaMeta } from "@/lib/personas";
 
 const meta = personaMeta.art;
@@ -14,8 +13,8 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PersonaRoot persona="art" fonts={artFonts}>
-      <ArtPersona />
-    </PersonaRoot>
+    <div className={stageFonts}>
+      <RefApp id="art" />
+    </div>
   );
 }

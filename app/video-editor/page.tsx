@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import PersonaRoot from "@/components/persona/PersonaRoot";
-import VideoPersona from "@/components/persona/video/VideoPersona";
-import { videoFonts } from "@/lib/fonts";
+import RefApp from "@/components/stage/RefApp";
+import { stageFonts } from "@/lib/fonts";
 import { personaMeta } from "@/lib/personas";
 
 const meta = personaMeta.video;
@@ -14,8 +13,8 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <PersonaRoot persona="video" fonts={videoFonts}>
-      <VideoPersona />
-    </PersonaRoot>
+    <div className={stageFonts}>
+      <RefApp id="video" />
+    </div>
   );
 }

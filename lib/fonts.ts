@@ -32,3 +32,5 @@ export const webFonts = `${geist.variable} ${geistMono.variable}`;
 export const gameFonts = `${pixelify.variable} ${pressStart.variable}`;
 export const videoFonts = `${bebas.variable} ${archivo.variable} ${geistMono.variable}`;
 export const artFonts = `${syne.variable} ${dmSans.variable}`;
+
+export const stageFonts = syne.variable;

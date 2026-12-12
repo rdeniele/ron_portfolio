@@ -82,6 +82,8 @@ export type Work = {
   description: string;
   /** path under /public, e.g. /works/wisker.jpg */
   image?: string;
+  /** a muted scroll-through recording under /public; plays on the card, image is its poster */
+  video?: string;
   /** two or more images shown side by side instead of a single thumbnail */
   images?: string[];
   /** blur the thumbnail - for confidential client work */
@@ -147,13 +149,16 @@ export const works: Work[] = [
       { label: "read the story", href: "/blog/how-i-built-tambay" },
     ],
   },
-  webProject(
-    "vi+cola store",
-    "storefront for vi+cola, a concept cola with b-complex vitamins and electrolytes and no caffeine. a shakeable can hero over a fizzing cola wave, scroll-driven sections for the strength, recovery, and glow flavors, an athletes section, and a fridge cart for ordering 12-packs.",
-    "live-vicola-store",
-    "https://vitcola-store.vercel.app/index.html",
-    [...STATIC_SITE, "gsap", "lenis", "vercel"],
-  ),
+  {
+    ...webProject(
+      "vi+cola store",
+      "storefront for vi+cola, a concept cola with b-complex vitamins and electrolytes and no caffeine. a shakeable can hero over a fizzing cola wave, scroll-driven sections for the strength, recovery, and glow flavors, an athletes section, and a fridge cart for ordering 12-packs.",
+      "live-vicola-store",
+      "https://vitcola-store.vercel.app/index.html",
+      [...STATIC_SITE, "gsap", "lenis", "vercel"],
+    ),
+    video: "/works/web development and design/live-vicola-store.mp4",
+  },
   {
     title: "wisker",
     category: "web development & design",
@@ -366,6 +371,7 @@ export const works: Work[] = [
     description:
       "scroll-driven listing page for a luxury estate at the foot of camelback mountain - a cinematic property tour for a real estate brokerage.",
     image: "/works/web development and design/live-camelback-road.webp",
+    video: "/works/web development and design/live-camelback-road.mp4",
     liveUrl: "https://camelbackroad.vercel.app",
     links: [{ label: "visit site", href: "https://camelbackroad.vercel.app" }],
   },
@@ -379,42 +385,6 @@ export const works: Work[] = [
     links: [{ label: "visit site", href: "https://www.artblisshotel.com" }],
   },
   {
-    title: "rise collective",
-    category: "web development & design",
-    description:
-      "site for a fast-growing private real estate brand - investing, tax strategy, lending, and real estate under one roof.",
-    image: "/works/web development and design/live-rise-collective.webp",
-    liveUrl: "https://rise-collective.com",
-    links: [{ label: "visit site", href: "https://rise-collective.com" }],
-  },
-  {
-    title: "bnb turnkey",
-    category: "web development & design",
-    description:
-      "site for a done-for-you short-term rental investing and management service, from sourcing the property to running it.",
-    image: "/works/web development and design/live-bnb-turnkey.webp",
-    liveUrl: "https://bnb-turnkey.com",
-    links: [{ label: "visit site", href: "https://bnb-turnkey.com" }],
-  },
-  {
-    title: "paradiso homes",
-    category: "web development & design",
-    description:
-      "site for an ultra-luxury private homes brand covering second-home acquisition, design, management, and lifestyle experiences, with a built-in stay search.",
-    image: "/works/web development and design/live-paradiso-homes.webp",
-    liveUrl: "https://paradiso-homes.com",
-    links: [{ label: "visit site", href: "https://paradiso-homes.com" }],
-  },
-  {
-    title: "the str report",
-    category: "web development & design",
-    description:
-      "site for a free short-term rental community - newsletter signup, investing tools, and resources for hosts and investors.",
-    image: "/works/web development and design/live-the-str-report.webp",
-    liveUrl: "https://thestrreport.com",
-    links: [{ label: "visit site", href: "https://thestrreport.com" }],
-  },
-  {
     title: "sand key vacation rentals",
     category: "web development & design",
     description:
@@ -422,24 +392,6 @@ export const works: Work[] = [
     image: "/works/web development and design/live-sand-key-vacation-rentals.webp",
     liveUrl: "https://www.sandkeyvacationrentals.com",
     links: [{ label: "visit site", href: "https://www.sandkeyvacationrentals.com" }],
-  },
-  {
-    title: "bnb construction",
-    category: "web development & design",
-    description:
-      "site for a short-term rental renovation and new construction company, built around project showcases and a get-started flow.",
-    image: "/works/web development and design/live-bnb-construction.webp",
-    liveUrl: "https://bnbconstruction.co",
-    links: [{ label: "visit site", href: "https://bnbconstruction.co" }],
-  },
-  {
-    title: "cedar run resort",
-    category: "web development & design",
-    description:
-      "booking site for a family-friendly resort condominium near the gulf beaches in bradenton, florida.",
-    image: "/works/web development and design/live-cedar-run-resort.webp",
-    liveUrl: "https://cedarrunresort.com",
-    links: [{ label: "visit site", href: "https://cedarrunresort.com" }],
   },
   webProject(
     "mental health thailand",
@@ -499,49 +451,12 @@ export const works: Work[] = [
     image: "/works/web development and design/BudYet.png",
   },
   webProject(
-    "copyup ai",
-    "landing page for copyup.ai, an organic marketing operating system - seo, ai search, content, and multi-platform publishing, told through product ui mockups.",
-    "gintex-copyup",
-    "https://copyup-landing.vercel.app",
-    ["next.js", "tailwind css", "vercel"],
-  ),
-  {
-    title: "finsensei chat ai",
-    category: "web development & design",
-    description: "web app design for an ai finance chat assistant.",
-    image: "/works/web development and design/finsenseichatAI.png",
-  },
-  {
-    title: "mybot",
-    category: "web development & design",
-    description: "web app design for a chatbot platform.",
-    image: "/works/web development and design/myBot.png",
-  },
-  {
-    title: "notejewel ai",
-    category: "web development & design",
-    description: "web app design for an ai note-taking tool.",
-    image: "/works/web development and design/noteJewel_AI.png",
-  },
-  {
-    title: "signiton",
-    category: "web development & design",
-    description: "design for an e-signature web app.",
-    image: "/works/web development and design/SignItOn.jpg",
-  },
-  webProject(
     "the cabin thailand",
     "long-form landing page for a depression and mental health retreat in thailand, with scrollable section navigation, therapy content, and consultation calls to action.",
     "hsd-the-cabin-mental-health",
     "https://thecabinmentalhealth.vercel.app",
     [...STATIC_SITE, "vercel"],
   ),
-  {
-    title: "thoughts",
-    category: "web development & design",
-    description: "website design for thoughts.",
-    image: "/works/web development and design/thoughts.png",
-  },
 
   // game development
   {

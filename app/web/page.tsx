@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import PersonaRoot from "@/components/persona/PersonaRoot";
-import WebPersona from "@/components/persona/web/WebPersona";
-import { webFonts } from "@/lib/fonts";
+import RefApp from "@/components/stage/RefApp";
+import { stageFonts } from "@/lib/fonts";
 import { personaMeta, personaWorks } from "@/lib/personas";
 import { devProfile, identity, services, siteConfig } from "@/lib/site";
 
@@ -145,12 +144,12 @@ const jsonLd = {
 
 export default function Page() {
   return (
-    <PersonaRoot persona="web" fonts={webFonts}>
+    <div className={stageFonts}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
       />
-      <WebPersona />
-    </PersonaRoot>
+      <RefApp id="dev" />
+    </div>
   );
 }
