@@ -4,13 +4,11 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Browser,
   MagnifyingGlassPlus,
   Play,
 } from "@phosphor-icons/react";
 import Image from "next/image";
-import { useEffect, useState } from "react";
-import LivePreview from "@/components/persona/LivePreview";
+import { useEffect, useRef, useState } from "react";
 import {
   Lightbox,
   TitleCard,
@@ -55,12 +53,12 @@ export default function WorksPanel({
     () => items.find((w) => w.title === initial) ?? null,
   );
   const [lightbox, setLightbox] = useState<{ src: string; alt: string; blurred: boolean } | null>(null);
-  const [preview, setPreview] = useState<Work | null>(null);
+  const screenshotTrigger = useRef<HTMLButtonElement>(null);
   const [playing, setPlaying] = useState<Player | null>(null);
 
   // Escape peels back the project detail before the modal closes
   useEffect(() => {
-    if (!selected || lightbox || preview || playing) return;
+    if (!selected || lightbox || playing) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       e.preventDefault();
@@ -69,21 +67,23 @@ export default function WorksPanel({
     };
     document.addEventListener("keydown", onKey, true);
     return () => document.removeEventListener("keydown", onKey, true);
-  }, [selected, lightbox, preview, playing]);
+  }, [selected, lightbox, playing]);
+
+  const openImage = (src: string, trigger: HTMLButtonElement, blurred = false) => {
+    if (!selected) return;
+    screenshotTrigger.current = trigger;
+    setLightbox({ src, alt: selected.title, blurred });
+  };
+
+  const closeImage = () => {
+    setLightbox(null);
+    screenshotTrigger.current?.focus({ preventScroll: true });
+  };
 
   const overlays = (
     <>
       {playing && <VideoPlayer player={playing} onClose={() => setPlaying(null)} />}
-      {lightbox && <Lightbox {...lightbox} onClose={() => setLightbox(null)} />}
-      {preview?.liveUrl && (
-        <LivePreview
-          key={preview.liveUrl}
-          title={preview.title}
-          url={preview.liveUrl}
-          description={preview.description}
-          onClose={() => setPreview(null)}
-        />
-      )}
+      {lightbox && <Lightbox {...lightbox} onClose={closeImage} />}
     </>
   );
 
@@ -191,7 +191,7 @@ export default function WorksPanel({
                     type="button"
                     key={src}
                     data-autofocus={k === 0 || undefined}
-                    onClick={() => setLightbox({ src, alt: selected.title, blurred: false })}
+                    onClick={(event) => openImage(src, event.currentTarget)}
                     aria-label={`view ${selected.title} image ${k + 1} full size`}
                     className={`relative cursor-zoom-in bg-sunk ${selected.images!.length > 6 ? "aspect-square" : ""}`}
                   >
@@ -209,13 +209,9 @@ export default function WorksPanel({
               <button
                 type="button"
                 data-autofocus
-                onClick={() =>
-                  selected.liveUrl
-                    ? setPreview(selected)
-                    : setLightbox({ src: selected.image!, alt: selected.title, blurred: Boolean(selected.blurImage) })
-                }
-                aria-label={selected.liveUrl ? `open the live ${selected.title} site` : `view ${selected.title} full size`}
-                className="group absolute inset-0"
+                onClick={(event) => openImage(selected.image!, event.currentTarget, selected.blurImage)}
+                aria-label={`view ${selected.title} full size`}
+                className="group absolute inset-0 cursor-zoom-in"
               >
                 <Image
                   src={selected.image}
@@ -245,30 +241,29 @@ export default function WorksPanel({
               </ul>
             )}
             <div className="mt-4 flex flex-wrap gap-2">
-              {selected.liveUrl && (
-                <button
-                  type="button"
-                  onClick={() => setPreview(selected)}
-                  className={`${chip} border-accent bg-accent font-semibold text-on-accent`}
-                >
-                  <Browser size={16} aria-hidden="true" />
-                  live preview
-                </button>
-              )}
               {selected.image && (
                 <button
                   type="button"
-                  onClick={() =>
-                    setLightbox({ src: selected.image!, alt: selected.title, blurred: Boolean(selected.blurImage) })
-                  }
+                  onClick={(event) => openImage(selected.image!, event.currentTarget, selected.blurImage)}
                   className={`${chip} border-line text-ink hover:border-line-strong`}
                 >
                   <MagnifyingGlassPlus size={16} aria-hidden="true" />
                   screenshot
                 </button>
               )}
+              {selected.liveUrl && (
+                <a
+                  href={selected.liveUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`${chip} border-line text-ink hover:border-accent`}
+                >
+                  visit site
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              )}
               {selected.links
-                ?.filter((l) => l.href !== selected.liveUrl)
+                ?.filter((link) => link.href !== selected.liveUrl)
                 .map((link) => {
                   const internal = link.href.startsWith("/") && !link.href.endsWith(".apk");
                   return (

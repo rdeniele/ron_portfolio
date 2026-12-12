@@ -151,7 +151,7 @@ export const works: Work[] = [
     "vi+cola store",
     "storefront for vi+cola, a concept cola with b-complex vitamins and electrolytes and no caffeine. a shakeable can hero over a fizzing cola wave, scroll-driven sections for the strength, recovery, and glow flavors, an athletes section, and a fridge cart for ordering 12-packs.",
     "live-vicola-store",
-    "https://vitcola-store.vercel.app",
+    "https://vitcola-store.vercel.app/index.html",
     [...STATIC_SITE, "gsap", "lenis", "vercel"],
   ),
   {

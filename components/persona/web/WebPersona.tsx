@@ -7,8 +7,8 @@ import {
   ArrowUpRight,
   Briefcase,
   GameController,
-  Globe,
   Info,
+  MagnifyingGlassPlus,
   NotePencil,
   Stack,
   Storefront,
@@ -20,7 +20,7 @@ import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePanels } from "@/components/persona/PanelProvider";
 import ThemeToggle from "@/components/persona/ThemeToggle";
-import { TitleCard, thumbOf } from "@/components/persona/media";
+import { Lightbox, TitleCard, thumbOf } from "@/components/persona/media";
 import { useReducedMotion } from "@/components/persona/motion";
 import { postsByDate } from "@/components/persona/panels/BlogPanel";
 import {
@@ -115,6 +115,12 @@ function ProjectFeed() {
   const reduced = useReducedMotion();
   const list = useRef<HTMLUListElement>(null);
   const [at, setAt] = useState(0);
+  const [screenshot, setScreenshot] = useState<{ src: string; alt: string; blurred?: boolean } | null>(null);
+  const screenshotTrigger = useRef<HTMLButtonElement>(null);
+  const closeScreenshot = useCallback(() => {
+    setScreenshot(null);
+    screenshotTrigger.current?.focus({ preventScroll: true });
+  }, []);
 
   // the post that fills most of the feed is the current one
   useEffect(() => {
@@ -205,10 +211,30 @@ function ProjectFeed() {
                 {/* a scrim so the caption reads over any screenshot */}
                 <div
                   aria-hidden="true"
-                  className="absolute inset-x-0 bottom-0 h-3/4 bg-linear-to-t from-black/95 via-black/75 to-transparent"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-3/4 bg-linear-to-t from-black/95 via-black/75 to-transparent"
                 />
 
-                <div className="absolute inset-x-0 bottom-0 flex items-end gap-4 p-4 text-white sm:p-6">
+                {thumb && (
+                  <button
+                    type="button"
+                    aria-label={`view ${work.title} screenshot`}
+                    aria-haspopup="dialog"
+                    onClick={(event) => {
+                      screenshotTrigger.current = event.currentTarget;
+                      setScreenshot({ src: thumb, alt: `${work.title} screenshot`, blurred: work.blurImage });
+                    }}
+                    className="group absolute inset-0 z-10 cursor-zoom-in focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-accent"
+                  >
+                    <span aria-hidden="true" className="absolute right-4 bottom-4 flex w-12 flex-col items-center gap-1 sm:right-6 sm:bottom-6">
+                      <span className="grid h-12 w-12 place-items-center rounded-full bg-accent text-on-accent transition-colors group-hover:bg-accent-ink">
+                        <MagnifyingGlassPlus size={22} />
+                      </span>
+                      <span className="text-micro text-white/80">screenshot</span>
+                    </span>
+                  </button>
+                )}
+
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-end gap-4 p-4 text-white sm:p-6">
                   <div className="min-w-0 flex-1">
                     <p className="font-mono text-micro uppercase tracking-wide text-white/70">{platforms}</p>
                     <h3 className="mt-1 text-[clamp(1.25rem,1rem+1.2vw,2rem)] font-semibold capitalize leading-tight tracking-[-0.02em]">
@@ -232,32 +258,18 @@ function ProjectFeed() {
                   </div>
 
                   {/* the action rail */}
-                  <div className="flex shrink-0 flex-col items-center gap-3">
+                  <div className={`flex shrink-0 flex-col items-center gap-3 ${thumb ? "pb-[4.75rem]" : ""}`}>
                     <button
                       type="button"
                       onClick={() => openPanel("works", { work: work.title })}
                       aria-label={`${work.title} details`}
-                      className="press group flex flex-col items-center gap-1"
+                      className="press group pointer-events-auto relative z-20 flex flex-col items-center gap-1"
                     >
                       <span className="grid h-12 w-12 place-items-center rounded-full bg-white/15 backdrop-blur-sm transition-colors group-hover:bg-white/25">
                         <Info size={22} aria-hidden="true" />
                       </span>
                       <span className="text-micro text-white/80">details</span>
                     </button>
-                    {work.liveUrl && (
-                      <a
-                        href={work.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`visit ${work.title}`}
-                        className="press group flex flex-col items-center gap-1"
-                      >
-                        <span className="grid h-12 w-12 place-items-center rounded-full bg-accent text-on-accent transition-colors group-hover:bg-accent-ink">
-                          <Globe size={22} aria-hidden="true" />
-                        </span>
-                        <span className="text-micro text-white/80">visit</span>
-                      </a>
-                    )}
                   </div>
                 </div>
               </article>
@@ -265,6 +277,7 @@ function ProjectFeed() {
           );
         })}
       </ul>
+      {screenshot && <Lightbox {...screenshot} onClose={closeScreenshot} />}
     </section>
   );
 }
