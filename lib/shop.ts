@@ -33,3 +33,12 @@ export const products: Product[] = [
     ],
   },
 ];
+
+/**
+ * shopee affiliate links: ron earns a small commission on purchases through
+ * them, which the shop screen says next to the list.
+ */
+export const affiliates = [
+  { name: "adjustable dumbbells", href: "https://s.shopee.ph/1W1LJNPFys", store: "shopee" },
+  { name: "workout bench", href: "https://s.shopee.ph/1gKlVk1Q7y", store: "shopee" },
+];

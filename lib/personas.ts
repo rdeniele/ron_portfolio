@@ -92,7 +92,6 @@ export const webFeatured = byTitles([
   "daryl fitness gym",
   "wisker",
   "betacode",
-  "alphadron",
 ]);
 
 /* ---------------------------------------------------------------------------
@@ -110,8 +109,6 @@ export const platformNames: Record<Platform, string> = {
 /** projects that are not (only) websites; everything else is web */
 const platformOverrides: Record<string, Platform[]> = {
   tambay: ["web", "desktop", "mobile"],
-  animedelta: ["mobile"],
-  alphadron: ["mobile"],
   "otter lane": ["mobile"],
   "foxtrot mind": ["mobile"],
   echolite: ["mobile", "web"],

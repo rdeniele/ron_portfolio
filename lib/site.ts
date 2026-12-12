@@ -199,28 +199,6 @@ export const works: Work[] = [
     ["next.js", "tailwind css", "vercel"],
   ),
   {
-    title: "animedelta",
-    category: "web development & design",
-    role: "web developer",
-    description:
-      "personal, original anime streaming app: an expo/react native mobile client plus a standalone rest api. a provider layer separates metadata, video and subtitles, and a resolver layer normalizes every source into a consistent shape - no scraping or drm bypass, only media you have the rights to use.",
-    image: "/works/web development and design/screenshot-animedelta.webp",
-    technologies: [
-      "expo",
-      "react native",
-      "nativewind",
-      "zustand",
-      "tanstack query",
-      "express",
-      "prisma",
-      "postgresql",
-      "supabase",
-    ],
-    links: [
-      { label: "view code", href: "https://github.com/rdeniele/AnimeDelta" },
-    ],
-  },
-  {
     title: "otter lane",
     category: "web development & design",
     role: "app developer",
@@ -234,25 +212,6 @@ export const works: Work[] = [
       "supabase",
       "prisma",
       "react native maps",
-    ],
-  },
-  {
-    title: "alphadron",
-    category: "web development & design",
-    role: "web developer",
-    description:
-      "offline-first personal ai assistant for android (\"alphadex\"): voice or text goes through on-device whisper for speech-to-text, a local qwen3 model for reasoning and tool calls, sqlite for memory, and kokoro for speech back out. everything runs on the phone after the models are downloaded once.",
-    image: "/works/web development and design/alphadron-today.png",
-    technologies: [
-      "expo",
-      "react native",
-      "llama.rn",
-      "whisper.rn",
-      "sherpa-onnx",
-      "sqlite",
-    ],
-    links: [
-      { label: "view code", href: "https://github.com/rdeniele/Alphadron" },
     ],
   },
   {
@@ -500,26 +459,6 @@ export const works: Work[] = [
     ],
   },
   {
-    title: "ronddpixels - my tiktok",
-    category: "video editing",
-    description:
-      "short-form videos i shoot and edit for my own tiktok, @ronddpixels_, including the daryl fitness gym build series.",
-    links: [
-      {
-        label: "watch 1",
-        href: "https://www.tiktok.com/@ronddpixels_/video/7709349721466244372",
-      },
-      {
-        label: "watch 2",
-        href: "https://www.tiktok.com/@ronddpixels_/video/7709448963807530261",
-      },
-      {
-        label: "watch 3",
-        href: "https://www.tiktok.com/@ronddpixels_/video/7708809663436918022",
-      },
-    ],
-  },
-  {
     title: "airi chwan - tiktok edits",
     category: "video editing",
     description:
@@ -739,16 +678,6 @@ export const works: Work[] = [
     image: "/works/graphics/vi-cola-new-year/poster.webp",
   },
   {
-    title: "vi+cola logo",
-    category: "digital art",
-    description:
-      "logo for vi+cola, a concept cola with vitamin b complex: the wordmark with a yellow plus sign and an orange cola, shown horizontal and as a vertical version for the can.",
-    images: [
-      "/works/graphics/vi-cola-logo/horizontal.webp",
-      "/works/graphics/vi-cola-logo/vertical.webp",
-    ],
-  },
-  {
     title: "vi+cola glow poster",
     category: "digital art",
     description:
@@ -775,10 +704,10 @@ export const works: Work[] = [
     description:
       "packaging design for the vi+cola flavor line: strength, recovery, and glow. each flavor gets its own wraparound can label on the same black base, with its own accent color and one benefit icon: magnesium glycinate for recovery, collagen for glow. shown as three wraps and a three can mockup of the full line.",
     images: [
-      "/works/graphics/vi-cola-flavors/mockup.webp",
-      "/works/graphics/vi-cola-flavors/strength.webp",
-      "/works/graphics/vi-cola-flavors/recovery.webp",
-      "/works/graphics/vi-cola-flavors/glow.webp",
+      "/works/graphics/vi-cola-flavors/cans-mockup.webp",
+      "/works/graphics/vi-cola-flavors/wrap-strength.webp",
+      "/works/graphics/vi-cola-flavors/wrap-recovery.webp",
+      "/works/graphics/vi-cola-flavors/wrap-glow.webp",
     ],
   },
   {

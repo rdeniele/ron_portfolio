@@ -34,3 +34,4 @@ export const videoFonts = `${bebas.variable} ${archivo.variable} ${geistMono.var
 export const artFonts = `${syne.variable} ${dmSans.variable}`;
 
 export const stageFonts = syne.variable;
+export const handheldFonts = `${pixelify.variable} ${pressStart.variable} ${syne.variable}`;

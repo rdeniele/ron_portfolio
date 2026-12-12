@@ -67,9 +67,7 @@ const dev = curate(personaWorks.web, [
     "tambay",
     "betacode",
     "daryl fitness gym",
-    "alphadron",
     "wisker",
-    "animedelta",
     "echolite",
     "otter lane",
   ]],
@@ -90,7 +88,6 @@ const video = curate(personaWorks.video, [
     "glass skeleton - ai explainer",
     "aniwhatda - anime shorts",
     "airi chwan - tiktok edits",
-    "ronddpixels - my tiktok",
   ]],
   ["ads", "Ad Campaigns", [
     "georepute ai video ads",
@@ -104,7 +101,6 @@ const video = curate(personaWorks.video, [
 const art = curate(personaWorks.art, [
   ["drinks", "Beverage Brands", [
     "vi+cola flavor line",
-    "vi+cola logo",
     "vi+cola glow poster",
     "vi+cola recovery poster",
     "vi+cola strength poster",

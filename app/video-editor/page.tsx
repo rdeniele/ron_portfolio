@@ -1,20 +1,20 @@
-import type { Metadata } from "next";
-import RefApp from "@/components/stage/RefApp";
-import { stageFonts } from "@/lib/fonts";
-import { personaMeta } from "@/lib/personas";
+import Dossier from "@/components/handheld/Dossier";
+import Handheld from "@/components/handheld/Handheld";
+import { cartData } from "@/components/handheld/data";
+import { handheldFonts } from "@/lib/fonts";
+import { routeJsonLd, routeMetadata } from "@/lib/seo";
 
-const meta = personaMeta.video;
+export const metadata = routeMetadata("video");
 
-export const metadata: Metadata = {
-  title: meta.title,
-  description: meta.description,
-  alternates: { canonical: meta.path },
-};
+const jsonLd = JSON.stringify(routeJsonLd("video")).replace(/</g, "\\u003c");
 
 export default function Page() {
   return (
-    <div className={stageFonts}>
-      <RefApp id="video" />
+    <div className={handheldFonts}>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+      <Handheld data={cartData("video")}>
+        <Dossier id="video" />
+      </Handheld>
     </div>
   );
 }
