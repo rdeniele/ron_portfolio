@@ -145,7 +145,7 @@ function ProjectFeed() {
     "press grid h-10 w-10 place-items-center rounded-md border border-line bg-surface text-ink hover:border-line-strong disabled:pointer-events-none disabled:opacity-40";
 
   return (
-    <section aria-labelledby="web-work" className="flex h-[82svh] min-h-0 flex-col gap-3 md:col-span-7 md:h-auto lg:col-span-8">
+    <section aria-labelledby="web-work" className="flex h-[82svh] min-h-0 flex-col gap-3 md:col-span-6 md:h-auto lg:col-span-7 2xl:col-span-8">
       <div className="flex items-center justify-between gap-3">
         <h2 id="web-work" className="flex items-baseline gap-3 text-body font-semibold text-ink">
           Projects
@@ -299,7 +299,7 @@ export default function WebPersona() {
         {/* profile: who i am, then everything else one click away */}
         <section
           aria-labelledby="web-intro"
-          className="rise scroll-area flex flex-col gap-5 [@media(max-height:1000px)]:md:gap-3 rounded-lg border border-line bg-surface p-5 md:col-span-5 md:min-h-0 lg:col-span-4 lg:p-7 [@media(max-height:760px)]:lg:p-5"
+          className="rise scroll-area flex flex-col gap-5 [@media(max-height:1000px)]:md:gap-3 rounded-lg border border-line bg-surface p-5 md:col-span-6 md:min-h-0 lg:col-span-5 2xl:col-span-4 lg:p-7 [@media(max-height:800px)]:lg:p-5"
         >
           <div>
             <div className="flex items-center gap-3">
@@ -321,7 +321,7 @@ export default function WebPersona() {
             
             <h1
               id="web-intro"
-              className="mt-5 [@media(max-height:1000px)]:md:mt-3 text-[1.35rem] lg:text-[clamp(1.3rem,min(2.3vh,1.9vw)+0.7rem,2.2rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink"
+              className="mt-5 [@media(max-height:1000px)]:md:mt-3 text-[1.75rem] lg:text-[clamp(1.6rem,min(3.3vh,2.3vw)+0.8rem,3.25rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-ink"
             >
               I plan, design, and build websites, mobile apps, and Windows apps, from idea to launch.
             </h1>
@@ -338,7 +338,7 @@ export default function WebPersona() {
 
             <div className="mt-4">
               <h2 className="font-mono text-micro uppercase tracking-wide text-faint [@media(max-height:1000px)]:md:sr-only">stack</h2>
-              <ul aria-label="tech stack" className="mt-2 [@media(max-height:1000px)]:md:mt-0 flex flex-wrap gap-1.5">
+              <ul aria-label="tech stack" className="mt-2 [@media(max-height:1000px)]:md:mt-0 flex flex-wrap gap-1.5 [@media(max-height:1000px)]:md:gap-1">
                 {devProfile.stack.map((t) => (
                   <li key={t} className="rounded-sm border border-line bg-sunk px-1.5 py-0.5 font-mono text-micro text-muted">
                     {t}
