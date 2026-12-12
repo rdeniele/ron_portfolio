@@ -24,6 +24,7 @@ import {
   type Icon,
 } from "@phosphor-icons/react";
 import { playersOf, thumbOf } from "@/components/persona/media";
+import Assist, { type AssistControl, type AssistInfo } from "./Assist";
 import Body3D from "./Body3D";
 import Snake, { type SnakeHandle } from "./Snake";
 import { carts, type CartData, type CartJob, type CartLink, type CartPage, type CartWork } from "./data";
@@ -138,6 +139,27 @@ function Page({ page, portrait }: { page: CartPage; portrait?: string }) {
       ))}
     </div>
   );
+}
+
+/** one line per menu option, for the readable copy behind the device */
+function menuBlurb(key: string, data: CartData): string {
+  const works: Record<CartData["id"], string> = {
+    dev: "products i built and client sites that are live right now.",
+    video: "ads, films and short form cuts, ready to watch inside the screen.",
+    art: "packaging, posters, campaigns and identity work, shown whole.",
+  };
+  const lines: Record<string, string> = {
+    about: "who i am, where i started, and how i work.",
+    works: works[data.id],
+    experience: "the roles i held and what i shipped in each one.",
+    skills: "the tools and stack i use every day.",
+    services: "what you can hire me for.",
+    shop: "a guide i wrote and the gym gear i use.",
+    contact: "email and socials. say hi, i reply.",
+    snake: "a quick round of snake. beat your best score.",
+    carts: "swap to the dev, video or art cart.",
+  };
+  return lines[key] ?? "";
 }
 
 /** a picture at its own shape: art and video covers are never cropped on the screen */
@@ -290,6 +312,8 @@ export default function Handheld({ data, children }: { data: CartData; children?
       sub: w.info,
       open: () => push({ type: "work", list: all, index: all.indexOf(w) }),
     })), [push]);
+
+  const allWorks = [...data.sections.flatMap((sec) => sec.items), ...data.other];
 
   const otherList = useCallback((): Screen => ({
     type: "list",
@@ -482,6 +506,8 @@ export default function Handheld({ data, children }: { data: CartData; children?
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
+      // typing in the chat box is typing, not pressing buttons
+      if ((e.target as HTMLElement | null)?.closest?.("input, textarea, [contenteditable]")) return;
       if (docOpenRef.current) {
         if (e.key === "Escape") { e.preventDefault(); setDocOpen(false); }
         return; // the text version scrolls and tabs like a normal page
@@ -562,8 +588,86 @@ export default function Handheld({ data, children }: { data: CartData; children?
     screen.type === "menu" ? "◀ ▶ choose   A open" :
     screen.type === "list" ? "▲ ▼ move   A open   B back" :
     screen.type === "snake" ? "◀▲▼▶ steer   A start   B quit" :
+
     screen.type === "work" ? `\u25C0\u25B6 next  \u25B2\u25BC pick  A ${playersOf(screen.list[screen.index]).some((p) => p.label === workLinks(screen.list[screen.index])[cursor]?.label) ? "play" : "open"}  B back` :
     "▲ ▼ scroll   B back";
+
+  // the readable copy behind the device, on wide screens
+  const worksIcon = data.id === "dev" ? FolderOpen : data.id === "video" ? FilmStrip : PaintBrush;
+  const assist: AssistInfo = (() => {
+    const select: AssistControl = { caps: ["select"], keys: "shift", does: "switch cart" };
+    const zoom: AssistControl = { caps: ["space"], does: "zoom into the screen" };
+    const back: AssistControl = { caps: ["B"], keys: "x or esc", does: "back" };
+    const turn: AssistControl = { caps: ["drag"], does: "turn the handheld around" };
+    const base = [select, zoom, turn];
+    const iconFor = (t: string) => menu.find((m) => m.label === t)?.icon ?? (t === "other works" ? worksIcon : Swap);
+    switch (screen.type) {
+      case "boot":
+        return {
+          kicker: `${data.cart} cart`, title: "press start", icon: worksIcon,
+          body: `${data.role}. turn it on to look around: about me, ${data.worksLabel}, experience, and more.`,
+          controls: [{ caps: ["start"], keys: "enter", does: "turn it on" }, ...base],
+        };
+      case "menu": {
+        const item = menu[cursor];
+        return {
+          kicker: `menu, ${cursor + 1} of ${menu.length}`, title: item.label, icon: item.icon,
+          body: menuBlurb(item.key, data),
+          controls: [{ caps: ["◀", "▶"], keys: "arrow keys", does: "choose" }, { caps: ["A"], keys: "z or enter", does: `open ${item.label}` }, ...base],
+        };
+      }
+      case "list": {
+        const row = screen.rows[cursor];
+        const label = row?.kind === "item" ? row.label : screen.title;
+        const work = allWorks.find((w) => w.title === label);
+        return {
+          kicker: screen.title, title: label, icon: iconFor(screen.title),
+          meta: row?.kind === "item" ? row.sub : undefined,
+          body: work?.description,
+          image: work ? thumbOf(work) : undefined,
+          controls: [{ caps: ["▲", "▼"], keys: "arrow keys", does: "move" }, { caps: ["A"], keys: "z or enter", does: "open" }, back, ...base],
+        };
+      }
+      case "work": {
+        const work = screen.list[screen.index];
+        const links = workLinks(work);
+        const live = playing !== null ? links[playing]?.label : undefined;
+        return {
+          kicker: `${screen.index + 1} of ${screen.list.length}${live ? `, playing ${live}` : ""}`,
+          title: work.title, icon: worksIcon, meta: work.info, body: work.description, image: thumbOf(work),
+          controls: [
+            { caps: ["◀", "▶"], does: "next project" },
+            ...(links.length ? [{ caps: ["▲", "▼"], does: "pick a link, then scroll" }] : [{ caps: ["▲", "▼"], does: "scroll" }]),
+            ...(links.length ? [{ caps: ["A"], keys: "z or enter", does: links[cursor] ? `${playersOf(work).some((p) => p.label === links[cursor].label) ? "play" : "open"} ${links[cursor].label}` : "open" }] : []),
+            back, ...base,
+          ],
+        };
+      }
+      case "page": {
+        const first = screen.page.find((b) => b.body) ?? screen.page[0];
+        return {
+          kicker: screen.title, title: screen.page[0]?.heading ?? screen.title, icon: iconFor(screen.title),
+          body: first?.body ?? first?.list?.slice(0, 6).join(", "),
+          image: screen.portrait,
+          controls: [{ caps: ["▲", "▼"], keys: "arrow keys", does: "scroll" }, back, ...base],
+        };
+      }
+      case "job": {
+        const role = screen.job.roles[0];
+        return {
+          kicker: "experience", title: screen.job.company, icon: Briefcase,
+          meta: `${role.title}, ${role.period}`, body: role.bullets[0],
+          controls: [{ caps: ["▲", "▼"], keys: "arrow keys", does: "scroll" }, back, ...base],
+        };
+      }
+      case "snake":
+        return {
+          kicker: "mini game", title: "snake", icon: Joystick,
+          body: "eat, grow, and stay off the walls and your own tail. your best score stays on this device.",
+          controls: [{ caps: ["◀", "▲", "▼", "▶"], keys: "arrows or wasd", does: "steer" }, { caps: ["A"], keys: "z or enter", does: "start" }, { ...back, does: "quit" }, zoom],
+        };
+    }
+  })();
 
   const announce =
     screen.type === "menu" ? `${menu[cursor].label}` :
@@ -581,6 +685,7 @@ export default function Handheld({ data, children }: { data: CartData; children?
     case "work": view = <WorkView work={screen.list[screen.index]} linkAt={cursor} playing={playing} reduced={reduced} />; break;
     case "job": view = <JobView job={screen.job} />; break;
     case "snake": view = <Snake ref={snake} />; break;
+
   }
 
   const pad = (b: Button, label: string, className: string, children?: ReactNode) => (
@@ -603,6 +708,8 @@ export default function Handheld({ data, children }: { data: CartData; children?
         {zoomed ? <MagnifyingGlassMinus size={20} weight="bold" aria-hidden="true" /> : <MagnifyingGlassPlus size={20} weight="bold" aria-hidden="true" />}
         {zoomed ? "zoom out" : "zoom in"}
       </button>
+
+      <Assist info={assist} cart={`${data.cart} cart`} />
 
       <Body3D stageRef={device} zoomed={zoomed} zoomStyle={zoomStyle} reduced={reduced} cart={data.cart}>
       <div className="hh-device">

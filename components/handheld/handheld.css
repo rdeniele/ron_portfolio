@@ -796,3 +796,188 @@
 @media (prefers-reduced-motion: reduce) {
   .hh-docwrap, .hh-docwrap[data-open="on"] { transition: none; transform: none; }
 }
+
+/* -------------------------------------------- readable assist, wide screens */
+
+.hh-assist { display: none; }
+
+@media (min-width: 1100px) and (min-height: 640px) {
+  .hh-assist {
+    --w: min(92vw, calc((100dvh - 72px) * 0.608), 470px);
+    --gap: clamp(40px, 6vw, 150px);
+    --col: min(380px, calc((100vw - var(--w)) / 2 - var(--gap) - 40px));
+    display: block;
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    transition: opacity 260ms ease;
+  }
+  .hh-room[data-zoomed="on"] .hh-assist { opacity: 0; }
+  .hh-keys { display: none; }
+}
+
+.hh-assist-panel {
+  position: absolute;
+  width: var(--col);
+  background: var(--s4);
+  color: var(--s1);
+  /* a pixel border: four flat sides leave the corners notched, then a hard shadow */
+  box-shadow:
+    0 -4px 0 0 var(--s1),
+    0 4px 0 0 var(--s1),
+    -4px 0 0 0 var(--s1),
+    4px 0 0 0 var(--s1),
+    10px 12px 0 0 color-mix(in oklab, var(--s2) 55%, transparent);
+}
+.hh-assist-panel::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(0deg, #0000 0 2px, #00000010 2px 3px),
+    repeating-linear-gradient(90deg, #0000 0 2px, #0000000a 2px 3px);
+}
+.hh-assist-panel.is-now { right: calc(50% + var(--w) / 2 + var(--gap)); top: 11vh; }
+.hh-assist-panel.is-read { right: calc(50% + var(--w) / 2 + var(--gap) - 24px); top: 58vh; width: calc(var(--col) + 24px); }
+.hh-assist-panel.is-pic { left: calc(50% + var(--w) / 2 + var(--gap) + 20px); top: 8vh; width: calc(var(--col) - 20px); pointer-events: auto; }
+.hh-assist-panel.is-how { left: calc(50% + var(--w) / 2 + var(--gap)); top: 63vh; }
+.hh-room[data-zoomed="on"] .hh-assist-panel.is-pic { pointer-events: none; }
+
+/* the ai assist panel holds the live chat; cqw sizes follow the panel here */
+.hh-assist-chat { position: relative; container-type: inline-size; height: min(400px, calc(54vh - 90px)); }
+.hh-assist-chat .hh-chat-log { padding: 12px 14px; gap: 10px; }
+.hh-assist-chat .hh-chat-intro,
+.hh-assist-chat .hh-chat-line { font-size: 16px; }
+.hh-assist-chat .hh-chat-picks button { font-size: 15px; padding: 5px 8px; gap: 6px; }
+.hh-assist-chat .hh-chat-line b { font-size: 9px; }
+.hh-assist-chat .hh-chat-form { padding: 8px 10px; gap: 8px; border-top-width: 4px; }
+.hh-assist-chat .hh-chat-form input { font-size: 15px; padding: 7px 9px; border-width: 3px; }
+.hh-assist-chat .hh-chat-form input:focus { outline-width: 3px; outline-offset: 2px; }
+.hh-assist-chat .hh-chat-form button { font-size: 9px; padding: 0 12px; }
+.hh-assist-chat .hh-assist-picture.is-sparkle { width: 46%; justify-self: center; margin-block: 2px 4px; }
+
+.hh-assist-bar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--s3);
+  border-bottom: 4px solid var(--s1);
+  font: 10px/1.2 var(--f-pixel);
+  text-transform: uppercase;
+}
+.hh-assist-body { position: relative; padding: 16px 18px 18px; }
+
+.hh-assist-head { display: grid; grid-template-columns: auto 1fr; gap: 16px; align-items: center; }
+.hh-assist-src { position: absolute; width: 1px; height: 1px; overflow: hidden; opacity: 0; }
+.hh-assist-icon { width: 84px; height: 84px; image-rendering: pixelated; }
+.hh-assist-head .hh-assist-picture { width: 84px; max-height: 112px; }
+.hh-assist-kicker { font: 10px/1.5 var(--f-pixel); text-transform: uppercase; opacity: .75; }
+.hh-assist-title {
+  margin-top: 6px;
+  font: 17px/1.35 var(--f-pixel);
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.hh-assist-meta { margin-top: 8px; font: 15px/1.35 var(--f-screen); opacity: .8; }
+
+.hh-assist-text {
+  font: 19px/1.45 var(--f-screen);
+  display: -webkit-box;
+  -webkit-line-clamp: 6;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.hh-assist-frame { display: grid; place-items: center; padding: 14px; }
+.hh-assist-picture {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 34vh;
+  object-fit: contain;
+  image-rendering: pixelated;
+  box-shadow: 0 0 0 4px var(--s1);
+}
+.hh-assist-picture.is-sparkle { width: 78%; box-shadow: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hh-assist-picture.is-sparkle { animation: hh-bob 2.4s steps(2, jump-none) infinite; }
+}
+@keyframes hh-bob { 50% { transform: translateY(-6px); } }
+
+.hh-assist-controls { display: grid; gap: 10px; list-style: none; }
+.hh-assist-controls li { display: grid; grid-template-columns: 112px 1fr; gap: 12px; align-items: center; }
+.hh-caps { display: flex; flex-wrap: wrap; gap: 4px; }
+.hh-caps kbd {
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  background: var(--s1);
+  color: var(--s4);
+  box-shadow: 0 3px 0 0 var(--s2);
+  font: 9px/1 var(--f-pixel);
+  text-transform: uppercase;
+}
+.hh-caps kbd.is-wide { padding: 0 7px; }
+.hh-does { display: grid; font: 17px/1.25 var(--f-screen); }
+.hh-does small { font: 9px/1.6 var(--f-pixel); text-transform: uppercase; opacity: .7; }
+
+/* stray sprite pixels in the screen's shades */
+.hh-sparks { position: absolute; inset: 0; }
+.hh-sparks span {
+  position: absolute;
+  width: calc(var(--n) * 6px);
+  height: calc(var(--n) * 6px);
+  background: var(--s3);
+  box-shadow: calc(var(--n) * 6px) calc(var(--n) * 6px) 0 0 var(--s2);
+  opacity: .55;
+}
+.hh-sparks span:nth-child(3n) { background: var(--s2); box-shadow: calc(var(--n) * -6px) calc(var(--n) * 6px) 0 0 var(--s1); }
+@media (prefers-reduced-motion: no-preference) {
+  .hh-sparks span { animation: hh-twinkle 2.8s steps(1, end) infinite; }
+}
+@keyframes hh-twinkle { 0%, 60% { opacity: .55; } 61%, 80% { opacity: .15; } 81% { opacity: .8; } }
+
+/* ------------------------------------------------------------ ask about me */
+
+.hh-chat { position: absolute; inset: 0; display: grid; grid-template-rows: minmax(0, 1fr) auto; }
+.hh-chat-log { overflow-y: auto; padding: 2.4cqw 3.4cqw; display: grid; align-content: start; gap: 2.4cqw; overscroll-behavior: contain; touch-action: pan-y; }
+.hh-chat-intro { font: 4.4cqw/1.35 var(--f-screen); }
+.hh-chat-picks { display: grid; gap: 1cqw; list-style: none; }
+.hh-chat-picks button {
+  display: flex; gap: 1.6cqw; width: 100%; padding: 1.2cqw 1.6cqw;
+  border: 0; background: none; color: inherit; text-align: left;
+  font: 4.2cqw/1.25 var(--f-screen); cursor: pointer;
+}
+.hh-chat-picks button.is-on { background: var(--s1); color: var(--s4); }
+.hh-chat-line { display: grid; gap: 0.6cqw; font: 4.3cqw/1.38 var(--f-screen); white-space: pre-wrap; overflow-wrap: anywhere; }
+.hh-chat-line b { font: 2.6cqw/1.2 var(--f-pixel); text-transform: uppercase; opacity: .7; }
+.hh-chat-line.is-user { justify-self: end; max-width: 88%; padding: 1.4cqw 2cqw; background: var(--s1); color: var(--s4); }
+.hh-chat-line.is-user b { opacity: .8; }
+.hh-chat-dots { letter-spacing: .3em; }
+@media (prefers-reduced-motion: no-preference) {
+  .hh-chat-dots { animation: hh-dots 900ms steps(2, jump-none) infinite; }
+}
+@keyframes hh-dots { 50% { opacity: .25; } }
+
+.hh-chat-form { display: grid; grid-template-columns: 1fr auto; gap: 1.6cqw; padding: 1.6cqw 2.4cqw; border-top: 0.6cqw solid var(--s1); background: var(--s3); }
+.hh-chat-form.is-on { box-shadow: inset 0 0 0 0.8cqw var(--s1); }
+.hh-chat-form input {
+  min-width: 0; padding: 1.2cqw 1.8cqw; border: 0.6cqw solid var(--s1); border-radius: 0;
+  background: var(--s4); color: var(--s1); font: 4.2cqw/1.2 var(--f-screen);
+  cursor: text;
+}
+.hh-chat-form input::placeholder { color: var(--s2); }
+.hh-chat-form input:focus { outline: 0.6cqw solid var(--s1); outline-offset: 0.4cqw; }
+.hh-chat-form button {
+  padding: 0 2.6cqw; border: 0; background: var(--s1); color: var(--s4);
+  font: 2.8cqw/1 var(--f-pixel); text-transform: uppercase; cursor: pointer;
+}
+.hh-chat-form :disabled { opacity: .55; cursor: default; }
