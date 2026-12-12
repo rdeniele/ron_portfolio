@@ -361,6 +361,15 @@ export const works: Work[] = [
     image: "/works/web development and design/HTVR-B4hj3Yjo.png",
   },
   {
+    title: "camelback road",
+    category: "web development & design",
+    description:
+      "scroll-driven listing page for a luxury estate at the foot of camelback mountain - a cinematic property tour for a real estate brokerage.",
+    image: "/works/web development and design/live-camelback-road.webp",
+    liveUrl: "https://camelbackroad.vercel.app",
+    links: [{ label: "visit site", href: "https://camelbackroad.vercel.app" }],
+  },
+  {
     title: "artbliss hotel",
     category: "web development & design",
     description:
