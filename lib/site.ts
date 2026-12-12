@@ -1228,3 +1228,36 @@ export const contact = {
 
 export const careerBlurb =
   "the roles that shaped how i work today, from interning on backend systems to building web apps, running marketing analytics, to working across development and marketing at once.";
+
+/**
+ * the dev persona's pitch and stack. shown on /web and fed to its metadata and
+ * structured data, so the page and what search and answer engines read agree.
+ */
+export const devProfile = {
+  role: "full stack & AI-native developer",
+  jobTitle: "Full Stack Web, Mobile and Desktop App Developer",
+  pitch:
+    "Multidisciplinary developer, designer, and creator. I plan, architect, design, build, and ship products end to end, then market them with video and content.",
+  process: ["plan", "architect", "design", "build", "ship", "manage"],
+  availability: "open to full-time, contract, and freelance work",
+  stack: [
+    "next.js",
+    "react",
+    "react native",
+    "typescript",
+    "node.js",
+    "laravel",
+    "php",
+    "python",
+    "django",
+    ".net",
+    "supabase",
+    "postgresql",
+    "mysql",
+    "tailwind css",
+    "html & css",
+    "PERN stack",
+    "claude code",
+    "codex",
+  ],
+};

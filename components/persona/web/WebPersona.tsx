@@ -34,7 +34,7 @@ import {
   type Platform,
 } from "@/lib/personas";
 import { products } from "@/lib/shop";
-import { identity, services } from "@/lib/site";
+import { devProfile, identity, services } from "@/lib/site";
 
 const platformLabel: Record<Platform, string> = { web: "web", mobile: "android", desktop: "desktop" };
 
@@ -92,15 +92,15 @@ function ProfileLink({
       <button
         type="button"
         onClick={() => openPanel(panel)}
-        className="press group flex min-h-12 w-full items-center gap-3 rounded-md px-2 text-left hover:bg-sunk"
+        className="press group flex min-h-12 w-full items-center gap-3 rounded-md px-2 text-left hover:bg-sunk [@media(max-height:1000px)]:md:min-h-11"
       >
         <Icon size={18} aria-hidden="true" className="shrink-0 text-accent" />
         <span className="shrink-0 text-fine font-medium text-ink">{name(panel)}</span>
-        <span className="min-w-0 flex-1 truncate text-right text-micro text-faint">{hint}</span>
+        <span className="min-w-0 flex-1 truncate text-right text-micro text-faint [@media(max-height:1000px)]:md:sr-only">{hint}</span>
         <ArrowUpRight
           size={16}
           aria-hidden="true"
-          className="shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
+          className="ml-auto shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
         />
       </button>
     </li>
@@ -299,7 +299,7 @@ export default function WebPersona() {
         {/* profile: who i am, then everything else one click away */}
         <section
           aria-labelledby="web-intro"
-          className="rise scroll-area flex flex-col gap-5 rounded-lg border border-line bg-surface p-5 md:col-span-5 md:min-h-0 lg:col-span-4 lg:p-7 [@media(max-height:760px)]:lg:p-5"
+          className="rise scroll-area flex flex-col gap-5 [@media(max-height:1000px)]:md:gap-3 rounded-lg border border-line bg-surface p-5 md:col-span-5 md:min-h-0 lg:col-span-4 lg:p-7 [@media(max-height:760px)]:lg:p-5"
         >
           <div>
             <div className="flex items-center gap-3">
@@ -308,19 +308,46 @@ export default function WebPersona() {
               </span>
               <span className="text-fine leading-tight">
                 <span className="block font-semibold capitalize text-ink">{identity.name}</span>
-                <span className="block text-muted">web & app developer</span>
+                <span className="block text-muted">{devProfile.role}</span>
+                <span className="mt-1 flex items-center gap-1.5 text-micro text-faint">
+                  <span className="relative flex h-2 w-2" aria-hidden="true">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 motion-reduce:hidden" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-accent" />
+                  </span>
+                  {devProfile.availability}
+                </span>
               </span>
             </div>
+            
             <h1
               id="web-intro"
-              className="mt-5 text-[clamp(1.4rem,min(2.6vh,2.1vw)+0.7rem,2.3rem)] font-semibold leading-[1.05] tracking-[-0.03em] text-ink"
+              className="mt-5 [@media(max-height:1000px)]:md:mt-3 text-[1.35rem] lg:text-[clamp(1.3rem,min(2.3vh,1.9vw)+0.7rem,2.2rem)] font-semibold leading-[1.08] tracking-[-0.03em] text-ink"
             >
-              I design and build websites, mobile apps, and Windows apps.
+              I plan, design, and build websites, mobile apps, and Windows apps, from idea to launch.
             </h1>
-            <p className="mt-3 max-w-[42ch] text-body leading-relaxed text-muted [@media(max-height:760px)]:md:hidden">
-              Sites and web apps for brands, plus Android and desktop apps like Tambay, Alphadron, and BetaCode.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
+            <p className="mt-3 max-w-[48ch] text-fine leading-relaxed text-muted">{devProfile.pitch}</p>
+
+            <ol aria-label="how i work" className="mt-4 [@media(max-height:1000px)]:md:sr-only flex flex-wrap items-center gap-x-1.5 gap-y-1 font-mono text-micro text-faint">
+              {devProfile.process.map((step, i) => (
+                <li key={step} className="flex items-center gap-1.5">
+                  {i > 0 && <ArrowRight size={10} aria-hidden="true" />}
+                  <span className="text-ink">{step}</span>
+                </li>
+              ))}
+            </ol>
+
+            <div className="mt-4">
+              <h2 className="font-mono text-micro uppercase tracking-wide text-faint [@media(max-height:1000px)]:md:sr-only">stack</h2>
+              <ul aria-label="tech stack" className="mt-2 [@media(max-height:1000px)]:md:mt-0 flex flex-wrap gap-1.5">
+                {devProfile.stack.map((t) => (
+                  <li key={t} className="rounded-sm border border-line bg-sunk px-1.5 py-0.5 font-mono text-micro text-muted">
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="mt-5 [@media(max-height:1000px)]:md:mt-4 flex flex-wrap gap-2">
               <button
                 type="button"
                 onClick={() => openPanel("contact")}
@@ -340,8 +367,8 @@ export default function WebPersona() {
             </div>
           </div>
 
-          <nav aria-label="more about ron" className="mt-auto border-t border-line pt-3">
-            <ul className="-mx-2 flex flex-col">
+          <nav aria-label="more about ron" className="mt-auto border-t border-line pt-3 [@media(max-height:1000px)]:md:pt-2">
+            <ul className="-mx-2 flex flex-col [@media(max-height:1000px)]:md:grid [@media(max-height:1000px)]:md:grid-cols-2 [@media(max-height:1000px)]:md:gap-x-2">
               <ProfileLink
                 panel="career"
                 icon={Briefcase}

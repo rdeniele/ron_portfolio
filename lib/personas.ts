@@ -32,9 +32,9 @@ export const personaMeta: Record<
   web: {
     path: "/web",
     discipline: "web",
-    title: "web & app developer",
+    title: "full stack web & app developer",
     description:
-      "web, mobile, and windows app work by ron deniele d. paragoso: websites and landing pages, web apps, android apps, and desktop apps, designed and built end to end.",
+      "ron deniele d. paragoso is a multidisciplinary, AI-native full stack developer who plans, architects, designs, and builds websites, web apps, android apps, and windows apps from idea to launch, with next.js, react, react native, typescript, laravel, django, .net, supabase, and postgresql.",
   },
   game: {
     path: "/web/game",
