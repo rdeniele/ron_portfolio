@@ -24,6 +24,7 @@ import {
   type Icon,
 } from "@phosphor-icons/react";
 import { playersOf, thumbOf } from "@/components/persona/media";
+import Body3D from "./Body3D";
 import Snake, { type SnakeHandle } from "./Snake";
 import { carts, type CartData, type CartJob, type CartLink, type CartPage, type CartWork } from "./data";
 import "./handheld.css";
@@ -603,7 +604,8 @@ export default function Handheld({ data, children }: { data: CartData; children?
         {zoomed ? "zoom out" : "zoom in"}
       </button>
 
-      <div className="hh-device" ref={device} style={zoomed ? zoomStyle : undefined}>
+      <Body3D stageRef={device} zoomed={zoomed} zoomStyle={zoomStyle} reduced={reduced} cart={data.cart}>
+      <div className="hh-device">
         <div className="hh-top" aria-hidden="true">
           <span className="hh-top-label">◀ off ● on ▶</span>
         </div>
@@ -645,7 +647,9 @@ export default function Handheld({ data, children }: { data: CartData; children?
         </div>
 
         <div className="hh-speaker" aria-hidden="true">{Array.from({ length: 6 }, (_, i) => <span key={i} />)}</div>
+        <span className="hh-sheen" aria-hidden="true" />
       </div>
+      </Body3D>
 
       {zoomed && (
         <div className="hh-zoombar" role="group" aria-label="Screen controls">

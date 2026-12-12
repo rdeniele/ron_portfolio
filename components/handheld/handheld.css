@@ -87,21 +87,171 @@
 
 /* ------------------------------------------------------------------ device */
 
-.hh-device {
+/* the stage holds the 3d body; zoom measures and scales the stage */
+.hh-stage {
   --w: min(92vw, calc((100dvh - 72px) * 0.608), 470px);
+  --d: 27cqw;
+  --h: calc(100cqw * 148 / 90);
   position: relative;
   container-type: inline-size;
   width: var(--w);
   aspect-ratio: 90 / 148;
+  perspective: calc(var(--w) * 4.2);
+  transition: transform 460ms cubic-bezier(.2, .8, .2, 1);
+  z-index: 1;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+.hh-stage.is-dragging { cursor: grabbing; }
+.hh-room[data-zoomed="on"] .hh-stage { cursor: auto; }
+
+.hh-body {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateX(-10deg) rotateY(-16deg);
+}
+
+/* the front face: flat, live, and the only side with controls */
+.hh-device {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
   border-radius: 3cqw 3cqw 17cqw 3cqw;
   background: var(--shell);
   box-shadow:
     inset 0.8cqw 0.8cqw 0 var(--shell-hi),
-    inset -1cqw -1.2cqw 0 var(--shell-lo),
-    0 3cqw 6cqw -2cqw #0003;
-  transition: transform 460ms cubic-bezier(.2, .8, .2, 1);
-  z-index: 1;
+    inset -1cqw -1.2cqw 0 var(--shell-lo);
+  backface-visibility: hidden;
+  /* keeps hit testing exact for the slanted a and b keys while tilted */
+  isolation: isolate;
+  cursor: auto;
 }
+.hh-stage:not(.is-dragging) .hh-device { cursor: grab; }
+.hh-device :is(button, a, .hh-screen) { cursor: pointer; }
+.hh-device .hh-screen { cursor: auto; }
+
+/* light sliding across the plastic as it turns */
+.hh-sheen {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: linear-gradient(112deg, transparent calc(28% + var(--sheen, 0) * 1.6%), #fff6 calc(42% + var(--sheen, 0) * 1.6%), transparent calc(56% + var(--sheen, 0) * 1.6%));
+  mix-blend-mode: soft-light;
+  opacity: .7;
+}
+.hh-room[data-zoomed="on"] .hh-sheen { opacity: 0; }
+
+/* everything behind the face */
+.hh-shell3d { position: absolute; inset: 0; transform-style: preserve-3d; pointer-events: none; }
+
+.hh-layer {
+  position: absolute;
+  inset: 0.6cqw;
+  border-radius: 3cqw 3cqw 17cqw 3cqw;
+  background: color-mix(in oklab, var(--shell-lo) calc(100% - var(--i) * 30%), #000);
+  transform: translateZ(calc(var(--d) * var(--i) * -1));
+}
+
+.hh-wall { position: absolute; }
+/* a seam runs round the middle, where the two halves of the shell meet */
+.hh-wall.is-top {
+  top: 0; left: 3cqw; width: 94cqw; height: var(--d);
+  transform-origin: top center;
+  transform: rotateX(-90deg);
+  background: linear-gradient(var(--shell-hi) 0 54%, var(--shell-lo) 54% 56%, var(--shell-hi) 56%);
+}
+.hh-wall.is-bottom {
+  bottom: 0; left: 3cqw; width: 80cqw; height: var(--d);
+  transform-origin: bottom center;
+  transform: rotateX(90deg);
+  background: linear-gradient(0deg, color-mix(in oklab, var(--shell-lo), #000 22%) 0 54%, color-mix(in oklab, var(--shell-lo), #000 40%) 54% 56%, color-mix(in oklab, var(--shell-lo), #000 22%) 56%);
+}
+.hh-wall.is-left {
+  top: 3cqw; left: 0; width: var(--d); height: calc(var(--h) - 6cqw);
+  transform-origin: left center;
+  transform: rotateY(90deg);
+  background: linear-gradient(90deg, var(--shell) 0 54%, var(--shell-lo) 54% 56%, var(--shell) 56%);
+}
+.hh-wall.is-right {
+  top: 3cqw; right: 0; width: var(--d); height: calc(var(--h) - 20cqw);
+  transform-origin: right center;
+  transform: rotateY(-90deg);
+  background: linear-gradient(270deg, var(--shell-lo) 0 54%, color-mix(in oklab, var(--shell-lo), #000 25%) 54% 56%, var(--shell-lo) 56%);
+}
+
+.hh-back {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 9cqw auto 1fr;
+  justify-items: center;
+  gap: 8cqw;
+  padding: 0 9cqw 12cqw;
+  border-radius: 3cqw 3cqw 3cqw 17cqw;
+  background: var(--shell);
+  box-shadow: inset -0.8cqw 0.8cqw 0 var(--shell-hi), inset 1cqw -1.2cqw 0 var(--shell-lo);
+  color: var(--shell-ink);
+  transform: translateZ(calc(var(--d) * -1)) rotateY(180deg);
+  backface-visibility: hidden;
+}
+.hh-back-slot { width: 78cqw; height: 4cqw; border-radius: 0 0 1cqw 1cqw; background: color-mix(in oklab, var(--shell-lo), #000 45%); }
+.hh-back-label {
+  display: grid;
+  gap: 1.6cqw;
+  width: 70cqw;
+  padding: 5cqw 5cqw 5.5cqw;
+  border-radius: 2cqw;
+  background: var(--shell-hi);
+  box-shadow: inset 0 0 0 0.6cqw var(--shell-lo);
+  font: 2.6cqw/1.3 var(--f-pixel);
+  text-transform: uppercase;
+}
+.hh-back-label b { font: italic 800 6.4cqw/1 var(--f-brand); text-transform: none; color: var(--btn); }
+.hh-back-door {
+  align-self: end;
+  display: grid;
+  align-content: center;
+  gap: 2.2cqw;
+  width: 62cqw;
+  height: 44cqw;
+  padding: 0 8cqw;
+  border-radius: 3cqw;
+  box-shadow: inset 0 0 0 0.6cqw var(--shell-lo), inset 0.6cqw 0.6cqw 0 0.6cqw var(--shell-hi);
+}
+.hh-back-door i { height: 1.4cqw; border-radius: 1cqw; background: var(--shell-lo); }
+
+/* the cartridge in its slot, poking out of the top */
+.hh-cart3d {
+  position: absolute;
+  top: -8cqw;
+  left: 13cqw;
+  width: 74cqw;
+  height: 8cqw;
+  transform-style: preserve-3d;
+}
+.hh-cart3d > span { position: absolute; background: #4a4950; }
+.hh-cart3d .is-front { inset: 0; transform: translateZ(calc(var(--d) * -.4)); background: repeating-linear-gradient(90deg, #55545c 0 2.4cqw, #47464d 2.4cqw 3cqw); }
+.hh-cart3d .is-back { inset: 0; display: grid; place-items: center; transform: translateZ(calc(var(--d) * -.84)) rotateY(180deg); background: #3e3d44; }
+.hh-cart3d .is-back b { padding: 0.6cqw 3cqw; background: var(--btn); color: #fff; font: 2.4cqw/1.2 var(--f-pixel); text-transform: uppercase; }
+.hh-cart3d .is-top { top: 0; left: 0; width: 100%; height: calc(var(--d) * .44); transform-origin: top center; transform: translateZ(calc(var(--d) * -.4)) rotateX(-90deg); background: #6a6971; }
+.hh-cart3d .is-left { top: 0; left: 0; width: calc(var(--d) * .44); height: 100%; transform-origin: left center; transform: translateZ(calc(var(--d) * -.4)) rotateY(90deg); background: #5a5960; }
+.hh-cart3d .is-right { top: 0; right: 0; width: calc(var(--d) * .44); height: 100%; transform-origin: right center; transform: translateZ(calc(var(--d) * -.4)) rotateY(-90deg); background: #38373d; }
+
+.hh-floor {
+  position: absolute;
+  left: 6%;
+  right: 6%;
+  bottom: -9cqw;
+  height: 12cqw;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, #0005, #0000);
+  filter: blur(2cqw);
+  transition: opacity 300ms ease;
+}
+.hh-room[data-zoomed="on"] .hh-floor { opacity: 0; }
 
 .hh-top {
   display: flex;
@@ -580,7 +730,7 @@
 @media (hover: none), (max-height: 640px) { .hh-keys { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .hh-device { transition: none; }
+  .hh-stage { transition: none; }
 }
 
 /* ------------------------------------------------------------ text version */
