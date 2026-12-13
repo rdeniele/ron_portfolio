@@ -9,6 +9,8 @@ const LAYERS = 12;
 type Props = {
   children: ReactNode;
   cart: string;
+  /** the label on the cartridge's face, seen when it slides out between tour sections */
+  label: string;
   zoomed: boolean;
   zoomStyle: CSSProperties;
   reduced: boolean;
@@ -79,7 +81,7 @@ function kick(st: Spin) {
  * flat, interactive page at z = 0; walls, corners, the back and the cartridge
  * are built behind it. drag the shell to turn it, let go and it settles back.
  */
-export default function Body3D({ children, cart, zoomed, zoomStyle, reduced, stageRef }: Props) {
+export default function Body3D({ children, cart, label, zoomed, zoomStyle, reduced, stageRef }: Props) {
   const body = useRef<HTMLDivElement>(null);
   const [dragging, setDragging] = useState(false);
   const s = useRef<Spin>(spin());
@@ -170,7 +172,7 @@ export default function Body3D({ children, cart, zoomed, zoomStyle, reduced, sta
           <span className="hh-wall is-right" />
           <span className="hh-wall is-bottom" />
           <div className="hh-cart3d">
-            <span className="is-front" />
+            <span className="is-front"><b className="hh-cart3d-label"><small>{cart} cart</small>{label}</b></span>
             <span className="is-top" />
             <span className="is-left" />
             <span className="is-right" />

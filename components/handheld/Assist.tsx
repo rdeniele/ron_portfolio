@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import NextImage from "next/image";
+import { CaretLeft, CaretRight, X } from "@phosphor-icons/react";
 import type { Icon } from "@phosphor-icons/react";
 import Chat from "./Chat";
 
@@ -12,8 +14,11 @@ export type AssistInfo = {
   meta?: string;
   body?: string;
   icon: Icon;
-  /** the picture on screen, if there is one, redrawn in pixels */
-  image?: string;
+  /** pictures of what is on screen, redrawn as color pixel art */
+  pictures?: string[];
+  links?: { label: string; href: string }[];
+  /** more to read when there is no picture */
+  more?: string[];
   controls: AssistControl[];
 };
 
@@ -22,8 +27,8 @@ const shades = (el: Element) => {
   return [1, 2, 3, 4].map((n) => css.getPropertyValue(`--s${n}`).trim());
 };
 
-/** the picture on screen at 56 pixels wide, in the screen's four shades */
-function PixelPicture({ src }: { src: string }) {
+/** a picture redrawn as color pixel art: few pixels, few colors, hard edges, no blur */
+function PixelPicture({ src, width = 72, alt }: { src: string; width?: number; alt: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
     const c = canvas.current;
@@ -33,30 +38,30 @@ function PixelPicture({ src }: { src: string }) {
     img.onload = () => {
       const g = c.getContext("2d", { willReadFrequently: true });
       if (!alive || !g) return;
-      const w = 56, h = Math.max(1, Math.min(80, Math.round((w * img.naturalHeight) / img.naturalWidth)));
+      const w = width, h = Math.max(1, Math.min(Math.round(width * 1.4), Math.round((w * img.naturalHeight) / img.naturalWidth)));
       c.width = w; c.height = h;
+      g.imageSmoothingEnabled = true;
       g.drawImage(img, 0, 0, w, h);
       try {
         const px = g.getImageData(0, 0, w, h);
-        const pal = shades(c).map((hex) => [1, 3, 5].map((i) => parseInt(hex.slice(i, i + 2), 16)));
-        // ordered dither into four shades, like the screen's own tint
+        // ordered dither into a few levels per channel, so it reads as pixel art in its own colors
         const bayer = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
+        const levels = 5, step = 255 / (levels - 1);
         for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
           const i = (y * w + x) * 4;
-          const lum = (px.data[i] * 0.3 + px.data[i + 1] * 0.59 + px.data[i + 2] * 0.11) / 255;
-          const level = Math.max(0, Math.min(3, Math.floor(lum * 3.2 + (bayer[(y % 4) * 4 + (x % 4)] / 16 - 0.5) * 0.9)));
-          const [r, gg, b] = pal[level];
-          px.data[i] = r; px.data[i + 1] = gg; px.data[i + 2] = b; px.data[i + 3] = 255;
+          const d = (bayer[(y % 4) * 4 + (x % 4)] / 16 - 0.5) * step * 0.85;
+          for (let k = 0; k < 3; k++) px.data[i + k] = Math.max(0, Math.min(255, Math.round((px.data[i + k] + d) / step) * step));
+          px.data[i + 3] = 255;
         }
         g.putImageData(px, 0, 0);
       } catch {
-        /* a picture from another site cannot be read back; leave it as drawn */
+        /* a picture from another site cannot be read back; it still shows in big pixels, just undithered */
       }
     };
     img.src = src;
     return () => { alive = false; };
-  }, [src]);
-  return <canvas ref={canvas} className="hh-assist-picture" />;
+  }, [src, width]);
+  return <canvas ref={canvas} className="hh-assist-picture" role="img" aria-label={alt} />;
 }
 
 /** a four point sparkle, the usual sign for ai, drawn on a grid */
@@ -163,6 +168,24 @@ const SPARKS = [
  * accessibility tree; the ai assist panel is a real chat and stays in it.
  */
 export default function Assist({ info, cart, touring }: { info: AssistInfo; cart: string; touring: boolean }) {
+  const pictures = info.pictures ?? [];
+  const links = (info.links ?? []).slice(0, 5);
+  const more = (info.more ?? []).filter(Boolean).slice(0, 4);
+  /** which picture is open full size and sharp, if any */
+  const [viewing, setViewing] = useState<number | null>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+  const open = viewing !== null && viewing < pictures.length;
+  useEffect(() => {
+    const d = dialog.current;
+    if (!d) return;
+    if (open && !d.open) d.showModal();
+    if (!open && d.open) d.close();
+  }, [open]);
+  // a new screen closes the viewer
+  const shown = pictures.join("|");
+  const [lastShown, setLastShown] = useState(shown);
+  if (shown !== lastShown) { setLastShown(shown); setViewing(null); }
+  const flip = (d: number) => setViewing((v) => (v === null ? v : (v + d + pictures.length) % pictures.length));
   return (
     <div className="hh-assist">
       <div className="hh-sparks" aria-hidden="true">
@@ -175,7 +198,7 @@ export default function Assist({ info, cart, touring }: { info: AssistInfo; cart
       <section className="hh-assist-panel is-now" aria-hidden="true">
         <header className="hh-assist-bar"><span>now on screen</span><span>{cart}</span></header>
         <div className="hh-assist-body hh-assist-head">
-          {info.image ? <PixelPicture key={info.image} src={info.image} /> : <PixelIcon icon={info.icon} name={info.title} />}
+          <PixelIcon icon={info.icon} name={info.title} />
           <div>
             <p className="hh-assist-kicker">{info.kicker}</p>
             <h2 className="hh-assist-title">{info.title}</h2>
@@ -190,6 +213,39 @@ export default function Assist({ info, cart, touring }: { info: AssistInfo; cart
           <p className="hh-assist-text">{info.body || "use the buttons or your keyboard. everything on the screen shows up here too, big enough to read."}</p>
         </div>
       </section>
+
+      {(pictures.length > 0 || links.length > 0 || more.length > 0) && (
+        <section className="hh-assist-panel is-media" aria-label={`${info.title}: ${pictures.length ? "pictures" : "more"}${links.length ? " and links" : ""}`}>
+          <header className="hh-assist-bar" aria-hidden="true">
+            <span>{pictures.length ? (links.length ? "pictures and links" : "pictures") : links.length ? "links" : "more"}</span>
+            <span>{"\u25A0"}</span>
+          </header>
+          <div className="hh-assist-body hh-assist-media">
+            {links.length > 0 && (
+              <ul className="hh-assist-links">
+                {links.map((l) => (
+                  <li key={l.href}>
+                    <a href={l.href} {...(/^(https?:|mailto:)/.test(l.href) ? { target: "_blank", rel: "noopener noreferrer" } : {})}>{"\u25B6"} {l.label}</a>
+                  </li>
+                ))}
+              </ul>
+            )}
+            {pictures.length > 0 && (
+              <div className={`hh-assist-gallery is-${pictures.length}`}>
+                {pictures.map((src, i) => (
+                  <button key={src} type="button" className="hh-assist-zoom" onClick={() => setViewing(i)} aria-label={`See ${info.title}, picture ${i + 1}, full size`}>
+                    <PixelPicture src={src} width={i === 0 ? 96 : 64} alt="" />
+                    <span className="hh-assist-zoom-tag" aria-hidden="true">view</span>
+                  </button>
+                ))}
+              </div>
+            )}
+            {!pictures.length && more.length > 0 && (
+              <ul className="hh-assist-more">{more.map((m) => <li key={m}>{m}</li>)}</ul>
+            )}
+          </div>
+        </section>
+      )}
 
       </div>
 
@@ -216,6 +272,36 @@ export default function Assist({ info, cart, touring }: { info: AssistInfo; cart
         </ul>
       </section>
       </div>
+
+      <dialog
+        ref={dialog}
+        className="hh-viewer"
+        aria-label={open ? `${info.title}, picture ${viewing! + 1} of ${pictures.length}` : "Picture"}
+        onClose={() => setViewing(null)}
+        onClick={(e) => { if (e.target === e.currentTarget) setViewing(null); }}
+        onKeyDown={(e) => {
+          if (e.key === "ArrowLeft") { e.preventDefault(); flip(-1); }
+          if (e.key === "ArrowRight") { e.preventDefault(); flip(1); }
+        }}
+      >
+        {open && (
+          <figure className="hh-viewer-figure">
+            <NextImage src={pictures[viewing!]} alt={`${info.title}, picture ${viewing! + 1}`} width={0} height={0} sizes="92vw" className="hh-viewer-img" />
+            <figcaption className="hh-viewer-bar">
+              <span>{info.title}{pictures.length > 1 ? `, ${viewing! + 1} of ${pictures.length}` : ""}</span>
+              <span className="hh-viewer-actions">
+                {pictures.length > 1 && (
+                  <>
+                    <button type="button" onClick={() => flip(-1)} aria-label="Previous picture"><CaretLeft weight="bold" aria-hidden="true" /></button>
+                    <button type="button" onClick={() => flip(1)} aria-label="Next picture"><CaretRight weight="bold" aria-hidden="true" /></button>
+                  </>
+                )}
+                <button type="button" onClick={() => setViewing(null)} aria-label="Close" autoFocus><X weight="bold" aria-hidden="true" /></button>
+              </span>
+            </figcaption>
+          </figure>
+        )}
+      </dialog>
     </div>
   );
 }

@@ -268,6 +268,12 @@ const workLinks = (work: CartWork): CartLink[] => {
   ];
 };
 
+/** up to three pictures of a project, for the side panel */
+const picturesOf = (work: CartWork) => {
+  const all = [thumbOf(work), ...(work.images ?? [])].filter((x): x is string => !!x);
+  return [...new Set(all)].slice(0, 3);
+};
+
 /* ---------------------------------------------------------------- handheld */
 
 /** the same query that shows the side panels in handheld.css */
@@ -444,6 +450,11 @@ export default function Handheld({ data, children }: { data: CartData; children?
   ];
   const tourWeight = tour.reduce((a, t) => a + t.weight, 0);
   const tourStart = (i: number) => tour.slice(0, i).reduce((a, t) => a + t.weight, 0);
+  /** each part of the portfolio is a cartridge; works and jobs share theirs */
+  const sectionLabel = (stop: TourStop) =>
+    stop.menuKey === "" ? "welcome" : allMenu.find((m) => m.key === stop.menuKey)?.label ?? stop.label;
+  /** where each new section starts, in tour units: the cartridge swaps there */
+  const swaps = tour.flatMap((stop, i) => (i > 0 && stop.menuKey !== tour[i - 1].menuKey ? [tourStart(i)] : []));
 
   /* ---- first selectable row of a list, for initial cursor */
   const firstItem = (rows: Row[]) => Math.max(0, rows.findIndex((r) => r.kind === "item"));
@@ -500,6 +511,8 @@ export default function Handheld({ data, children }: { data: CartData; children?
       if (button === "up" || button === "down") return goStop(step + (button === "down" ? 1 : -1));
       touringRef.current = false;
       setTouring(false);
+      device.current?.style.setProperty("--cart-up", "0");
+      device.current?.style.setProperty("--cart-side", "0");
     }
 
     if (button === "select") return nextCart();
@@ -589,7 +602,7 @@ export default function Handheld({ data, children }: { data: CartData; children?
     const onKey = (e: KeyboardEvent) => {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       // typing in the chat box is typing, not pressing buttons
-      if ((e.target as HTMLElement | null)?.closest?.("input, textarea, [contenteditable]")) return;
+      if ((e.target as HTMLElement | null)?.closest?.("input, textarea, [contenteditable], dialog[open]")) return;
       if (docOpenRef.current) {
         if (e.key === "Escape") { e.preventDefault(); setDocOpen(false); }
         return; // the text version scrolls and tabs like a normal page
@@ -615,13 +628,13 @@ export default function Handheld({ data, children }: { data: CartData; children?
   }, []);
 
   /* ---- the tour follows the page scroll */
-  const tourRef = useRef({ tour, tourWeight, showStop });
-  useLayoutEffect(() => { tourRef.current = { tour, tourWeight, showStop }; });
+  const tourRef = useRef({ tour, tourWeight, showStop, swaps });
+  useLayoutEffect(() => { tourRef.current = { tour, tourWeight, showStop, swaps }; });
   useEffect(() => {
     let frame = 0;
     const sync = () => {
       frame = 0;
-      const { tour: stops, tourWeight: total, showStop: show } = tourRef.current;
+      const { tour: stops, tourWeight: total, showStop: show, swaps: cuts } = tourRef.current;
       const max = document.documentElement.scrollHeight - window.innerHeight;
       const t = max > 0 ? (window.scrollY / max) * total : 0;
       let i = 0, start = 0;
@@ -632,6 +645,14 @@ export default function Handheld({ data, children }: { data: CartData; children?
         touringRef.current = true;
         setTouring(true);
         show(i);
+      }
+      // near the end of a section the cartridge lifts out and slides away; the next one slides in and drops
+      const stage = device.current;
+      if (stage) {
+        const near = cuts.reduce((m, c) => Math.min(m, Math.abs(t - c)), Infinity);
+        const out = touringRef.current ? Math.max(0, 1 - near / 0.42) : 0;
+        stage.style.setProperty("--cart-up", Math.min(1, out / 0.55).toFixed(3));
+        stage.style.setProperty("--cart-side", Math.max(0, (out - 0.55) / 0.45).toFixed(3));
       }
       // within a stop, the page scroll reads down the screen
       const el = body.current;
@@ -758,7 +779,8 @@ export default function Handheld({ data, children }: { data: CartData; children?
           kicker: screen.title, title: label, icon: iconFor(screen.title),
           meta: row?.kind === "item" ? row.sub : undefined,
           body: work?.description,
-          image: work ? thumbOf(work) : undefined,
+          pictures: work ? picturesOf(work) : undefined,
+          links: work ? workLinks(work) : screen.title === "contact" ? data.contact : undefined,
           controls: [{ caps: ["▲", "▼"], keys: "arrow keys", does: "move" }, { caps: ["A"], keys: "z or enter", does: "open" }, back, ...base],
         };
       }
@@ -768,7 +790,8 @@ export default function Handheld({ data, children }: { data: CartData; children?
         const live = playing !== null ? links[playing]?.label : undefined;
         return {
           kicker: `${screen.index + 1} of ${screen.list.length}${live ? `, playing ${live}` : ""}`,
-          title: work.title, icon: worksIcon, meta: work.info, body: work.description, image: thumbOf(work),
+          title: work.title, icon: worksIcon, meta: work.info, body: work.description,
+          pictures: picturesOf(work), links,
           controls: [
             { caps: ["◀", "▶"], does: "next project" },
             ...(links.length ? [{ caps: ["▲", "▼"], does: "pick a link, then scroll" }] : [{ caps: ["▲", "▼"], does: "scroll" }]),
@@ -782,7 +805,8 @@ export default function Handheld({ data, children }: { data: CartData; children?
         return {
           kicker: screen.title, title: screen.page[0]?.heading ?? screen.title, icon: iconFor(screen.title),
           body: first?.body ?? first?.list?.slice(0, 6).join(", "),
-          image: screen.portrait,
+          pictures: screen.portrait ? [screen.portrait] : undefined,
+          more: screen.page.filter((b) => b !== first).slice(0, 4).map((b) => [b.heading, b.body ?? b.list?.join(", ")].filter(Boolean).join(": ")),
           controls: [{ caps: ["▲", "▼"], keys: "arrow keys", does: "scroll" }, back, ...base],
         };
       }
@@ -791,6 +815,7 @@ export default function Handheld({ data, children }: { data: CartData; children?
         return {
           kicker: "experience", title: screen.job.company, icon: Briefcase,
           meta: `${role.title}, ${role.period}`, body: role.bullets[0],
+          more: [...role.bullets.slice(1), ...screen.job.roles.slice(1).map((r) => `before that: ${r.title}, ${r.period}`)],
           controls: [{ caps: ["▲", "▼"], keys: "arrow keys", does: "scroll" }, back, ...base],
         };
       }
@@ -820,7 +845,7 @@ export default function Handheld({ data, children }: { data: CartData; children?
         ...rawAssist,
         kicker: `part ${step + 1} of ${tour.length}`,
         ...(screen.type === "boot"
-          ? { title: "welcome", body: `${data.role}. scroll down to read my portfolio one part at a time: about me, ${data.worksLabel}, experience, skills, services and contact. or press a button to play the handheld yourself.` }
+          ? { title: "welcome", meta: data.jobTitle, pictures: [data.portrait], body: `${data.role}. scroll down to read my portfolio one part at a time: about me, ${data.worksLabel}, experience, skills, services and contact. or press a button to play the handheld yourself.` }
           : {}),
         controls: tourControls,
       }
@@ -870,7 +895,7 @@ export default function Handheld({ data, children }: { data: CartData; children?
 
       <Assist info={assist} cart={`${data.cart} cart`} touring={touring} />
 
-      <Body3D stageRef={device} zoomed={zoomed} zoomStyle={zoomStyle} reduced={reduced} cart={data.cart}>
+      <Body3D stageRef={device} zoomed={zoomed} zoomStyle={zoomStyle} reduced={reduced} cart={data.cart} label={touring ? sectionLabel(tour[step]) : data.worksLabel}>
       <div className="hh-device">
         <div className="hh-top" aria-hidden="true">
           <span className="hh-top-label">◀ off ● on ▶</span>
