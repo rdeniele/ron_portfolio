@@ -148,7 +148,7 @@ function Page({ page, portrait }: { page: CartPage; portrait?: string }) {
 /** one line per menu option, for the readable copy behind the device */
 function menuBlurb(key: string, data: CartData): string {
   const works: Record<CartData["id"], string> = {
-    dev: "products i built and client sites that are live right now.",
+    dev: "sites and apps i built, most of them live right now.",
     video: "ads, films and short form cuts, ready to watch inside the screen.",
     art: "packaging, posters, campaigns and identity work, shown whole.",
   };

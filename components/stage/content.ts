@@ -63,18 +63,16 @@ const curate = (pool: Work[], groups: [id: string, title: string, titles: string
 /* ---------------------------------------------------------------- dev */
 
 const dev = curate(personaWorks.web, [
-  ["products", "Products & Apps", [
-    "tambay",
-    "betacode",
-    "daryl fitness gym",
-    "wisker",
-    "echolite",
-    "otter lane",
-  ]],
-  ["sites", "Client Sites", [
+  ["works", "My Works", [
     "camelback road",
     "vi+cola store",
+    "tambay",
+    "wisker",
+    "betacode",
+    "daryl fitness gym",
     "georepute ai",
+    "echolite",
+    "otter lane",
     "simplabots",
     "glooblet",
   ]],
