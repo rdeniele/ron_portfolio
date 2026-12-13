@@ -36,6 +36,7 @@
   color: var(--shell-ink);
   font-family: var(--f-screen);
   -webkit-tap-highlight-color: transparent;
+  --dev-w: min(84vw, calc((100dvh - 136px) * 0.608), 470px);
 }
 
 .hh-room[data-cart="video"] {
@@ -89,7 +90,7 @@
 
 /* the stage holds the 3d body; zoom measures and scales the stage */
 .hh-stage {
-  --w: min(92vw, calc((100dvh - 72px) * 0.608), 470px);
+  --w: var(--dev-w);
   --d: 27cqw;
   --h: calc(100cqw * 148 / 90);
   position: relative;
@@ -99,7 +100,8 @@
   perspective: calc(var(--w) * 4.2);
   transition: transform 460ms cubic-bezier(.2, .8, .2, 1);
   z-index: 1;
-  touch-action: none;
+  /* vertical swipes scroll the tour; sideways drags turn the handheld */
+  touch-action: pan-y;
   cursor: grab;
   user-select: none;
 }
@@ -715,19 +717,6 @@
 .hh-zoombar .is-up { transform: rotate(90deg); }
 .hh-zoombar .is-down { transform: rotate(-90deg); }
 
-.hh-keys {
-  position: fixed;
-  bottom: 14px;
-  left: 0;
-  right: 0;
-  text-align: center;
-  font: 9px/1.4 var(--f-pixel);
-  text-transform: uppercase;
-  color: var(--shell-ink);
-  opacity: .65;
-}
-.hh-room[data-zoomed="on"] .hh-keys { display: none; }
-@media (hover: none), (max-height: 640px) { .hh-keys { display: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   .hh-stage { transition: none; }
@@ -801,24 +790,37 @@
 
 .hh-assist { display: none; }
 
-@media (min-width: 1100px) and (min-height: 640px) {
+/* from the biggest monitor down to a small laptop: two columns either side of the device */
+@media (min-width: 1024px) and (min-height: 600px) {
   .hh-assist {
-    --w: min(92vw, calc((100dvh - 72px) * 0.608), 470px);
-    --gap: clamp(40px, 6vw, 150px);
-    --col: min(380px, calc((100vw - var(--w)) / 2 - var(--gap) - 40px));
-    display: block;
+    --gap: clamp(28px, 4vw, 110px);
     position: absolute;
-    inset: 0;
+    inset: 76px clamp(20px, 3vw, 56px) 64px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) var(--dev-w) minmax(0, 1fr);
+    column-gap: var(--gap);
     pointer-events: none;
     transition: opacity 260ms ease;
   }
   .hh-room[data-zoomed="on"] .hh-assist { opacity: 0; }
-  .hh-keys { display: none; }
 }
 
+.hh-assist-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(22px, 4.5vh, 48px);
+  width: 100%;
+  max-width: 420px;
+  min-height: 0;
+}
+.hh-assist-col.is-left { grid-column: 1; justify-self: end; }
+.hh-assist-col.is-right { grid-column: 3; justify-self: start; }
+
 .hh-assist-panel {
-  position: absolute;
-  width: var(--col);
+  position: relative;
+  flex: none;
   background: var(--s4);
   color: var(--s1);
   /* a pixel border: four flat sides leave the corners notched, then a hard shadow */
@@ -838,14 +840,14 @@
     repeating-linear-gradient(0deg, #0000 0 2px, #00000010 2px 3px),
     repeating-linear-gradient(90deg, #0000 0 2px, #0000000a 2px 3px);
 }
-.hh-assist-panel.is-now { right: calc(50% + var(--w) / 2 + var(--gap)); top: 11vh; }
-.hh-assist-panel.is-read { right: calc(50% + var(--w) / 2 + var(--gap) - 24px); top: 58vh; width: calc(var(--col) + 24px); }
-.hh-assist-panel.is-pic { left: calc(50% + var(--w) / 2 + var(--gap) + 20px); top: 8vh; width: calc(var(--col) - 20px); pointer-events: auto; }
-.hh-assist-panel.is-how { left: calc(50% + var(--w) / 2 + var(--gap)); top: 63vh; }
+/* a slight stagger, like cards dropped beside the device */
+.hh-assist-panel.is-now { margin-right: clamp(0px, 2vw, 28px); }
+.hh-assist-panel.is-how { margin-left: clamp(0px, 2vw, 28px); }
+.hh-assist-panel.is-pic { flex: 1 1 auto; max-height: 470px; min-height: 0; display: flex; flex-direction: column; pointer-events: auto; }
 .hh-room[data-zoomed="on"] .hh-assist-panel.is-pic { pointer-events: none; }
 
 /* the ai assist panel holds the live chat; cqw sizes follow the panel here */
-.hh-assist-chat { position: relative; container-type: inline-size; height: min(400px, calc(54vh - 90px)); }
+.hh-assist-chat { position: relative; container-type: inline-size; flex: 1 1 auto; min-height: 180px; }
 .hh-assist-chat .hh-chat-log { padding: 12px 14px; gap: 10px; }
 .hh-assist-chat .hh-chat-intro,
 .hh-assist-chat .hh-chat-line { font-size: 16px; }
@@ -986,3 +988,151 @@
 .hh-chat-next .hh-chat-picks button:hover,
 .hh-chat-next .hh-chat-picks button:focus-visible { background: var(--s1); color: var(--s4); outline: none; }
 .hh-chat-picks button:hover { background: var(--s1); color: var(--s4); }
+
+/* shorter laptop screens: tighter panels so both columns fit */
+@media (min-width: 1024px) and (max-height: 820px) {
+  .hh-assist-body { padding: 12px 14px 14px; }
+  .hh-assist-icon, .hh-assist-head .hh-assist-picture { width: 64px; }
+  .hh-assist-head .hh-assist-picture { max-height: 84px; }
+  .hh-assist-title { font-size: 14px; }
+  .hh-assist-text { font-size: 16px; -webkit-line-clamp: 5; }
+  .hh-assist-controls { gap: 6px; }
+  .hh-assist-controls li { grid-template-columns: 96px 1fr; }
+  .hh-does { font-size: 15px; }
+  .hh-assist-chat .hh-chat-intro,
+  .hh-assist-chat .hh-chat-line { font-size: 15px; }
+  .hh-assist-chat .hh-chat-picks button { font-size: 14px; padding: 3px 6px; }
+}
+@media (min-width: 1024px) and (max-height: 700px) {
+  .hh-assist-controls li:nth-child(n + 4) { display: none; }
+  .hh-assist-text { -webkit-line-clamp: 4; }
+  .hh-assist-col { gap: 20px; }
+}
+
+/* ------------------------------------------------------------------- tour */
+
+/* an empty, tall block: its scroll height is what the tour reads */
+.hh-track { pointer-events: none; }
+
+/* while touring, the page scroll reads the screen, so the screen itself does not catch the wheel */
+.hh-room[data-tour="on"] .hh-screen-body { overflow-y: hidden; }
+
+.hh-tour {
+  position: fixed;
+  left: 50%;
+  bottom: max(14px, env(safe-area-inset-bottom));
+  z-index: 3;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  grid-template-rows: auto 4px;
+  align-items: center;
+  column-gap: 10px;
+  row-gap: 6px;
+  width: min(440px, calc(100vw - 24px));
+  padding: 7px 7px 8px 14px;
+  border-radius: 22px;
+  background: var(--shell-ink);
+  color: var(--room);
+  transform: translateX(-50%);
+  transition: opacity 200ms ease;
+}
+.hh-room[data-zoomed="on"] .hh-tour { opacity: 0; pointer-events: none; }
+.hh-tour-now {
+  grid-column: 1 / 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  font: 11px/1.3 var(--f-pixel);
+  text-transform: uppercase;
+}
+.hh-tour-count { flex: none; color: var(--s3); }
+.hh-tour-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hh-tour-hint { flex: none; opacity: .7; }
+@media (prefers-reduced-motion: no-preference) {
+  .hh-tour-hint { animation: hh-nudge 1.6s ease-in-out infinite; }
+}
+@keyframes hh-nudge { 50% { transform: translateY(2px); } }
+.hh-tour-back {
+  min-height: 30px;
+  padding: 0 12px;
+  border-radius: 15px;
+  background: var(--s3);
+  color: var(--s1);
+  font: inherit;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.hh-tour-back:active { transform: scale(.97); }
+.hh-tour-meter {
+  grid-column: 1 / 3;
+  grid-row: 2;
+  height: 4px;
+  border-radius: 2px;
+  background: #ffffff26;
+  overflow: hidden;
+}
+.hh-tour-meter i { display: block; height: 100%; background: var(--s3); transform-origin: left; transition: transform 300ms cubic-bezier(.2, .8, .2, 1); }
+.hh-tour-help {
+  grid-column: 3;
+  grid-row: 1 / 3;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff1f;
+  color: var(--room);
+  cursor: pointer;
+}
+.hh-tour-help:active { transform: scale(.94); }
+.hh-tour :is(button):focus-visible { outline: 3px solid var(--s3); outline-offset: 2px; }
+
+/* the how to use card: phones, tablets and narrow windows, where the side panels do not fit */
+.hh-guide {
+  position: fixed;
+  left: 50%;
+  bottom: calc(max(14px, env(safe-area-inset-bottom)) + 66px);
+  z-index: 4;
+  width: min(400px, calc(100vw - 32px));
+  background: var(--s4);
+  color: var(--s1);
+  transform: translateX(-50%);
+  box-shadow:
+    0 -4px 0 0 var(--s1), 0 4px 0 0 var(--s1), -4px 0 0 0 var(--s1), 4px 0 0 0 var(--s1),
+    8px 10px 0 0 color-mix(in oklab, var(--s2) 55%, transparent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hh-guide { animation: hh-guide-in 320ms cubic-bezier(.16, 1, .3, 1); }
+}
+@keyframes hh-guide-in { from { opacity: 0; transform: translate(-50%, 12px); } }
+.hh-guide-list { display: grid; gap: 8px; padding: 12px 14px 4px; list-style: none; }
+.hh-guide-list li { display: grid; grid-template-columns: 74px 1fr; gap: 10px; align-items: baseline; }
+.hh-guide-list b {
+  justify-self: start;
+  padding: 4px 6px;
+  background: var(--s1);
+  color: var(--s4);
+  font: 9px/1 var(--f-pixel);
+  text-transform: uppercase;
+}
+.hh-guide-list span { font: 16px/1.3 var(--f-screen); }
+.hh-guide-list .is-keys { display: none; }
+@media (hover: hover) and (pointer: fine) { .hh-guide-list .is-keys { display: grid; } }
+.hh-guide-ok {
+  display: block;
+  margin: 8px 14px 14px auto;
+  min-height: 40px;
+  padding: 0 18px;
+  background: var(--s1);
+  color: var(--s4);
+  font: 11px/1 var(--f-pixel);
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.hh-guide-ok:active { transform: scale(.97); }
+.hh-guide-ok:focus-visible { outline: 3px solid var(--s2); outline-offset: 2px; }
+@media (min-width: 1024px) and (min-height: 600px) {
+  .hh-guide, .hh-tour-help { display: none; }
+  .hh-tour { grid-template-columns: auto 1fr; }
+}

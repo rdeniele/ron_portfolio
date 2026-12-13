@@ -162,7 +162,7 @@ const SPARKS = [
  * the copies repeat what the device already says, so they stay out of the
  * accessibility tree; the ai assist panel is a real chat and stays in it.
  */
-export default function Assist({ info, cart }: { info: AssistInfo; cart: string }) {
+export default function Assist({ info, cart, touring }: { info: AssistInfo; cart: string; touring: boolean }) {
   return (
     <div className="hh-assist">
       <div className="hh-sparks" aria-hidden="true">
@@ -171,6 +171,7 @@ export default function Assist({ info, cart }: { info: AssistInfo; cart: string 
         ))}
       </div>
 
+      <div className="hh-assist-col is-left">
       <section className="hh-assist-panel is-now" aria-hidden="true">
         <header className="hh-assist-bar"><span>now on screen</span><span>{cart}</span></header>
         <div className="hh-assist-body hh-assist-head">
@@ -190,6 +191,9 @@ export default function Assist({ info, cart }: { info: AssistInfo; cart: string 
         </div>
       </section>
 
+      </div>
+
+      <div className="hh-assist-col is-right">
       <section className="hh-assist-panel is-pic" aria-label="AI assist: ask about Ron">
         <header className="hh-assist-bar" aria-hidden="true"><span>ai assist</span><span>{"\u2726"}</span></header>
         <div className="hh-assist-chat">
@@ -198,7 +202,7 @@ export default function Assist({ info, cart }: { info: AssistInfo; cart: string 
       </section>
 
       <section className="hh-assist-panel is-how" aria-hidden="true">
-        <header className="hh-assist-bar"><span>how to play</span><span>{"\u25B6"}</span></header>
+        <header className="hh-assist-bar"><span>{touring ? "how to use" : "how to play"}</span><span>{"\u25B6"}</span></header>
         <ul className="hh-assist-body hh-assist-controls">
           {info.controls.map((c) => (
             <li key={c.does + c.caps.join("")}>
@@ -211,6 +215,7 @@ export default function Assist({ info, cart }: { info: AssistInfo; cart: string 
           ))}
         </ul>
       </section>
+      </div>
     </div>
   );
 }

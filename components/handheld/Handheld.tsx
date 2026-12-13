@@ -14,6 +14,7 @@ import {
   FolderOpen,
   Handshake,
   Joystick,
+  Question,
   Sparkle,
   MagnifyingGlassMinus,
   MagnifyingGlassPlus,
@@ -71,12 +72,12 @@ const go = (href: string) => {
 
 /* ---------------------------------------------------------------- screens */
 
-function Boot({ cart, ready }: { cart: string; ready: boolean }) {
+function Boot({ cart, ready, prompt }: { cart: string; ready: boolean; prompt: string }) {
   return (
     <div className="hh-boot">
       <p className="hh-boot-mark" aria-hidden="true">rp<span>.</span></p>
       <p className="hh-boot-cart">{cart} cart</p>
-      <p className={`hh-boot-start${ready ? " is-ready" : ""}`}>press start</p>
+      <p className={`hh-boot-start${ready ? " is-ready" : ""}`}>{prompt}</p>
     </div>
   );
 }
@@ -270,7 +271,7 @@ const workLinks = (work: CartWork): CartLink[] => {
 /* ---------------------------------------------------------------- handheld */
 
 /** the same query that shows the side panels in handheld.css */
-const WIDE = "(min-width: 1100px) and (min-height: 640px)";
+const WIDE = "(min-width: 1024px) and (min-height: 600px)";
 const subscribeWide = (notify: () => void) => {
   const mq = window.matchMedia(WIDE);
   mq.addEventListener("change", notify);
@@ -299,6 +300,13 @@ export default function Handheld({ data, children }: { data: CartData; children?
   const [playing, setPlaying] = useState<number | null>(null);
   /** the server-rendered text version, for reading, search and screen readers */
   const [docOpen, setDocOpen] = useState(false);
+  /** the tour: scrolling the page walks through the portfolio; any other button hands over the controls */
+  const [touring, setTouring] = useState(true);
+  const [step, setStep] = useState(0);
+  const touringRef = useRef(true);
+  const stepRef = useRef(-1);
+  /** the how to use card on phones and tablets, shown once */
+  const [guide, setGuide] = useState(false);
   const docOpenRef = useRef(false);
   const docButton = useRef<HTMLButtonElement>(null);
   const docClose = useRef<HTMLButtonElement>(null);
@@ -421,12 +429,56 @@ export default function Handheld({ data, children }: { data: CartData; children?
   // the menu shrinks when the screen gets wide enough for the side panels
   const menuCursor = Math.min(cursor, menu.length - 1);
 
+  /* ---- the tour: one stop per part of the portfolio, in reading order */
+  type TourStop = { key: string; label: string; weight: number; menuKey: string; screen: Screen };
+  const showcase = data.sections.flatMap((sec) => sec.items);
+  const openOf = (key: string) => allMenu.find((m) => m.key === key)!.open();
+  const tour: TourStop[] = [
+    { key: "intro", label: "welcome", weight: 0.6, menuKey: "", screen: { type: "boot" } },
+    { key: "about", label: "about me", weight: 1.6, menuKey: "about", screen: openOf("about") },
+    ...showcase.map((w, index): TourStop => ({ key: `work-${index}`, label: w.title, weight: 1, menuKey: "works", screen: { type: "work", list: showcase, index } })),
+    ...data.jobs.map((job): TourStop => ({ key: `job-${job.company}`, label: job.company, weight: 1, menuKey: "experience", screen: { type: "job", job } })),
+    { key: "skills", label: data.skillsLabel, weight: 1.3, menuKey: "skills", screen: openOf("skills") },
+    { key: "services", label: "services", weight: 1.3, menuKey: "services", screen: openOf("services") },
+    { key: "contact", label: "contact", weight: 0.8, menuKey: "contact", screen: openOf("contact") },
+  ];
+  const tourWeight = tour.reduce((a, t) => a + t.weight, 0);
+  const tourStart = (i: number) => tour.slice(0, i).reduce((a, t) => a + t.weight, 0);
+
   /* ---- first selectable row of a list, for initial cursor */
   const firstItem = (rows: Row[]) => Math.max(0, rows.findIndex((r) => r.kind === "item"));
 
   const openScreen = useCallback((next: Screen) => {
     push(next, next.type === "list" ? firstItem(next.rows) : 0);
   }, [push]);
+
+  /** put a tour stop on the screen, with the menu behind it so B still goes somewhere */
+  const showStop = (i: number) => {
+    const stop = tour[i];
+    setPlaying(null);
+    if (stop.screen.type === "boot") {
+      setStack([{ type: "boot" }]);
+      setCursors([0]);
+      return;
+    }
+    const at = Math.max(0, menu.findIndex((m) => m.key === stop.menuKey));
+    setStack([{ type: "boot" }, { type: "menu" }, stop.screen]);
+    setCursors([0, at, stop.screen.type === "list" ? firstItem(stop.screen.rows) : 0]);
+  };
+
+  /** scroll the page to a tour stop */
+  const goStop = (i: number) => {
+    const n = Math.max(0, Math.min(tour.length - 1, i));
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const top = (tourStart(n) / tourWeight) * max + (n ? 2 : 0);
+    window.scrollTo({ top, behavior: reduced ? "auto" : "smooth" });
+  };
+
+  const backToTour = () => {
+    touringRef.current = true;
+    setTouring(true);
+    showStop(step);
+  };
 
   const scrollBody = (dir: number) => {
     const el = body.current;
@@ -442,6 +494,13 @@ export default function Handheld({ data, children }: { data: CartData; children?
   const press = (button: Button) => {
     setPressed(button);
     window.setTimeout(() => setPressed((p) => (p === button ? null : p)), 130);
+
+    // on the tour, up and down move between stops; any other button hands over the controls
+    if (touringRef.current) {
+      if (button === "up" || button === "down") return goStop(step + (button === "down" ? 1 : -1));
+      touringRef.current = false;
+      setTouring(false);
+    }
 
     if (button === "select") return nextCart();
 
@@ -555,6 +614,55 @@ export default function Handheld({ data, children }: { data: CartData; children?
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
+  /* ---- the tour follows the page scroll */
+  const tourRef = useRef({ tour, tourWeight, showStop });
+  useLayoutEffect(() => { tourRef.current = { tour, tourWeight, showStop }; });
+  useEffect(() => {
+    let frame = 0;
+    const sync = () => {
+      frame = 0;
+      const { tour: stops, tourWeight: total, showStop: show } = tourRef.current;
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      const t = max > 0 ? (window.scrollY / max) * total : 0;
+      let i = 0, start = 0;
+      while (i < stops.length - 1 && t >= start + stops[i].weight) { start += stops[i].weight; i++; }
+      if (i !== stepRef.current) {
+        stepRef.current = i;
+        setStep(i);
+        touringRef.current = true;
+        setTouring(true);
+        show(i);
+      }
+      // within a stop, the page scroll reads down the screen
+      const el = body.current;
+      if (touringRef.current && el) {
+        const p = Math.min(1, Math.max(0, ((t - start) / stops[i].weight - 0.12) / 0.76));
+        el.scrollTop = p * (el.scrollHeight - el.clientHeight);
+      }
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(sync); };
+    sync();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    return () => {
+      cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
+  }, []);
+
+  /* ---- the how to use card, once per visitor, on screens without the side panels */
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      try { if (!localStorage.getItem("hh-guide")) setGuide(true); } catch { setGuide(true); }
+    }, 900);
+    return () => window.clearTimeout(t);
+  }, []);
+  const closeGuide = () => {
+    setGuide(false);
+    try { localStorage.setItem("hh-guide", "seen"); } catch {}
+  };
+
   /* ---- boot timing and reduced motion */
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -608,6 +716,7 @@ export default function Handheld({ data, children }: { data: CartData; children?
     screen.title;
 
   const hint =
+    touring ? (screen.type === "boot" ? "" : step < tour.length - 1 ? "\u25BC scroll for more   A play" : "the end   A play") :
     screen.type === "boot" ? "" :
     screen.type === "menu" ? "◀ ▶ choose   A open" :
     screen.type === "list" ? "▲ ▼ move   A open   B back" :
@@ -619,7 +728,7 @@ export default function Handheld({ data, children }: { data: CartData; children?
 
   // the readable copy behind the device, on wide screens
   const worksIcon = data.id === "dev" ? FolderOpen : data.id === "video" ? FilmStrip : PaintBrush;
-  const assist: AssistInfo = (() => {
+  const rawAssist: AssistInfo = (() => {
     const select: AssistControl = { caps: ["select"], keys: "shift", does: "switch cart" };
     const zoom: AssistControl = { caps: ["space"], does: "zoom into the screen" };
     const back: AssistControl = { caps: ["B"], keys: "x or esc", does: "back" };
@@ -700,6 +809,23 @@ export default function Handheld({ data, children }: { data: CartData; children?
     }
   })();
 
+  const tourControls: AssistControl[] = [
+    { caps: ["scroll"], keys: "wheel, trackpad or swipe", does: "read the next part" },
+    { caps: ["\u25B2", "\u25BC"], keys: "arrow keys", does: "previous or next part" },
+    { caps: ["A", "B"], keys: "z, x or click", does: "play the handheld yourself" },
+    { caps: ["space"], does: "zoom into the screen" },
+  ];
+  const assist: AssistInfo = touring
+    ? {
+        ...rawAssist,
+        kicker: `part ${step + 1} of ${tour.length}`,
+        ...(screen.type === "boot"
+          ? { title: "welcome", body: `${data.role}. scroll down to read my portfolio one part at a time: about me, ${data.worksLabel}, experience, skills, services and contact. or press a button to play the handheld yourself.` }
+          : {}),
+        controls: tourControls,
+      }
+    : { ...rawAssist, controls: [...rawAssist.controls.filter((c) => c.caps[0] !== "drag"), { caps: ["scroll"], does: "back to the tour" }] };
+
   const announce =
     screen.type === "menu" ? `${menu[menuCursor].label}` :
     screen.type === "work" ? screen.list[screen.index].title :
@@ -709,7 +835,7 @@ export default function Handheld({ data, children }: { data: CartData; children?
 
   let view: ReactNode;
   switch (screen.type) {
-    case "boot": view = <Boot cart={data.cart} ready={bootReady} />; break;
+    case "boot": view = <Boot cart={data.cart} ready={bootReady} prompt={touring ? "scroll to start" : "press start"} />; break;
     case "menu": view = <Menu items={menu} at={menuCursor} dir={menuDir} onStep={(d) => press(d < 0 ? "left" : "right")} onPick={(i) => { setCursor(i); openScreen(menu[i].open()); }} />; break;
     case "list": view = <List rows={screen.rows} at={cursor} onPick={(i) => { const row = screen.rows[i]; setCursor(i); if (row.kind === "item") row.open(); }} />; break;
     case "page": view = <Page page={screen.page} portrait={screen.portrait} />; break;
@@ -727,7 +853,8 @@ export default function Handheld({ data, children }: { data: CartData; children?
   );
 
   return (
-    <div className="hh-room" data-cart={data.id} data-zoomed={zoomed ? "on" : "off"}>
+    <>
+    <div className="hh-room" data-cart={data.id} data-zoomed={zoomed ? "on" : "off"} data-tour={touring ? "on" : "off"}>
       <h1 className="hh-sr">Ron Deniele D. Paragoso, {data.jobTitle}</h1>
 
       {children && (
@@ -741,7 +868,7 @@ export default function Handheld({ data, children }: { data: CartData; children?
         {zoomed ? "zoom out" : "zoom in"}
       </button>
 
-      <Assist info={assist} cart={`${data.cart} cart`} />
+      <Assist info={assist} cart={`${data.cart} cart`} touring={touring} />
 
       <Body3D stageRef={device} zoomed={zoomed} zoomStyle={zoomStyle} reduced={reduced} cart={data.cart}>
       <div className="hh-device">
@@ -812,7 +939,38 @@ export default function Handheld({ data, children }: { data: CartData; children?
         </div>
       )}
 
-      <p className="hh-keys">arrows move · z or enter A · x or esc B · shift switch cart · space zoom</p>
+      <div className="hh-tour" role="group" aria-label="Portfolio tour">
+        {touring ? (
+          <p className="hh-tour-now" aria-live="polite">
+            <span className="hh-tour-count">{step + 1}/{tour.length}</span>
+            <span className="hh-tour-label">{tour[step].label}</span>
+            <span className="hh-tour-hint" aria-hidden="true">{step < tour.length - 1 ? "scroll \u25BC" : "the end"}</span>
+          </p>
+        ) : (
+          <p className="hh-tour-now">
+            <span className="hh-tour-count">play</span>
+            <button type="button" className="hh-tour-back" onClick={backToTour}>back to the tour</button>
+          </p>
+        )}
+        <span className="hh-tour-meter" aria-hidden="true"><i style={{ transform: `scaleX(${(step + 1) / tour.length})` }} /></span>
+        <button type="button" className="hh-tour-help" onClick={() => setGuide(true)} aria-label="How to use this site"><Question size={18} weight="bold" aria-hidden="true" /></button>
+      </div>
+
+      {guide && (
+        <section className="hh-guide" role="dialog" aria-label="How to use this site">
+          <header className="hh-assist-bar"><span>how to use</span><span>{"\u2726"}</span></header>
+          <ul className="hh-guide-list">
+            <li><b>scroll</b><span>swipe or scroll down to read my portfolio, one part at a time</span></li>
+            <li><b>buttons</b><span>tap them to play the handheld yourself. scroll again to go back to the tour</span></li>
+            <li><b>text</b><span>text version at the top shows everything on one page</span></li>
+            <li><b>ai</b><span>ai assist in the menu answers questions about me</span></li>
+            <li className="is-keys"><b>keys</b><span>arrows move, z is A, x is B, space zooms</span></li>
+          </ul>
+          <button type="button" className="hh-guide-ok" onClick={closeGuide}>got it</button>
+        </section>
+      )}
     </div>
+    <div className="hh-track" aria-hidden="true" style={{ height: `calc(${tourWeight.toFixed(2)} * 85vh + 100vh)` }} />
+    </>
   );
 }
