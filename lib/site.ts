@@ -1,6 +1,6 @@
 export const siteConfig = {
   // set NEXT_PUBLIC_SITE_URL (or edit this) once you have your real domain
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://rondeniele.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ronparagoso.vercel.app",
   name: "ron deniele d. paragoso",
   alternateName: "ronddpixels",
   initials: "rdp",

@@ -5,6 +5,7 @@ import { siteConfig } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   const url = (path: string) => `${siteConfig.url}${path}`;
   return [
+    { url: url("/"), changeFrequency: "weekly", priority: 1 },
     { url: url("/web"), changeFrequency: "weekly", priority: 1 },
     { url: url("/video-editor"), changeFrequency: "weekly", priority: 0.9 },
     { url: url("/art"), changeFrequency: "weekly", priority: 0.9 },
