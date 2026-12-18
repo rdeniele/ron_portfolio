@@ -11,6 +11,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: url("/art"), changeFrequency: "weekly", priority: 0.9 },
     { url: url("/web/game"), changeFrequency: "monthly", priority: 0.6 },
     { url: url("/blog"), changeFrequency: "weekly", priority: 0.7 },
+    { url: url("/shop"), changeFrequency: "weekly", priority: 0.7 },
     ...blogPosts.map((p) => ({ url: url(`/blog/${p.slug}`), lastModified: new Date(p.date), changeFrequency: "monthly" as const, priority: 0.6 })),
     { url: url("/llms.txt"), changeFrequency: "weekly", priority: 0.3 },
   ];

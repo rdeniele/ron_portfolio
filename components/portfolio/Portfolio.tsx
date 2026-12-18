@@ -1,14 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Bowlby_One, Yellowtail } from "next/font/google";
+import Shell from "./Shell";
 import { siteConfig, type Work } from "@/lib/site";
 import { chapters, collection, developmentSkills, highlights, type Discipline } from "./collection";
 import Viewer from "./Viewer";
 import Reel from "./Reel";
 import s from "./portfolio.module.css";
-
-const display = Bowlby_One({ weight: "400", subsets: ["latin"], variable: "--block" });
-const signature = Yellowtail({ weight: "400", subsets: ["latin"], variable: "--script" });
 
 const pages = [
   { id: "web", label: "Dev", subject: "Software", titles: ["tambay", "Camel House", "wisker", "vi+cola store"] },
@@ -88,13 +85,7 @@ export default function Portfolio({ discipline }: { discipline?: Discipline }) {
     pages.map(p => ({id: p.id, title: p.titles[0]}));
   const skills = discipline === "web" ? developmentSkills.map(c => ({ ...c, id: "web" })) :
     chapters.filter(c => !discipline || c.id === discipline);
-  return <main id="top" className={`${display.variable} ${signature.variable} ${s.book}`}>
-    <nav className={s.nav} aria-label="Portfolio">
-      <Link className={s.logo} href="/" aria-label="Ron Paragoso home">Ron</Link>
-      <a href="#work">Work</a>
-      {pages.map(p => <Link key={p.id} href={"/" + p.id} aria-current={discipline === p.id ? "page" : undefined}>{p.label}</Link>)}
-      <a href="#about">About</a><a href="#contact">Contact</a>
-    </nav>
+  return <Shell current={discipline}>
     <Reel>
       <Headline subject={page?.subject ?? "Things"} />
       <div className={s.strip} aria-hidden="true">{"Work ".repeat(40)}</div>
@@ -127,9 +118,9 @@ export default function Portfolio({ discipline }: { discipline?: Discipline }) {
       <h2>Let’s talk</h2>
       <a href={"mailto:" + siteConfig.email}>{siteConfig.email}</a>
       <div className={s.actions}>
-        <Link href="/blog">Blog</Link><a href={siteConfig.sameAs[0]}>LinkedIn ↗</a>
+        <Link href="/blog">Blog</Link><Link href="/shop">Shop</Link><a href={siteConfig.sameAs[0]}>LinkedIn ↗</a>
         <a href={siteConfig.sameAs[1]}>GitHub ↗</a><a href="#top">Back to top ↑</a>
       </div>
     </footer>
-  </main>;
+  </Shell>;
 }

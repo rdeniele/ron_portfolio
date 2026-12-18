@@ -33,6 +33,20 @@
 .nav a:hover,.nav [aria-current],.actions a:hover,.about a:hover,.skills a:hover,.caption a:hover,.book footer>a:hover {text-decoration:underline;text-underline-offset:.2em}
 .nav .logo {font:400 calc(var(--header) * .72)/1 var(--script),cursive;margin-right:auto;rotate:-12deg;text-transform:none}
 .nav .logo:hover {text-decoration:none;transform:rotate(9deg)}
+.gallery>h1 {font-size:clamp(56px,10vw,180px);margin-bottom:.45em}
+.post {display:grid;text-align:left;gap:14px}
+.post .thumb img {object-fit:cover}
+.post:hover img {transform:scale(1.05)}
+.post time {font-size:14px;font-weight:700}
+.post h2,.product h2 {color:var(--ink);font-size:clamp(22px,2.1vw,42px)}
+.product {display:grid;grid-template-columns:1fr 1.1fr;gap:4vw;align-items:center;text-align:left;background:var(--paper);color:var(--night);padding:3vw;border-radius:6px;max-width:1200px;margin:auto}
+.product img {border-radius:5px;width:100%}
+.product h2 {font-size:clamp(28px,3.6vw,64px);margin-bottom:.6em}
+.product ul {list-style:disc;padding-left:1.2em;margin:1.3em 0}
+.product li {margin:.4em 0}
+.product a {display:inline-block;background:var(--ink);color:white;padding:16px 20px;border-radius:5px;font-weight:bold}
+.product a:hover {transform:translateY(-3px)}
+.product a:focus-visible {outline-color:var(--night)}
 .stage {position:relative;--travel:86vw}
 .window,.track {display:contents}
 .stage {display:flex;flex-direction:column}
@@ -117,9 +131,11 @@
   .about {padding-block:60px}
 }
 @media(max-width:650px){
-  .nav {gap:0;justify-content:space-between;font-size:clamp(10px,2.8vw,15px);padding:0 1.5vw}
-  .nav .logo {font-size:8vw;margin:0}
-  .nav a {justify-content:center;min-width:10vw}
+  .book {--header:94px}
+  .nav {display:grid;grid-template-columns:16% repeat(4,1fr);gap:0;font-size:clamp(10px,3vw,15px);padding:0 1vw}
+  .nav .logo {grid-row:span 2;font-size:8vw;margin:0}
+  .nav a {justify-content:center}
+  .product {grid-template-columns:1fr;padding:18px;gap:24px}
   .hero {min-height:95vw;font-size:10.5vw}
   .hero strong {line-height:1.16}
   .hero .good {font-size:21vw}
