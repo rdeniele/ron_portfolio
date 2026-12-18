@@ -57,10 +57,10 @@
 .hero span,.hero strong {display:block;transform:scaleX(.93);white-space:nowrap}
 .hero strong {color:var(--red);font-size:calc(125vw / var(--letters));font-weight:400;line-height:1.04}
 .hero .good {
-  margin-top:auto;width:100%;display:flex;align-items:flex-end;justify-content:space-between;
+  margin-top:auto;width:100%;display:flex;align-items:flex-end;justify-content:center;gap:.11em;
   font-size:22vw;line-height:.96;transform:none;letter-spacing:-.06em;padding-right:.05em;
 }
-.good img {width:30%;max-height:1.4em;object-fit:contain;filter:grayscale(.83) sepia(.3);animation:bob 3s ease-in-out infinite}
+.good img {width:1.08em;min-width:0;aspect-ratio:1;object-fit:contain;translate:.035em 0;animation:bob 3s ease-in-out infinite}
 @keyframes bob {50%{transform:translateY(-4%) rotate(-4deg)}}
 .workAnchor {order:1}
 .strip {order:2;overflow:hidden;white-space:pre;word-spacing:18px;padding:.35em 0;margin:var(--gap) 0}
@@ -113,7 +113,6 @@
   .hero {width:68.6vw;height:100%;font-size:min(5.55vw,9.1vh);padding-right:.7vw}
   .hero strong {font-size:min(calc(91vw / var(--letters)),20.4vh);transform:scaleX(1);line-height:.92}
   .hero .good {font-size:min(16.8vw,25.5vh)}
-  .good img {max-height: min(18vw,29vh)}
   .strip {height:100%;margin:0 var(--gap) 0 0;writing-mode:vertical-rl;rotate:180deg;padding:0 .4em;width:3.5vw;display:grid;justify-content:center;align-content:center;font-size:1.35vw}
   .stack {width:40.5vw;will-change:transform}
   .about {width:calc(100vw - 44vw - 3 * var(--gap));height:100%;padding:1vh 3vw;gap:1vh}

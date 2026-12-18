@@ -49,7 +49,7 @@ function Headline({ subject }: { subject: string }) {
     <strong style={{ "--letters": subject.length } as React.CSSProperties}>{subject}</strong>
     <span>That {verb}</span><span>Damn</span>
     <span className={s.good}>Go
-      <Image src="/forge/mascot.webp" width={480} height={480} preload alt="" />od
+      <Image src="/portfolio/ron-badge.webp" width={1254} height={1254} sizes="(max-width: 900px) 30vw, 20vw" preload alt="" />od
     </span>
   </h1>;
 }
