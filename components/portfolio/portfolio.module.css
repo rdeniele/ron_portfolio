@@ -72,10 +72,14 @@
 .about h2 em {display:block;font:400 1.75em/1.1 var(--script),cursive;text-transform:none}
 .card {background:var(--paper);color:var(--night);border-radius:6px;padding:clamp(14px,1.4vw,30px);text-align:center;min-width:0}
 .thumb {display:block;width:100%;position:relative;aspect-ratio:16/9;border-radius:5px;overflow:hidden;background:#e3dfce}
-.thumb img,.preview img {object-fit:contain}
-.thumb img {transition:transform .45s cubic-bezier(.2,.7,.25,1)}
-.thumb:hover img {transform:scale(1.05)}
-.card:has(.caption) .thumb img {object-fit:cover;object-position:center 25%}
+.thumb :is(img,video),.preview :is(img,video) {object-fit:contain}
+.thumb video {position:absolute;inset:0;width:100%;height:100%}
+.preview:has(video) {height:auto}
+.preview video {display:block;width:min(100%,60dvh * 1.6);aspect-ratio:16/10;margin:auto;border-radius:5px}
+.thumb :is(img,video) {transition:transform .45s cubic-bezier(.2,.7,.25,1)}
+.thumb:hover :is(img,video) {transform:scale(1.05)}
+.card:has(.caption) .thumb :is(img,video) {object-fit:cover;object-position:center 25%}
+.card:has(.caption) .thumb video {object-position:top}
 .blur {filter:blur(16px)}
 .caption {display:grid;justify-items:center;text-transform:uppercase;padding-top:clamp(16px,1.6vw,36px);gap:6px;font-size:clamp(13px,1.25vw,22px)}
 .caption h3 {font-size:clamp(26px,3.65vw,72px);color:var(--ink);overflow-wrap:anywhere;max-width:100%}
@@ -93,7 +97,12 @@
 .email .thumb {aspect-ratio:3/4}
 .grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .grid h3 {font-size:clamp(23px,2vw,48px)}
-.grid .card .thumb img {object-fit:contain}
+.grid .card .thumb :is(img,video) {object-fit:contain}
+.card.poster .thumb {aspect-ratio:1985/2807;width:min(100%,62svh * 1985 / 2807);margin:auto;background:transparent}
+.card.poster .thumb img,.card .posterSet .thumb img {object-fit:contain}
+.posterSet {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:50svh;margin:auto}
+.posterSet .thumb {aspect-ratio:4/5}
+.poster .preview,.posterSet .preview {height:65dvh}
 .book footer {background:var(--ink);border:none;color:#fffbe9}
 .book footer>a {font-size:clamp(18px,3vw,60px)}
 .actions,.dialog header,.controls {display:flex;align-items:center;justify-content:center;gap:2vw;flex-wrap:wrap}
@@ -146,5 +155,5 @@
   .preview {height:40dvh}
 }
 @media(prefers-reduced-motion:reduce){
-  .book :is(img,a,button) {animation:none;transition:none;transform:none!important}
+  .book :is(img,video,a,button) {animation:none;transition:none;transform:none!important}
 }

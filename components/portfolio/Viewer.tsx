@@ -1,12 +1,31 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Work } from "@/lib/site";
 import s from "./portfolio.module.css";
 
+const stillOnly = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+// A site's scroll-through: plays only while on screen, holds the poster for reduced motion.
+function Clip({ src, poster }: { src: string; poster?: string }) {
+  const video = useRef<HTMLVideoElement>(null);
+  useEffect(() => {
+    const el = video.current;
+    if (!el || stillOnly()) return;
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) el.play().catch(() => {});
+      else el.pause();
+    }, { threshold: .35 });
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+  return <video ref={video} src={src} poster={poster} muted loop playsInline preload="none" aria-hidden="true" />;
+}
+
 export default function Viewer({ work, start = 0 }: { work: Work; start?: number }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const clip = useRef<HTMLVideoElement>(null);
   const [index, setIndex] = useState(start);
   const images = work.images ?? (work.image ? [work.image] : []);
   const count = images.length;
@@ -15,11 +34,17 @@ export default function Viewer({ work, start = 0 }: { work: Work; start?: number
   return (
     <>
       <button className={s.thumb} aria-label={`View ${title}${count > 1 ? " " + (start + 1) : ""}`}
-        onClick={() => { setIndex(start); dialog.current?.showModal(); }}>
-        <Image src={images[start]} alt="" fill sizes="(max-width: 650px) 90vw, 400px"
-          className={work.blurImage ? s.blur : undefined} />
+        onClick={() => {
+          setIndex(start);
+          dialog.current?.showModal();
+          if (!stillOnly()) clip.current?.play().catch(() => {});
+        }}>
+        {work.video ? <Clip src={work.video} poster={images[start]} /> :
+          <Image src={images[start]} alt="" fill sizes="(max-width: 650px) 90vw, 400px"
+            className={work.blurImage ? s.blur : undefined} />}
       </button>
       <dialog ref={dialog} className={s.dialog} aria-label={title}
+        onClose={() => clip.current?.pause()}
         onClick={e => { if (e.target === dialog.current) dialog.current.close(); }}
         onKeyDown={e => {
           if (e.key === "ArrowLeft") step(-1);
@@ -27,8 +52,10 @@ export default function Viewer({ work, start = 0 }: { work: Work; start?: number
         }}>
         <header><h3>{title}</h3><button onClick={() => dialog.current?.close()}>Close ×</button></header>
         <div className={s.preview}>
-          <Image src={images[index]} alt={`${title}, image ${index + 1}`} fill unoptimized
-            className={work.blurImage ? s.blur : undefined} />
+          {work.video ? <video ref={clip} src={work.video} poster={images[0]} muted loop playsInline controls preload="none"
+            aria-label={`${title}, scroll-through of the live site`} /> :
+            <Image src={images[index]} alt={`${title}, image ${index + 1}`} fill unoptimized
+              className={work.blurImage ? s.blur : undefined} />}
         </div>
         {count > 1 && <div className={s.controls}>
           <button onClick={() => step(-1)}>Previous</button>

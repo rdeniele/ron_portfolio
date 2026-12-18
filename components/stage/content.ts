@@ -98,6 +98,8 @@ const video = curate(personaWorks.video, [
 
 const art = curate(personaWorks.art, [
   ["drinks", "Beverage Brands", [
+    "VI+Cola New Beginnings",
+    "VI+Cola poster series",
     "vi+cola flavor line",
     "vi+cola glow poster",
     "vi+cola recovery poster",

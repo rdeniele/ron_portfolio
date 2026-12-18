@@ -671,6 +671,22 @@ export const works: Work[] = [
 
   // digital art
   {
+    title: "VI+Cola New Beginnings",
+    category: "digital art",
+    description:
+      "New Year gift box poster for VI+Cola. A red bow frames the three flavors, with fireworks, flowers, and a 27% discount badge.",
+    image: "/works/graphics/vi-cola-campaign/new-year.webp",
+  },
+  {
+    title: "VI+Cola poster series",
+    category: "digital art",
+    description:
+      "A product introduction followed by Strength, Glow, and Recovery. The tilted can and cola splash carry through all four posters, while the colors and headlines change with each flavor.",
+    images: ["intro", "strength", "glow", "recovery"].map(
+      name => `/works/graphics/vi-cola-campaign/poster-${name}.webp`,
+    ),
+  },
+  {
     title: "vi+cola new year poster",
     category: "digital art",
     description:
