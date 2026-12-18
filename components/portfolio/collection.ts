@@ -2,11 +2,11 @@ import { works, type Work } from "@/lib/site";
 
 export const chapters = [
   {
-    id: "web", title: "Web Development & Design", role: "Web developer & designer",
-    intro: "I design and build responsive websites for real estate, hospitality, and software brands. I handle everything from layout and copy placement to domains, DNS, tracking, and maintenance.",
-    formats: "Landing pages, business websites, web apps, and CMS builds",
-    tools: ["Figma", "Canva", "Webflow", "WordPress", "Shopify", "Next.js", "React", "Supabase"],
-    pitch: "I design and build websites that work across devices.",
+    id: "web", title: "Full-stack developer", role: "Full-stack developer",
+    intro: "I design websites and build the interfaces, APIs, and databases behind them. I also develop mobile apps, desktop software, games, and AI tools that automate everyday tasks.",
+    formats: "Web design, web development, mobile apps, software, games, and AI automation",
+    tools: ["Figma", "Next.js", "React Native", "TypeScript", "Node.js", "Python", "PostgreSQL", "Godot"],
+    pitch: "I’m a full-stack developer building web and mobile apps, desktop software, games, and AI tools.",
   },
   {
     id: "video-editor", title: "Video Editing", role: "Video editor",
@@ -33,6 +33,39 @@ export const chapters = [
 
 export type Discipline = Exclude<typeof chapters[number]["id"], "marketing">;
 
+export const developmentSkills = [
+  {
+    title: "Web design & development",
+    intro: "I design responsive sites and build everything from the interface to the database. For Camel House, I turned a property listing into a tour that unfolds as you scroll.",
+    tools: ["Figma", "Next.js", "React", "Node.js", "PostgreSQL"],
+  },
+  {
+    title: "Mobile apps & software development",
+    intro: "I build mobile and desktop apps. Tambay brings voice rooms, screen sharing, and a shared music queue to Android, Windows, and the web from one codebase.",
+    tools: ["React Native", "Expo", "Capacitor", "Tauri"],
+  },
+  {
+    title: "AI-native development",
+    intro: "I build products around AI. Wisker turns study materials into quizzes and flashcards. Foxtrot Mind runs a language model directly on an Android phone so it works offline.",
+    tools: ["AI development", "LLM integration", "On-device inference"],
+  },
+  {
+    title: "AI-assisted development",
+    intro: "I use Claude Code and Codex to plan features, write code, and test changes. I also built BetaCode, a local coding agent that shows its edits for review.",
+    tools: ["Claude Code", "Codex", "BetaCode"],
+  },
+  {
+    title: "AI automations",
+    intro: "I connect AI models to APIs and content management systems. For Gintex AI, I built a workflow that turns a list of topics into posts and publishes them automatically.",
+    tools: ["APIs", "CMS integration", "Automated publishing"],
+  },
+  {
+    title: "Game development",
+    intro: "I built Habal-Habal Simulator, a 3D motorcycle taxi game set in Bacolod City. Players take bookings, navigate traffic, and manage a driver’s daily expenses.",
+    tools: ["Godot 4", "GDScript", "Windows"],
+  },
+];
+
 const websites: Work[] = [
   ["The Rise Collective", "rise", "rise-collective.com", "Real estate investing, lending, and tax strategy."],
   ["Paradiso Homes", "paradiso", "paradiso-homes.com", "Luxury private homes with a stay search."],
@@ -46,7 +79,8 @@ const websites: Work[] = [
 }));
 
 export const collection = {
-  web: [...websites, ...works.filter(w => w.category === "web development & design" || w.category === "game development")],
+  web: [...websites, ...works.filter(w => w.category === "web development & design" || w.category === "game development")]
+    .map(w => w.title === "camelback road" ? { ...w, title: "Camel House" } : w),
   "video-editor": works.filter(w => w.category === "video editing").map(w => {
     if (w.title.startsWith("still here")) return { ...w, image: "/portfolio/still.jpeg" };
     if (w.title.startsWith("aniwhatda")) return { ...w, image: "/portfolio/shorts.jpeg" };

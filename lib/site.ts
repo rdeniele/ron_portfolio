@@ -4,9 +4,9 @@ export const siteConfig = {
   name: "ron deniele d. paragoso",
   alternateName: "ronddpixels",
   initials: "rdp",
-  title: "ron deniele d. paragoso, digital marketer, web & app developer",
+  title: "Ron Paragoso | Full-stack developer, video editor & designer",
   description:
-    "portfolio of ron deniele d. paragoso, digital marketing specialist and content creator, web developer and designer, video editor, and digital artist. explore projects, services, and creative work.",
+    "Explore Ron Paragoso’s full-stack development, web design, mobile apps, desktop software, games, AI products and automations, video editing, and graphic design.",
   email: "work.rparagoso@gmail.com",
   ogImage: "/works/ron_hero_image.png",
   keywords: [

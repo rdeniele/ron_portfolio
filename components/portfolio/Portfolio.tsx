@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Bowlby_One, Yellowtail } from "next/font/google";
 import { siteConfig, type Work } from "@/lib/site";
-import { chapters, collection, highlights, type Discipline } from "./collection";
+import { chapters, collection, developmentSkills, highlights, type Discipline } from "./collection";
 import Viewer from "./Viewer";
 import Reel from "./Reel";
 import s from "./portfolio.module.css";
@@ -11,10 +11,21 @@ const display = Bowlby_One({ weight: "400", subsets: ["latin"], variable: "--blo
 const signature = Yellowtail({ weight: "400", subsets: ["latin"], variable: "--script" });
 
 const pages = [
-  { id: "web", label: "Web", subject: "Websites", titles: ["tambay", "daryl fitness gym", "The Rise Collective", "vi+cola store"] },
+  { id: "web", label: "Dev", subject: "Software", titles: ["tambay", "Camel House", "wisker", "vi+cola store"] },
   { id: "video-editor", label: "Video", subject: "Videos", titles: ["georepute ai video ads", "still here - higgsfield talent contest", "airi chwan - tiktok edits", "wisker app demo ad"] },
   { id: "art", label: "Art", subject: "Designs", titles: ["vi+cola glow poster", "tambay feature posts", "copyup ai carousel", "pulse cola can label"] },
 ] as const;
+
+const projectTypes: Record<string, string> = {
+  tambay: "Web, mobile & desktop apps",
+  "Camel House": "Web design & development",
+  wisker: "AI study platform",
+  betacode: "AI coding agent",
+  echolite: "Android app & website",
+  "foxtrot mind": "On-device AI · Android",
+  "otter lane": "Mobile app",
+  "vi+cola store": "E-commerce",
+};
 
 function Card({ work, href, label }: { work: Work; href?: string; label?: string }) {
   const image = work.image ?? work.images![0];
@@ -24,21 +35,22 @@ function Card({ work, href, label }: { work: Work; href?: string; label?: string
       <Image src={image} alt={work.title} fill sizes="(max-width: 900px) 95vw, 42vw" />
     </Link> : <Viewer work={work} />}
     <div className={s.caption}>
-      <span>{label ?? work.role ?? work.category}</span>
+      <span>{label ?? projectTypes[work.title] ?? work.role ?? work.category}</span>
       <h3>{title}</h3>
       {href ? <Link href={href}>See more projects ↗</Link> :
         work.liveUrl ? <a href={work.liveUrl} target="_blank" rel="noreferrer">Visit site ↗</a> :
-        work.links?.length ? <a href={work.links[0].href} target="_blank" rel="noreferrer">Watch video ↗</a> :
+        work.links?.length ? <a href={work.links[0].href} target="_blank" rel="noreferrer">{work.category === "video editing" ? "Watch video" : work.links[0].label} ↗</a> :
         work.images && <small>{work.images.length} images</small>}
     </div>
   </article>;
 }
 
 function Headline({ subject }: { subject: string }) {
-  return <h1 className={s.hero} aria-label={`I make ${subject.toLowerCase()} that look damn good`}>
+  const verb = subject === "Software" ? "looks" : "look";
+  return <h1 className={s.hero} aria-label={`I make ${subject.toLowerCase()} that ${verb} damn good`}>
     <span>I make</span>
     <strong style={{ "--letters": subject.length } as React.CSSProperties}>{subject}</strong>
-    <span>That look</span><span>Damn</span>
+    <span>That {verb}</span><span>Damn</span>
     <span className={s.good}>Go
       <Image src="/forge/mascot.webp" width={480} height={480} preload alt="" />od
     </span>
@@ -50,7 +62,7 @@ function About({ discipline }: { discipline?: Discipline }) {
   return <section className={s.about}>
     <Image src={siteConfig.ogImage} width={400} height={400} alt="Ron Paragoso" />
     <h2>Hi, I’m <em>Ron Paragoso.</em></h2>
-    <p>{chapter?.pitch ?? "I build websites, edit videos, and design the posts that bring people to both."}</p>
+    <p>{chapter?.pitch ?? "I’m a full-stack developer, video editor, and designer."}</p>
     <a href="#capabilities">What I do ↓</a>
   </section>;
 }
@@ -59,7 +71,7 @@ function Gallery({ discipline }: { discipline: Discipline }) {
   const projects = collection[discipline];
   const cases = discipline === "art" ? [] : highlights[discipline];
   return <section className={s.gallery} id="projects">
-    <h2>All {pages.find(p => p.id === discipline)?.label} work</h2>
+    <h2>{discipline === "web" ? "All projects" : `All ${pages.find(p => p.id === discipline)?.label} work`}</h2>
     <div className={s.grid}>
       {projects.map(work => {
         const study = cases.find(([name]) => name === work.title);
@@ -74,7 +86,8 @@ export default function Portfolio({ discipline }: { discipline?: Discipline }) {
   const page = pages.find(p => p.id === discipline);
   const picks = page ? page.titles.map(title => ({ id: page.id, title })) :
     pages.map(p => ({id: p.id, title: p.titles[0]}));
-  const skills = chapters.filter(c => discipline ? c.id === discipline : true);
+  const skills = discipline === "web" ? developmentSkills.map(c => ({ ...c, id: "web" })) :
+    chapters.filter(c => !discipline || c.id === discipline);
   return <main id="top" className={`${display.variable} ${signature.variable} ${s.book}`}>
     <nav className={s.nav} aria-label="Portfolio">
       <Link className={s.logo} href="/" aria-label="Ron Paragoso home">Ron</Link>
@@ -89,7 +102,7 @@ export default function Portfolio({ discipline }: { discipline?: Discipline }) {
         {picks.map(({ id, title }) => {
           const work = collection[id].find(w => w.title === title)!;
           return <Card key={title} work={work} href={discipline ? undefined : "/" + id}
-            label={chapters.find(c => c.id === id)?.title} />;
+            label={discipline === "web" && title !== "tambay" ? undefined : chapters.find(c => c.id === id)?.title} />;
         })}
         {discipline && <a className={s.more} href="#projects">See more projects ↓</a>}
       </div>
@@ -97,7 +110,7 @@ export default function Portfolio({ discipline }: { discipline?: Discipline }) {
     </Reel>
     <section className={s.skills} id="capabilities">
       <h2>What I do</h2>
-      {skills.map(c => <article key={c.id}>
+      {skills.map(c => <article key={c.title}>
         <h3>{c.title}</h3>
         <div><p>{c.intro}</p><p>{c.tools.join(" · ")}</p>
           {!discipline && c.id !== "marketing" && <Link href={"/" + c.id}>See more projects ↗</Link>}
