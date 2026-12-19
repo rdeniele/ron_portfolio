@@ -1,5 +1,7 @@
 "use client";
 
+import GameOver from "./GameOver";
+
 import { useEffect, useImperativeHandle, useRef, useState, type Ref, type RefObject } from "react";
 import type { SnakeHandle, SnakeInput } from "./Snake";
 import s from "./arcade.module.css";
@@ -180,7 +182,7 @@ export default function PixelGame({ ref, runner, held }: Props) {
     <div className="hh-snake-board">
       <canvas ref={canvas} width={160} height={108} className={s.pixels} aria-label={runner ? "Jump over crates" : "Shoot drones and dodge bombs"} />
       {phase !== "playing" && <p className="hh-snake-banner" aria-live="polite">
-        {phase === "over" ? "Game over" : runner ? "Jump crates" : "Clear waves"}
+        {phase === "over" ? <GameOver /> : runner ? "Jump crates" : "Clear waves"}
         <span>J or tap A</span>
       </p>}
     </div>

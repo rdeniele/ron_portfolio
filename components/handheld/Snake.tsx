@@ -1,5 +1,7 @@
 "use client";
 
+import GameOver from "./GameOver";
+
 import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 
 export type SnakeInput = "up" | "down" | "left" | "right" | "a";
@@ -190,7 +192,7 @@ export default function Snake({ ref, prompt = "press a" }: { ref: Ref<SnakeHandl
         <canvas ref={canvas} role="img" aria-label={`Snake game, score ${score}`} />
         {phase !== "playing" && (
           <p className="hh-snake-banner" aria-live="polite">
-            {phase === "over" ? <>game over<br />score {score}</> : <>snake</>}
+            {phase === "over" ? <GameOver /> : <>snake</>}
             <span>{prompt}</span>
           </p>
         )}
