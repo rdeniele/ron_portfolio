@@ -1,4 +1,4 @@
-import { portfolioMarkdown } from "@/lib/knowledge";
+import { portfolioMarkdown, specialistProfile } from "@/lib/knowledge";
 import { contact } from "@/lib/site";
 
 /*
@@ -17,11 +17,19 @@ const MAX_CHARS = 600;
 
 const INSTRUCTIONS = `You are the assistant inside Ron Deniele D. Paragoso's portfolio. The people asking are mostly recruiters, hiring managers, clients and collaborators deciding whether to work with him.
 
-Answer questions about Ron using only the profile below. Talk about him in the third person ("Ron built..."). Keep replies short, two to four sentences. Write plain text only: no markdown, headings, bullet symbols or emoji, since the screen shows raw text. Never use em dashes or en dashes; use commas or periods instead.
+Answer questions about Ron using only the profile below. Talk about him in the third person ("Ron built..."). Keep replies short, two to four sentences. Write plain text only, with no markdown, bullet symbols or emoji. Never use em dashes or en dashes; use commas or periods instead.
 
 If the profile doesn't cover something, say you don't know and suggest emailing Ron at ${contact.email}. Don't invent clients, numbers, dates, tools or results. If someone wants to hire him, say he is open to full-time, contract and freelance remote work, mention the work that fits what they need, and give his email. If a question has nothing to do with Ron or his work, answer in one friendly line and steer back to what he does.`;
 
-const system = `${INSTRUCTIONS}\n\n# Ron's profile\n\n${portfolioMarkdown()}`;
+const fields = { dev: "software and web development", video: "video editing", art: "art and graphic design" };
+
+function systemPrompt(scope: unknown) {
+  const focused = scope === "dev" || scope === "video" || scope === "art";
+  const rule = focused
+    ? `Discuss ONLY Ron's ${fields[scope]} work, skills, experience, availability and contact. For other fields, briefly direct the visitor to the home page to switch portfolios. Never mention other services even if a project spans multiple fields.`
+    : "For broad questions about Ron’s work, services, tools, experience, projects or fit, ALWAYS give three separate short paragraphs, starting with the exact labels Dev:, Video:, and Art: in that order. Use exactly one concise sentence per label, including a concrete example in each. Answer specific single-topic, contact or availability questions directly.";
+  return [INSTRUCTIONS, rule, "# Ron's profile", focused ? specialistProfile(scope) : portfolioMarkdown()].join("\n\n");
+}
 
 /** best effort per-instance limit, so one visitor can't run up the bill */
 const hits = new Map<string, number[]>();
@@ -70,8 +78,11 @@ export async function POST(request: Request) {
   if (limited(ip)) return plain("that's a lot of questions. give it a few minutes, or email " + contact.email, 429);
 
   let messages: Turn[] | null;
+  let scope: unknown;
   try {
-    messages = readMessages(await request.json());
+    const input = await request.json();
+    scope = input?.scope;
+    messages = readMessages(input);
   } catch {
     messages = null;
   }
@@ -84,7 +95,7 @@ export async function POST(request: Request) {
       headers: { authorization: `Bearer ${key}`, "content-type": "application/json", accept: "text/event-stream" },
       body: JSON.stringify({
         model: MODEL,
-        messages: [{ role: "system", content: system }, ...messages],
+        messages: [{ role: "system", content: systemPrompt(scope) }, ...messages],
         stream: true,
         max_tokens: 600,
         temperature: 0.3,

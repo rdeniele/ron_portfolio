@@ -28,6 +28,6 @@ export default function Shell({ current, children }: {
         <Link href="/#contact">Contact</Link> : <PanelLink id="contact">Contact</PanelLink>}
     </nav>
     {children}
-    <AskRon />
+    <AskRon scope={current === "web" ? "dev" : current === "video-editor" ? "video" : current === "art" ? "art" : "home"} />
   </main>;
 }

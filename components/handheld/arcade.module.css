@@ -1,0 +1,61 @@
+.link {
+  position:fixed;bottom:var(--gap);left:50%;transform:translateX(-50%);
+  display:flex;gap:8px;align-items:center;min-height:46px;white-space:nowrap;
+  color:var(--paper);font-size:14px;font-weight:600;
+}
+.link:hover {text-decoration:underline;text-underline-offset:4px}
+.link.link:active {transform:translateX(-50%) scale(.97)}
+.modal {position:fixed;inset:0;margin:auto;width:100vw;height:100dvh;max-width:none;max-height:none;background:transparent;color:var(--paper);overflow:hidden}
+.modal::backdrop {background:#13161ff5}
+.modal .room {
+  position:absolute;inset:44px 0 102px;background:transparent;
+  --dev-w:min(86vw,calc((100dvh - 150px)*.58),490px);
+  pointer-events:none;
+}
+.room :global(.hh-stage) {pointer-events:auto;touch-action:none}
+.room :global(.hh-device) button {touch-action:none}
+.room :global(.hh-screen-body) {overflow:hidden}
+.room :global(.hh-screen-foot) {font-size:3.6cqw}
+.room :global(.hh-snake-score) {font-size:3.6cqw}
+.room :global(.hh-snake-banner) {align-self:center;justify-self:center}
+.room :global(.hh-snake-banner) span {font-size:4cqw}
+.room :global(.hh-snake-board) {grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.room :global(.hh-dpad) button,.room :global(.hh-pill) {position:relative}
+.room :global(.hh-dpad) button::after,.room :global(.hh-pill)::after {content:"";position:absolute;inset:-5px}
+.room :global(.hh-pill)::after {inset:-14px -5px}
+.menu {display:grid;height:100%;grid-template-rows:repeat(3,1fr);padding:4cqw;gap:2cqw}
+.menu button {text-transform:uppercase;font:4.8cqw/1.2 var(--f-pixel);border:1px solid var(--s1)}
+.menu button[aria-pressed=true],.menu button:hover {color:var(--s4);background:var(--s1)}
+.pixels {width:100%;height:100%;object-fit:fill}
+.close,.guide {position:absolute;z-index:3;font-size:14px;font-weight:650}
+.close {top:6px;right:14px;min-height:44px;padding:0 12px}
+.guide {bottom:6px;width:100%;display:grid;justify-items:center;align-content:center;gap:8px;text-align:center}
+.guide strong {display:none}
+.guide button {min-height:44px;text-decoration:underline;position:fixed;top:6px;left:14px}
+.keys {display:flex;justify-content:center;flex-wrap:wrap;gap:8px 14px}
+.keys span {white-space:nowrap}
+.keys kbd {display:inline-block;border:1px solid;border-radius:4px;padding:1px 5px;color:var(--paper);font-weight:bold}
+@media(min-width:940px) and (min-height:501px) {
+  .modal .room {inset:12px 0;--dev-w:min(46vw,calc((100dvh - 52px)*.56),500px)}
+  .guide {width:min(20vw,245px);right:4vw;text-align:left;justify-items:start;top:50%;bottom:auto;transform:translateY(-50%);gap:16px;font-size:16px}
+  .guide strong {display:block;font:400 clamp(18px,1.65vw,26px)/1.15 var(--type);text-transform:uppercase}
+  .keys {display:grid;gap:12px}
+  .keys kbd {min-width:56px;text-align:center;margin-right:8px}
+  .guide button {position:static}
+}
+@media(max-width:700px){
+  .link {left:var(--gap);transform:none;font-size:clamp(10px,3vw,14px);gap:4px}
+  .link.link:active {transform:scale(.97)}
+  .guide {font-size:12px;gap:7px;padding:0 8px}
+}
+@media(max-height:500px){
+  .link {left:4vw;transform:none;font-size:12px}
+  .link.link:active {transform:scale(.97)}
+  .modal .room {inset:0;--dev-w:54dvh}
+  .keys {gap:5px}
+  .guide {right:2vw;width:24vw;bottom:12px;font-size:11px;text-align:center}
+}
+@media(max-width:365px){ .link {max-width:45vw;white-space:normal} }
+@media(max-height:500px) and (max-width:800px) {
+  .link {left:2vw;max-width:35vw;white-space:normal;font-size:11px}
+}

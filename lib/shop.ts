@@ -39,6 +39,6 @@ export const products: Product[] = [
  * them, which the shop screen says next to the list.
  */
 export const affiliates = [
-  { name: "adjustable dumbbells", href: "https://s.shopee.ph/1W1LJNPFys", store: "shopee" },
-  { name: "workout bench", href: "https://s.shopee.ph/1gKlVk1Q7y", store: "shopee" },
+  { name: "adjustable dumbbells", image: "/shop/dumbbells.png", href: "https://s.shopee.ph/1W1LJNPFys", store: "shopee" },
+  { name: "workout bench", image: "/shop/bench.png", href: "https://s.shopee.ph/1gKlVk1Q7y", store: "shopee" },
 ];

@@ -1,3 +1,5 @@
+import { chapters, toolNames } from "@/components/portfolio/collection";
+import type { StageId } from "@/components/stage/config";
 import { blogPosts } from "@/lib/blog";
 import { career, routeSeo, homeSeo, portfolioWorks } from "@/lib/seo";
 import { about, contact, devProfile, services, siteConfig, skillGroups } from "@/lib/site";
@@ -67,4 +69,21 @@ export function portfolioMarkdown(): string {
   ];
 
   return lines.join("\n");
+}
+
+/** Restrict each specialist assistant to that portfolio's work and shared contact facts. */
+export function specialistProfile(id: StageId) {
+  const page = routeSeo[id];
+  const chapter = chapters[id === "dev" ? "web" : id === "video" ? "video-editor" : "art"];
+  return [
+    page.headline, page.description,
+    `Ron is ${devProfile.availability} remotely. Contact: ${contact.email}`,
+    siteConfig.url + page.path,
+    ...chapter.skills.map(([group, tools]) => group + ": " + tools.map(t => toolNames[t]).join(", ")),
+    ...page.ai.filter(line => !line.startsWith("design to code:")),
+    ...portfolioWorks[id].map(w => [w.title, w.description, w.liveUrl, w.links?.[0]?.href].filter(Boolean).join(" ")),
+    ...page.faq.filter(item => !item.q.includes("working website")).map(({q, a}) => q + " " + a),
+    ...(id === "dev" ? career.flatMap(job => job.roles.map(role =>
+      job.company + " " + role.period + " " + role.bullets.filter(b => /web|app|backend|front-end|landing page|system/i.test(b)).join(" "))) : []),
+  ].join("\n");
 }

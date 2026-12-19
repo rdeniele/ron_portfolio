@@ -1,5 +1,6 @@
 "use client";
 
+import type { StageId } from "@/components/stage/config";
 import { useEffect, useImperativeHandle, useRef, useState, type FormEvent, type ReactNode, type Ref } from "react";
 
 type Line = { role: "user" | "assistant"; content: string };
@@ -7,32 +8,31 @@ export type ChatInput = "up" | "down" | "left" | "right" | "a" | "start";
 export type ChatHandle = { press: (button: ChatInput) => void };
 
 /** questions worth asking, the kind a recruiter or client would; the first four open the chat */
-const QUESTIONS = [
-  "What does Ron build?",
-  "What AI work has he done?",
-  "Is he open to work?",
-  "What's his stack?",
-  "What's his best project?",
-  "Where has he worked?",
-  "What video work has he done?",
-  "What design work has he done?",
-  "What services does he offer?",
-  "How does he work with clients?",
-  "What's his story?",
-  "How do I contact him?",
-];
-const SUGGESTIONS = QUESTIONS.slice(0, 4);
+export type ChatScope = StageId | "home";
+const topics = {
+  home: "development, video editing and art",
+  dev: "development",
+  video: "video editing",
+  art: "art and graphic design",
+};
+const questions = {
+  home: ["What services does Ron offer?", "What are his best projects?", "Which tools does he use?", "What’s his story?"],
+  dev: ["What apps has Ron built?", "What’s his tech stack?", "What AI work has he done?", "Can he build a SaaS product?"],
+  video: ["What videos does Ron edit?", "Can he make app demos?", "What editing tools does he use?", "Has he made AI ads?"],
+  art: ["What does Ron design?", "Can he design packaging?", "What design tools does he use?", "Show me his branding work."],
+};
+const common = ["Is he open to work?", "How do I contact him?", "Can he work remotely?"];
 
 /** three questions not asked yet, turning through the list as the chat goes on */
-function nextQuestions(log: Line[]): string[] {
+function nextQuestions(log: Line[], scope: ChatScope): string[] {
   const asked = new Set(log.filter((l) => l.role === "user").map((l) => l.content.trim().toLowerCase()));
-  const rest = QUESTIONS.filter((q) => !asked.has(q.toLowerCase()));
+  const rest = [...questions[scope], ...common].filter((q) => !asked.has(q.toLowerCase()));
   if (!rest.length) return [];
   const start = (asked.size * 3) % rest.length;
   return [...rest.slice(start), ...rest.slice(0, start)].slice(0, 3);
 }
 
-const KEY = "hh-chat";
+
 /** the site writes without long dashes, and so does its chat */
 const tidy = (text: string) => text.replace(/\s*[—–]\s*/g, ", ");
 
@@ -41,11 +41,13 @@ const tidy = (text: string) => text.replace(/\s*[—–]\s*/g, ", ");
  * /api/chat, which only knows what this portfolio says. the conversation
  * lives in this tab (sessionStorage) and nowhere else.
  */
-export default function Chat({ ref, art }: { ref?: Ref<ChatHandle>; art?: ReactNode }) {
+export default function Chat({ ref, art, scope = "home" }: { ref?: Ref<ChatHandle>; art?: ReactNode; scope?: ChatScope }) {
+  const storageKey = "hh-chat-" + scope;
+  const suggestions = questions[scope];
   const [log, setLog] = useState<Line[]>(() => {
     if (typeof window === "undefined") return [];
     try {
-      return JSON.parse(sessionStorage.getItem(KEY) ?? "[]") as Line[];
+      return JSON.parse(sessionStorage.getItem(storageKey) ?? "[]") as Line[];
     } catch {
       return [];
     }
@@ -59,12 +61,12 @@ export default function Chat({ ref, art }: { ref?: Ref<ChatHandle>; art?: ReactN
 
   useEffect(() => {
     if (!busy) {
-      try { sessionStorage.setItem(KEY, JSON.stringify(log.slice(-20))); }
+      try { sessionStorage.setItem(storageKey, JSON.stringify(log.slice(-20))); }
       catch { /* Keep chatting when tab storage is unavailable. */ }
     }
     const el = scroller.current;
     if (el) el.scrollTop = el.scrollHeight;
-  }, [log, busy]);
+  }, [log, busy, storageKey]);
 
   useEffect(() => () => abort.current?.abort(), []);
 
@@ -83,7 +85,7 @@ export default function Chat({ ref, art }: { ref?: Ref<ChatHandle>; art?: ReactN
       const res = await fetch("/api/chat", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ messages: history.slice(-12) }),
+        body: JSON.stringify({ scope, messages: history.slice(-12) }),
         signal: controller.signal,
       });
       if (!res.ok || !res.body) {
@@ -114,10 +116,10 @@ export default function Chat({ ref, art }: { ref?: Ref<ChatHandle>; art?: ReactN
     press(button) {
       if (log.length === 0) {
         // before the first question, the pad picks a suggestion
-        if (button === "up") setPick((p) => (p + SUGGESTIONS.length) % (SUGGESTIONS.length + 1));
-        if (button === "down") setPick((p) => (p + 1) % (SUGGESTIONS.length + 1));
+        if (button === "up") setPick((p) => (p + suggestions.length) % (suggestions.length + 1));
+        if (button === "down") setPick((p) => (p + 1) % (suggestions.length + 1));
         if (button === "a" || button === "start") {
-          if (pick < SUGGESTIONS.length) void ask(SUGGESTIONS[pick]);
+          if (pick < suggestions.length) void ask(suggestions[pick]);
           else input.current?.focus();
         }
         return;
@@ -139,9 +141,9 @@ export default function Chat({ ref, art }: { ref?: Ref<ChatHandle>; art?: ReactN
         {log.length === 0 ? (
           <>
             {art}
-            <p className="hh-chat-intro">Ask about Ron’s work, skills or availability. This AI uses Ron’s portfolio and can make mistakes.</p>
+            <p className="hh-chat-intro">Ask about Ron’s work in {topics[scope]}. This AI uses Ron’s portfolio and can make mistakes.</p>
             <ul className="hh-chat-picks">
-              {SUGGESTIONS.map((s, i) => (
+              {suggestions.map((s, i) => (
                 <li key={s}>
                   <button type="button" className={i === pick ? "is-on" : undefined} onClick={() => ask(s)}>
                     <span className="hh-cursor" aria-hidden="true">{i === pick ? "▶" : ""}</span>{s}
@@ -158,11 +160,11 @@ export default function Chat({ ref, art }: { ref?: Ref<ChatHandle>; art?: ReactN
                 {line.content || (busy && i === log.length - 1 ? <span className="hh-chat-dots" aria-label="thinking">...</span> : null)}
               </p>
             ))}
-            {!busy && nextQuestions(log).length > 0 && (
+            {!busy && nextQuestions(log, scope).length > 0 && (
               <div className="hh-chat-next">
                 <p className="hh-chat-next-label">try asking</p>
                 <ul className="hh-chat-picks">
-                  {nextQuestions(log).map((q) => (
+                  {nextQuestions(log, scope).map((q) => (
                     <li key={q}>
                       <button type="button" onClick={() => ask(q)}>
                         <span className="hh-cursor" aria-hidden="true">{"\u25B6"}</span>{q}
@@ -175,7 +177,7 @@ export default function Chat({ ref, art }: { ref?: Ref<ChatHandle>; art?: ReactN
           </>
         )}
       </div>
-      <form className={`hh-chat-form${log.length === 0 && pick === SUGGESTIONS.length ? " is-on" : ""}`} onSubmit={submit}>
+      <form className={`hh-chat-form${log.length === 0 && pick === suggestions.length ? " is-on" : ""}`} onSubmit={submit}>
         <label className="hh-sr" htmlFor="hh-chat-input">Ask the AI about Ron</label>
         <input
           id="hh-chat-input"
@@ -183,7 +185,7 @@ export default function Chat({ ref, art }: { ref?: Ref<ChatHandle>; art?: ReactN
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); input.current?.blur(); } }}
-          placeholder={busy ? "Thinking..." : "Ask about Ron"}
+          placeholder={busy ? "Thinking..." : scope === "home" ? "Ask about Ron" : "Ask about " + topics[scope]}
           maxLength={600}
           autoComplete="off"
           enterKeyHint="send"

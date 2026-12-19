@@ -3,6 +3,8 @@ import Link from "next/link";
 import { homeSeo, routeSeo } from "@/lib/seo";
 import Panel, { PanelLink } from "./Panel";
 import { Code, FilmSlate, Palette, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
+import ArcadeLink from "../handheld/ArcadeLink";
+import { handheldFonts } from "@/lib/fonts";
 import Shell from "./Shell";
 import { about, experience, siteConfig, type Work } from "@/lib/site";
 import { chapters, collection, toolNames, highlights, type Discipline } from "./collection";
@@ -100,6 +102,7 @@ function Home() {
         <PanelLink id="experience">Work experience</PanelLink>
       </nav>
     </div>
+    <ArcadeLink fonts={handheldFonts} />
     <Story />
     <Panel id="capabilities" title="My tools">
       {services.map(({ id }) => <section className={s.toolGroup} key={id}>

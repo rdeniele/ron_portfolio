@@ -30,10 +30,14 @@ export default function ShopPage() {
     <section className={s.skills}>
       <h2>Gear I use</h2>
       <p>I may earn a commission when you buy through these Shopee links.</p>
-      <div className={s.actions}>
+      <div className={s.gear}>
         {affiliates.map(item => <a key={item.href} href={item.href} rel="sponsored noopener noreferrer"
-          target="_blank">{item.name} ↗</a>)}
+          target="_blank">
+          <Image src={item.image} width={1536} height={1024} alt="" sizes="(max-width:650px) 86vw, (max-width:1300px) 43vw, 568px" />
+          <span>{item.name} ↗</span>
+        </a>)}
       </div>
+      <small>AI-generated previews. See Shopee for actual product photos and specifications.</small>
     </section>
   </Shell>;
 }

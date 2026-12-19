@@ -18,7 +18,7 @@ const dirs: Record<Exclude<SnakeInput, "a">, Cell> = {
 };
 
 /** snake on the screen's own four shades; the handheld feeds it button presses */
-export default function Snake({ ref }: { ref: Ref<SnakeHandle> }) {
+export default function Snake({ ref, prompt = "press a" }: { ref: Ref<SnakeHandle>; prompt?: string }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const box = useRef<HTMLDivElement>(null);
   const [phase, setPhase] = useState<Phase>("ready");
@@ -191,7 +191,7 @@ export default function Snake({ ref }: { ref: Ref<SnakeHandle> }) {
         {phase !== "playing" && (
           <p className="hh-snake-banner" aria-live="polite">
             {phase === "over" ? <>game over<br />score {score}</> : <>snake</>}
-            <span>press a</span>
+            <span>{prompt}</span>
           </p>
         )}
       </div>
