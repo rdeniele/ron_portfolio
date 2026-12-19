@@ -1,8 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
+import { homeSeo, routeSeo } from "@/lib/seo";
+import Panel, { PanelLink } from "./Panel";
+import { Code, FilmSlate, Palette, ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import Shell from "./Shell";
-import { siteConfig, type Work } from "@/lib/site";
-import { chapters, collection, developmentSkills, highlights, type Discipline } from "./collection";
+import { about, experience, siteConfig, type Work } from "@/lib/site";
+import { chapters, collection, toolNames, highlights, type Discipline } from "./collection";
 import Viewer from "./Viewer";
 import Reel from "./Reel";
 import s from "./portfolio.module.css";
@@ -10,35 +13,31 @@ import s from "./portfolio.module.css";
 const pages = [
   { id: "web", label: "Dev", subject: "Software", titles: ["tambay", "Camel House", "wisker", "vi+cola store"] },
   { id: "video-editor", label: "Video", subject: "Videos", titles: ["georepute ai video ads", "still here - higgsfield talent contest", "airi chwan - tiktok edits", "wisker app demo ad"] },
-  { id: "art", label: "Art", subject: "Designs", titles: ["VI+Cola New Beginnings", "VI+Cola poster series", "vi+cola glow poster", "tambay feature posts", "copyup ai carousel", "pulse cola can label"] },
+  { id: "art", label: "Art", subject: "Designs", titles: ["VI+Cola New Beginnings", "VI+Cola poster series", "VI+Cola logo", "tambay feature posts", "copyup ai carousel", "pulse cola can label"] },
 ] as const;
 
 const projectTypes: Record<string, string> = {
-  tambay: "Web, mobile & desktop apps",
+  tambay: "Full-stack · web, mobile & desktop apps",
   "Camel House": "Web design & development",
   wisker: "AI study platform",
-  betacode: "AI coding agent",
+  betacode: "Full-stack · AI coding agent",
   echolite: "Android app & website",
   "foxtrot mind": "On-device AI · Android",
-  "otter lane": "Mobile app",
+  "otter lane": "Full-stack · mobile app",
   "vi+cola store": "E-commerce",
 };
 
-function Card({ work, href, label }: { work: Work; href?: string; label?: string }) {
-  const image = work.image ?? work.images![0];
+function Card({ work, label }: { work: Work; label?: string }) {
   const title = work.title.split(" - ")[0];
-  const poster = work.title === "VI+Cola New Beginnings";
-  return <article className={poster ? `${s.card} ${s.poster}` : s.card}>
+  const style = work.title === "VI+Cola New Beginnings" ? s.poster : work.title === "VI+Cola logo" ? s.wordmark : "";
+  return <article className={style ? `${s.card} ${style}` : s.card}>
     {work.title === "VI+Cola poster series" ? <div className={s.posterSet}>
       {work.images?.map((src, i) => <Viewer key={src} work={work} start={i} />)}
-    </div> : href ? <Link href={href} className={s.thumb}>
-      <Image src={image} alt={work.title} fill sizes="(max-width: 900px) 95vw, 42vw" />
-    </Link> : <Viewer work={work} />}
+    </div> : <Viewer work={work} />}
     <div className={s.caption}>
       <span>{label ?? projectTypes[work.title] ?? work.role ?? work.category}</span>
       <h3>{title}</h3>
-      {href ? <Link href={href}>See more projects ↗</Link> :
-        work.liveUrl ? <a href={work.liveUrl} target="_blank" rel="noreferrer">Visit site ↗</a> :
+      {work.liveUrl ? <a href={work.liveUrl} target="_blank" rel="noreferrer">Visit site ↗</a> :
         work.links?.length ? <a href={work.links[0].href} target="_blank" rel="noreferrer">{work.category === "video editing" ? "Watch video" : work.links[0].label} ↗</a> :
         work.images && <small>{work.images.length} images</small>}
     </div>
@@ -57,13 +56,116 @@ function Headline({ subject }: { subject: string }) {
   </h1>;
 }
 
-function About({ discipline }: { discipline?: Discipline }) {
-  const chapter = chapters.find(c => c.id === discipline);
+const services = [
+  { id: "web", label: "Development", Icon: Code },
+  { id: "video-editor", label: "Video editing", Icon: FilmSlate },
+  { id: "art", label: "Art & design", Icon: Palette },
+] as const;
+
+function Story() {
+  return <Panel id="about" title="Hi, I’m Ron.">
+    <p>{about.lede}</p>
+    {about.sections.map(({ label, body }) => <p key={label}>{body}</p>)}
+  </Panel>;
+}
+
+function Logos({ tools }: { tools: readonly (keyof typeof toolNames)[] }) {
+  return <ul className={s.logos}>
+    {tools.map(tool => <li key={tool} title={toolNames[tool]}>
+      <Image src={`/portfolio/tools/${tool}.png`} width={72} height={72} unoptimized alt={toolNames[tool]} />
+    </li>)}
+  </ul>;
+}
+
+function Home() {
+  return <Shell>
+    <div className={s.landing}>
+      <h1>
+        <PanelLink id="about">
+          <Image src="/portfolio/ron-badge.webp" width={1254} height={1254} sizes="20vw" preload alt="" />
+          <span>Hi, I’m <em>Ron.</em></span>
+        </PanelLink>
+      </h1>
+      <p>I offer three services</p>
+      <nav className={s.services} aria-label="Choose a service">
+        {services.map(({ id, label, Icon }) => <Link key={id} href={"/" + id}>
+          <Icon weight="bold" aria-hidden="true" />
+          {label}
+          <ArrowUpRight weight="bold" aria-hidden="true" />
+        </Link>)}
+      </nav>
+      <nav className={s.profileLinks} aria-label="About Ron">
+        <PanelLink id="about">My story</PanelLink>
+        <PanelLink id="capabilities">My tools</PanelLink>
+        <PanelLink id="experience">Work experience</PanelLink>
+      </nav>
+    </div>
+    <Story />
+    <Panel id="capabilities" title="My tools">
+      {services.map(({ id }) => <section className={s.toolGroup} key={id}>
+        <h3>{chapters[id].title}</h3>
+        <Logos tools={chapters[id].skills.flatMap(([, tools]) => [...tools])} />
+      </section>)}
+    </Panel>
+    <Panel id="experience" title="Work experience">
+      {experience.map(job => <section className={s.job} key={job.company}>
+        <h3>{job.company}</h3>
+        {job.roles.map(role => <details key={role.period}>
+          <summary><strong>{role.title}</strong><small>{role.period} · {job.location}</small></summary>
+          <ul>{role.bullets.map(line => <li key={line}>{line}</li>)}</ul>
+        </details>)}
+      </section>)}
+    </Panel>
+    <Panel id="contact" title="Let’s talk">
+      <div className={s.contactLinks}>
+        <a href={"mailto:" + siteConfig.email}>{siteConfig.email}</a>
+        <a href={siteConfig.sameAs[0]}>LinkedIn ↗</a>
+        <a href={siteConfig.sameAs[1]}>GitHub ↗</a>
+      </div>
+      <HiringQuestions />
+    </Panel>
+  </Shell>;
+}
+
+function Introduction({ discipline }: { discipline: Discipline }) {
   return <section className={s.about}>
-    <Image src={siteConfig.ogImage} width={400} height={400} alt="Ron Paragoso" />
-    <h2>Hi, I’m <em>Ron Paragoso.</em></h2>
-    <p>{chapter?.pitch ?? "I’m a full-stack developer, video editor, and designer."}</p>
-    <a href="#capabilities">What I do ↓</a>
+    <h2>
+      <PanelLink id="about">
+        <Image src={siteConfig.ogImage} width={400} height={400} alt="" />
+        <span>Hi, I’m <em>Ron Paragoso.</em></span>
+      </PanelLink>
+    </h2>
+    <p>{chapters[discipline].title}</p>
+    <nav aria-labelledby="other-services" className={s.switcher}>
+      <span id="other-services">Other services</span>
+      {services.filter(service => service.id !== discipline).map(({ id, label }) =>
+        <Link key={id} href={"/" + id}>{label} ↗</Link>)}
+    </nav>
+    <div className={s.storyLinks}>
+      <PanelLink id="about">Read my story ↗</PanelLink>
+      <a href="#capabilities">My tools ↓</a>
+    </div>
+  </section>;
+}
+
+function HiringQuestions({ discipline }: { discipline?: Discipline }) {
+  const profile = !discipline ? homeSeo : routeSeo[discipline === "web" ? "dev" : discipline === "art" ? "art" : "video"];
+  return <section id="faq" className={s.faq} aria-labelledby="hiring-title">
+    <div>
+      <h2 id="hiring-title">Hiring Ron</h2>
+      <p>{profile.headline}</p>
+      {discipline && <a href={"mailto:" + siteConfig.email}>{siteConfig.email} ↗</a>}
+    </div>
+    <div>
+      {profile.faq.map(({ q, a }) => <details key={q}>
+        <summary>{q}</summary>
+        <p>{a}</p>
+      </details>)}
+      {discipline === "web" && <nav aria-label="Related work">
+        <Link href="/blog/how-i-built-tambay">Building Tambay ↗</Link>
+        <Link href="/blog/how-i-made-wisker">Building Wisker ↗</Link>
+      </nav>}
+    </div>
   </section>;
 }
 
@@ -83,40 +185,32 @@ function Gallery({ discipline }: { discipline: Discipline }) {
 }
 
 export default function Portfolio({ discipline }: { discipline?: Discipline }) {
-  const page = pages.find(p => p.id === discipline);
-  const picks = page ? page.titles.map(title => ({ id: page.id, title })) :
-    pages.map(p => ({id: p.id, title: p.titles[0]}));
-  const skills = discipline === "web" ? developmentSkills.map(c => ({ ...c, id: "web" })) :
-    chapters.filter(c => !discipline || c.id === discipline);
+  if (!discipline) return <Home />;
+  const page = pages.find(p => p.id === discipline)!;
+  const chapter = chapters[discipline];
   return <Shell current={discipline}>
     <Reel>
-      <Headline subject={page?.subject ?? "Things"} />
+      <Headline subject={page.subject} />
       <div className={s.strip} aria-hidden="true">{"Work ".repeat(40)}</div>
       <div className={s.stack}>
-        {picks.map(({ id, title }) => {
-          const work = collection[id].find(w => w.title === title)!;
-          return <Card key={title} work={work} href={discipline ? undefined : "/" + id}
-            label={discipline === "web" && title !== "tambay" ? undefined : chapters.find(c => c.id === id)?.title} />;
+        {page.titles.map(title => {
+          const work = collection[discipline].find(w => w.title === title)!;
+          return <Card key={title} work={work} label={projectTypes[title] ?? chapter.title} />;
         })}
-        {discipline && <a className={s.more} href="#projects">See more projects ↓</a>}
+        <a className={s.more} href="#projects">See more projects ↓</a>
       </div>
-      <About discipline={discipline} />
+      <Introduction discipline={discipline} />
     </Reel>
+    <Story />
     <section className={s.skills} id="capabilities">
-      <h2>What I do</h2>
-      {skills.map(c => <article key={c.title}>
-        <h3>{c.title}</h3>
-        <div><p>{c.intro}</p><p>{c.tools.join(" · ")}</p>
-          {!discipline && c.id !== "marketing" && <Link href={"/" + c.id}>See more projects ↗</Link>}
-        </div>
+      <h2>My tools</h2>
+      {chapter.skills.map(([title, tools]) => <article key={title}>
+        <h3>{title}</h3>
+        <Logos tools={tools} />
       </article>)}
-      {!discipline && <div className={s.email}>
-        {["Audience persona", "Email newsletter"].map((title, i) =>
-          <Viewer key={title} work={{ title, category: "digital marketing and content creation",
-            description: "A demo email campaign based on fictional purchase history, with three personalized product recommendations.", image: i ? "/portfolio/newsletter.png" : "/portfolio/persona.png" }} />)}
-      </div>}
     </section>
-    {discipline && <Gallery discipline={discipline} />}
+    <Gallery discipline={discipline} />
+    <HiringQuestions discipline={discipline} />
     <footer id="contact">
       <h2>Let’s talk</h2>
       <a href={"mailto:" + siteConfig.email}>{siteConfig.email}</a>

@@ -37,7 +37,7 @@ export default function Reel({ children }: { children: ReactNode }) {
       const target = e.target.closest("article") ?? e.target;
       const top = el.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(frame).top);
       const offset = stack.contains(target) ? Math.min(target.offsetTop, Math.max(0,stack.offsetHeight - track.offsetHeight)) : 0;
-      window.scrollTo({top: top + distance / .8 + offset, behavior: "instant"});
+      window.scrollTo({top: hero.contains(target) ? top : top + distance / .8 + offset, behavior: "instant"});
     }
     const observer = new ResizeObserver(measure);
     observer.observe(stack);
@@ -55,7 +55,6 @@ export default function Reel({ children }: { children: ReactNode }) {
   }, []);
   return <div className={s.stage} ref={root}>
     <div className={s.workAnchor} id="work" />
-    <div className={s.aboutAnchor} id="about" />
     <div className={s.window}><div className={s.track}>{children}</div></div>
   </div>;
 }

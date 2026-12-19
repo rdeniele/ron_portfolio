@@ -100,11 +100,6 @@ const art = curate(personaWorks.art, [
   ["drinks", "Beverage Brands", [
     "VI+Cola New Beginnings",
     "VI+Cola poster series",
-    "vi+cola flavor line",
-    "vi+cola glow poster",
-    "vi+cola recovery poster",
-    "vi+cola strength poster",
-    "vi+cola new year poster",
     "pulse cola can label",
   ]],
   ["campaigns", "Campaigns & Social", [
@@ -115,9 +110,7 @@ const art = curate(personaWorks.art, [
     "glass skeleton character - ai image generation",
   ]],
   ["identity", "Brand Identity", [
-    "hayde park hotel",
-    "vireonest",
-    "legality",
+    "VI+Cola logo",
   ]],
 ]);
 

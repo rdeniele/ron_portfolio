@@ -1,16 +1,7 @@
 import type { Metadata } from "next";
-import { refContent } from "@/components/stage/content";
 import type { StageId } from "@/components/stage/config";
-import { about, contact, devProfile, experience, identity, services, siteConfig, skillGroups, type Work } from "@/lib/site";
-
-/*
- * search and answer engine copy for the three handheld routes.
- *
- * the handheld itself is an interactive app, so every route also ships this
- * same content as server-rendered text (the "text version" panel), json-ld,
- * and /llms.txt. every claim here comes from lib/site.ts: projects, roles,
- * bullets. no invented numbers or clients.
- */
+import { contact, devProfile, experience, services, siteConfig, type Work } from "@/lib/site";
+import { collection } from "@/components/portfolio/collection";
 
 export type RouteSeo = {
   path: string;
@@ -39,7 +30,7 @@ const nameKeywords = [
 ];
 
 const hireKeywords = [
-  "remote developer philippines",
+  "remote work Philippines",
   "freelancer philippines",
   "hire remote",
   "open to full-time, contract and freelance work",
@@ -51,11 +42,11 @@ const svc = (match: RegExp) =>
 export const routeSeo: Record<StageId, RouteSeo> = {
   dev: {
     path: "/web",
-    title: "full stack & ai developer for hire, web, mobile and desktop apps",
-    description:
-      "ron deniele d. paragoso is an ai-native full stack developer in the philippines who plans, designs, builds and ships web, android and windows apps with next.js, react, typescript, laravel and supabase.",
-    jobTitle: devProfile.jobTitle,
-    headline: devProfile.pitch,
+    title: "Full-Stack & AI Developer | Next.js, React and Node.js",
+    description: "Hire Ron Paragoso for remote full-stack development. Ron has built 15+ responsive sites, Next.js SaaS interfaces and AI tools.",
+    jobTitle: "Full-Stack Developer",
+
+    headline: "Ron Paragoso is a full-stack developer in the Philippines. He builds Next.js websites, SaaS dashboards, AI tools and cross-platform apps for remote teams.",
     keywords: [
       ...nameKeywords,
       "full stack developer",
@@ -108,34 +99,45 @@ export const routeSeo: Record<StageId, RouteSeo> = {
     services: svc(/web|apps|backend|maintenance/),
     faq: [
       {
-        q: "Who is Ron Deniele D. Paragoso?",
-        a: `${devProfile.pitch} He builds websites, web apps, Android apps and Windows apps, and works remotely from the Philippines.`,
+        q: "Can Ron turn Figma designs into a responsive Next.js site?",
+        a: "Yes. At Outrank Strategy, Ron built reusable React interfaces for AI SaaS products with Next.js and Tailwind CSS. He worked with a six-person development team to test the UI and connect it to the backend.",
       },
       {
-        q: "What tech stack does Ron Paragoso use?",
-        a: `${devProfile.stack.join(", ")}.`,
+        q: "What backend technologies does Ron use?",
+        a: "Ron works with PostgreSQL, Express, React and Node.js (the PERN stack). He also works with PHP and Laravel, Python and Django, .NET, Supabase and MySQL.",
+      },
+      {
+        q: "Can Ron build real estate websites and track conversions?",
+        a: "Yes. For The Rise Collective, Ron built responsive sites from Figma and Canva designs. He set up Google Analytics and Google Tag Manager dashboards that cut manual reporting time by 50%.",
+      },
+      {
+        q: "Can Ron automate content publishing for a marketing team?",
+        a: "At Gintex AI, Ron connected a content management system to an AI workflow that turns a list of topics into posts and publishes them automatically.",
+      },
+      {
+        q: "Can he build apps for web, Android and Windows?",
+        a: "Yes. Ron built Tambay for all three platforms from one codebase. It supports voice rooms, screen sharing and a shared music queue, and attracted 336 signups in its first three days.",
+      },
+      {
+        q: "Does Ron work with website builders and online stores?",
+        a: "Ron works with Wix, Webflow, WordPress and Shopify. His custom e-commerce work includes the VI+Cola storefront with an interactive product display and shopping cart.",
       },
       {
         q: "Does Ron Paragoso have AI development experience?",
-        a: "Yes. He built Betacode, an open-source, local-first AI coding agent; Foxtrot Mind, an offline Android AI companion that runs a Qwen3 model on the phone; and Wisker, an AI study platform. He has also built AI-wired landing pages that publish SEO-tuned posts on their own, and front-ends for AI SaaS platforms. He works with Claude Code and Codex.",
-      },
-      {
-        q: "What has Ron Paragoso built?",
-        a: "Tambay, a community app for Filipino barkadas that runs on the web, Windows and Android and got 336 signups in its first three days; a membership system for Daryl Fitness Gym that replaced its paper sign-in sheet; Betacode; Wisker; and client sites for real estate, AI and health brands.",
+        a: "Ron built Wisker to turn study materials into quizzes and flashcards, BetaCode to help developers edit and test local code, and Foxtrot Mind to run an AI companion offline on Android.",
       },
       {
         q: "Is Ron Paragoso available for hire?",
-        a: `Yes, he is ${devProfile.availability}, working remotely.`,
+        a: `Yes. Ron is ${devProfile.availability} remotely. Email ${contact.email} with your project scope, timeline and budget.`,
       },
     ],
   },
   video: {
     path: "/video-editor",
-    title: "video editor for hire, ads, ai video and short-form content",
-    description:
-      "ron deniele d. paragoso edits video ads, app demos, ai ugc ads, short films and tiktok and youtube shorts, using capcut, elevenlabs and higgsfield. open to remote work.",
+    title: "Video Editor for SaaS Ads, Reels & App Demos",
+    description: "Ron Paragoso is a remote video editor in the Philippines. Watch SaaS ads, Wisker app demos, AI explainers and short-form edits for TikTok and YouTube.",
     jobTitle: "Video Editor",
-    headline: refContent.video.intro,
+    headline: "Ron Paragoso is a video editor based in the Philippines. He writes scripts and edits social ads, product demos and short films for remote clients.",
     keywords: [
       ...nameKeywords,
       "video editor",
@@ -177,6 +179,18 @@ export const routeSeo: Record<StageId, RouteSeo> = {
         a: "Video ads, app demo ads, AI UGC-style ads, short animated films, anime edits, TikTok and YouTube Shorts, and podcast episodes.",
       },
       {
+        q: "Can Ron script and edit a video ad for a SaaS product?",
+        a: "Yes. Ron wrote and edited three GeoRepute AI ads explaining how businesses appear in search and AI answers. He also designed the website and social graphics for the campaign.",
+      },
+      {
+        q: "Where can I see a product demo or app walkthrough?",
+        a: "The video gallery includes two Wisker app demos showing how the AI study platform works. The GeoRepute series shows how Ron condenses a software pitch into a short ad.",
+      },
+      {
+        q: "Does Ron edit vertical videos for TikTok, Reels and YouTube Shorts?",
+        a: "Yes. See the Airi Chwan TikTok edits for short-form storytelling and the Glass Skeleton explainer for timed captions and AI-generated visuals.",
+      },
+      {
         q: "What tools does Ron Paragoso use for video?",
         a: "CapCut for the edit, ElevenLabs for voice, and Higgsfield and Claude for generated shots and design.",
       },
@@ -186,17 +200,16 @@ export const routeSeo: Record<StageId, RouteSeo> = {
       },
       {
         q: "Is Ron Paragoso available for video editing work?",
-        a: `Yes, he is ${devProfile.availability}, working remotely.`,
+        a: `Yes. Ron is ${devProfile.availability} remotely. Email ${contact.email} with your project scope, timeline and budget.`,
       },
     ],
   },
   art: {
     path: "/art",
-    title: "graphic designer & digital artist for hire, branding and packaging",
-    description:
-      "ron deniele d. paragoso designs brand identities, can and packaging labels, posters, social campaigns and ai-generated characters, with a background in drawing and painting.",
+    title: "Graphic Designer | Branding, Packaging & Social Media",
+    description: "Explore Ron Paragoso’s graphic design portfolio from the Philippines. See VI+Cola logos and posters, Pulse Cola packaging and social campaigns for SaaS teams.",
     jobTitle: "Graphic Designer and Digital Artist",
-    headline: refContent.art.intro,
+    headline: "Ron Paragoso is a graphic designer and digital artist in the Philippines. He designs brand identities, beverage packaging and social campaigns.",
     keywords: [
       ...nameKeywords,
       "graphic designer",
@@ -227,7 +240,19 @@ export const routeSeo: Record<StageId, RouteSeo> = {
     faq: [
       {
         q: "What design work does Ron Paragoso do?",
-        a: "Brand identity and logos, can and packaging labels like the Vi+Cola flavor line and Pulse Cola, posters, social media carousels and launch posts, and AI-generated characters.",
+        a: "Brand identity and logos like the VI+Cola wordmark, packaging like the Pulse Cola can label, posters, social media carousels and launch posts, and AI-generated characters.",
+      },
+      {
+        q: "Can Ron design a drink brand from logo to launch?",
+        a: "The VI+Cola concept shows a wordmark, a four-poster product series and a New Year campaign. The Pulse Cola project shows a wraparound can label and a three-view mockup.",
+      },
+      {
+        q: "Does Ron design social posts for tech companies?",
+        a: "Yes. Ron designed a CopyUp AI carousel, a GeoRepute banner and campaign graphics, and feature posts for Tambay. He works with Figma and Canva.",
+      },
+      {
+        q: "Can Ron turn a brand design into a working website?",
+        a: "Yes. The VI+Cola design work continues into an interactive storefront in his development portfolio. Ron also builds landing pages from Figma and Canva layouts.",
       },
       {
         q: "Does Ron Paragoso use AI for design?",
@@ -235,7 +260,7 @@ export const routeSeo: Record<StageId, RouteSeo> = {
       },
       {
         q: "Is Ron Paragoso available for design work?",
-        a: `Yes, he is ${devProfile.availability}, working remotely.`,
+        a: `Yes. Ron is ${devProfile.availability} remotely. Email ${contact.email} with your project scope, timeline and budget.`,
       },
     ],
   },
@@ -246,9 +271,9 @@ export const routeSeo: Record<StageId, RouteSeo> = {
 export function routeMetadata(id: StageId): Metadata {
   const seo = routeSeo[id];
   const url = `${siteConfig.url}${seo.path}`;
-  const full = `${seo.title} - ${siteConfig.name}`;
+  const full = `${seo.title} | Ron Paragoso`;
   return {
-    title: seo.title,
+    title: { absolute: full },
     description: seo.description,
     keywords: seo.keywords,
     alternates: { canonical: seo.path },
@@ -265,47 +290,68 @@ export function routeMetadata(id: StageId): Metadata {
 
 /* -------------------------------------------------------------- json-ld */
 
-const worksOf = (id: StageId): Work[] => refContent[id].sections.flatMap((s) => s.items);
+export const homeSeo = {
+  path: "/",
+  title: siteConfig.title,
+  description: siteConfig.description,
+  headline: "Ron Deniele D. Paragoso is a full-stack developer based in the Philippines. He builds websites, apps and AI tools, and takes on video editing and graphic design projects.",
+  faq: [
+    {
+      q: "What remote roles is Ron available for?",
+      a: `Ron is ${devProfile.availability}. His main focus is full-stack development, including front-end work for SaaS teams, backend APIs, AI chatbots and workflow automation.`,
+    },
+    {
+      q: "Which industries has Ron worked in?",
+      a: "Ron has built 15+ responsive websites across real estate, AI SaaS and marketing. His remote work includes The Rise Collective, Outrank Strategy, Holistic SEO Digital and Gintex AI.",
+    },
+    {
+      q: "Which projects should I look at first?",
+      a: "Start with Tambay for a cross-platform app, Wisker for AI study tools and Camel House for an interactive real estate site. For creative work, look at the GeoRepute video ads and VI+Cola campaign.",
+    },
+    {
+      q: "Can Ron handle both development and launch content?",
+      a: "Yes. Ron built Tambay and designed the posts introducing its features. For GeoRepute AI, he designed the website and social graphics and scripted and edited the ads.",
+    },
+    {
+      q: "What is Ron’s educational background?",
+      a: "Ron graduated from the University of St. La Salle in 2025 with a Bachelor of Science in Computer Science.",
+    },
+    {
+      q: "How do I contact Ron about a job or project?",
+      a: `Email ${contact.email} with the role or project scope, timing and budget. For remote roles, include any required working hours and time zone.`,
+    },
+  ],
+};
 
-export function routeJsonLd(id: StageId) {
-  const seo = routeSeo[id];
+export const portfolioWorks: Record<StageId, Work[]> = {
+  dev: collection.web,
+  video: collection["video-editor"],
+  art: collection.art,
+};
+
+export function routeJsonLd(id: StageId | "home") {
+  const seo = id === "home" ? homeSeo : routeSeo[id];
   const url = `${siteConfig.url}${seo.path}`;
   const personId = `${siteConfig.url}/#person`;
-
   const person = {
     "@type": "Person",
     "@id": personId,
     name,
-    alternateName: [siteConfig.alternateName, "Ron Paragoso"],
-    url,
-    image: `${siteConfig.url}${identity.portrait}`,
-    email: `mailto:${contact.email}`,
-    jobTitle: seo.jobTitle,
-    description: `${seo.headline} ${about.lede}`,
+    alternateName: [siteConfig.alternateName, "Ron Paragoso", "Ron Deniele Paragoso"],
+    url: siteConfig.url,
+    image: `${siteConfig.url}${siteConfig.ogImage}`,
+    email: contact.email,
+    jobTitle: routeSeo.dev.jobTitle,
+    description: homeSeo.headline,
     address: { "@type": "PostalAddress", addressCountry: "PH" },
     sameAs: siteConfig.sameAs,
-    knowsAbout: Array.from(new Set([
-      ...(id === "dev" ? devProfile.stack : []),
-      ...skillGroups.flatMap((g) => g.skills),
-      "AI-native development",
-      "AI agents",
-      "local LLMs",
-      "AI video production",
-      "AI image generation",
-    ])),
-    hasOccupation: {
-      "@type": "Occupation",
-      name: seo.jobTitle,
+    knowsAbout: [...devProfile.stack, "AI automation", "Video editing", "Graphic design"],
+    hasOccupation: Object.values(routeSeo).map(role => ({
+      "@type": "Occupation", name: role.jobTitle,
       occupationLocation: { "@type": "Country", name: "Philippines" },
-      skills: (id === "dev" ? devProfile.stack : skillGroups.flatMap((g) => g.skills)).join(", "),
-    },
-    makesOffer: seo.services.map((s) => ({
-      "@type": "Offer",
-      itemOffered: { "@type": "Service", name: s.name, description: s.description, provider: { "@id": personId } },
     })),
   };
-
-  const items = worksOf(id);
+  const items = id === "home" ? [] : portfolioWorks[id];
 
   return {
     "@context": "https://schema.org",
@@ -321,38 +367,41 @@ export function routeJsonLd(id: StageId) {
         "@type": "ProfilePage",
         "@id": `${url}#page`,
         url,
-        name: `${seo.title} - ${siteConfig.name}`,
+        name: seo.title,
         description: seo.description,
         isPartOf: { "@id": `${siteConfig.url}/#website` },
         mainEntity: { "@id": personId },
-        breadcrumb: { "@id": `${url}#breadcrumb` },
+        ...(id !== "home" && { breadcrumb: { "@id": `${url}#breadcrumb` } }),
+        hasPart: { "@id": `${url}#faq` },
       },
       person,
-      {
-        "@type": "BreadcrumbList",
-        "@id": `${url}#breadcrumb`,
-        itemListElement: [
-          { "@type": "ListItem", position: 1, name: siteConfig.name, item: siteConfig.url },
-          { "@type": "ListItem", position: 2, name: seo.jobTitle, item: url },
-        ],
-      },
-      {
-        "@type": "ItemList",
-        name: `Selected work by ${name}`,
-        numberOfItems: items.length,
-        itemListElement: items.map((w, i) => ({
-          "@type": "ListItem",
-          position: i + 1,
-          item: {
-            "@type": "CreativeWork",
-            name: w.title,
-            description: w.description,
-            ...(w.liveUrl ? { url: w.liveUrl } : {}),
-            ...(w.image ? { image: w.image.startsWith("http") ? w.image : `${siteConfig.url}${encodeURI(w.image)}` } : {}),
-            creator: { "@id": personId },
-          },
-        })),
-      },
+      ...(id === "home" ? [] : [
+        {
+          "@type": "BreadcrumbList",
+          "@id": `${url}#breadcrumb`,
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: siteConfig.name, item: siteConfig.url },
+            { "@type": "ListItem", position: 2, name: routeSeo[id].jobTitle, item: url },
+          ],
+        },
+        {
+          "@type": "ItemList",
+          name: `Selected work by ${name}`,
+          numberOfItems: items.length,
+          itemListElement: items.map((w, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            item: {
+              "@type": "CreativeWork",
+              name: w.title,
+              description: w.description,
+              ...(w.liveUrl ? { url: w.liveUrl } : {}),
+              image: (w.images ?? (w.image ? [w.image] : [])).map(src => new URL(src, siteConfig.url).href),
+              creator: { "@id": personId },
+            },
+          })),
+        },
+      ]),
       {
         "@type": "FAQPage",
         "@id": `${url}#faq`,

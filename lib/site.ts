@@ -4,56 +4,15 @@ export const siteConfig = {
   name: "ron deniele d. paragoso",
   alternateName: "ronddpixels",
   initials: "rdp",
-  title: "Ron Paragoso | Full-stack developer, video editor & designer",
+  title: "Ron Paragoso | Full-Stack Developer in the Philippines",
   description:
-    "Explore Ron Paragoso’s full-stack development, web design, mobile apps, desktop software, games, AI products and automations, video editing, and graphic design.",
+    "Ron Paragoso is a full-stack developer in the Philippines available for remote work. Explore his web apps, AI tools, video editing and graphic design projects.",
   email: "work.rparagoso@gmail.com",
   ogImage: "/works/ron_hero_image.png",
   keywords: [
-    "ron deniele paragoso",
-    "ron paragoso",
-    "ron deniele",
-    "rond paragoso",
-    "ronddpixels",
-    "rdp portfolio",
-    "digital marketing",
-    "digital marketer",
-    "content creation",
-    "content creator",
-    "content strategist",
-    "web development",
-    "web developer",
-    "software developer",
-    "ai developer",
-    "creative web developer",
-    "web design",
-    "web designer",
-    "app developer",
-    "mobile app developer",
-    "android app developer",
-    "windows app developer",
-    "desktop app developer",
-    "frontend developer",
-    "full-stack marketer",
-    "ui ux designer",
-    "video editing",
-    "video editor",
-    "motion graphics",
-    "graphic design",
-    "digital art",
-    "digital artist",
-    "brand identity design",
-    "landing page design",
-    "google analytics",
-    "google tag manager",
-    "ai image generation",
-    "portfolio",
-    "freelance digital marketer",
-    "freelance web developer",
-    "freelance video editor",
-    "hire web developer",
-    "hire digital marketer",
-    "hire video editor",
+    "Ron Deniele D. Paragoso", "Ron Paragoso", "full-stack developer Philippines",
+    "remote Next.js developer", "React developer", "AI automation",
+    "SaaS development", "video editor", "graphic designer",
   ],
   sameAs: [
     "https://www.linkedin.com/in/rondparagoso",
@@ -128,7 +87,7 @@ export const works: Work[] = [
   {
     title: "tambay",
     category: "web development & design",
-    role: "web developer",
+    role: "full-stack developer",
     description:
       "community app for filipino barkadas, built when discord was banned: tambayans with text rooms and voice huts, screen share, watch-together video, and a shared music queue. one codebase running on the web, windows, and android. 336 signups in its first three days.",
     image: "/works/web development and design/live-tambay.webp",
@@ -176,6 +135,7 @@ export const works: Work[] = [
       "https://darylfitnessgym.vercel.app",
       ["next.js", "typescript", "tailwind css", "supabase", "vercel"],
     ),
+    role: "full-stack developer",
     links: [
       { label: "visit site", href: "https://darylfitnessgym.vercel.app" },
       {
@@ -191,17 +151,20 @@ export const works: Work[] = [
     "https://muaythai-page.vercel.app",
     [...STATIC_SITE, "vercel"],
   ),
-  webProject(
-    "georepute ai",
-    "site for a business and marketing intelligence platform that maps how ai engines and search talk about a business - multilingual routes, a theme toggle, and interactive product sections.",
-    "gintex-georepute",
-    "https://georeputeshowcase.vercel.app",
-    ["next.js", "tailwind css", "vercel"],
-  ),
+  {
+    ...webProject(
+      "georepute ai",
+      "full-stack build for a business and marketing intelligence platform that maps how ai engines and search talk about a business - multilingual routes, a theme toggle, interactive product sections, and blog posts written and published by an ai automation. the production site belongs to the client, so the one linked here is a replica.",
+      "gintex-georepute",
+      "https://georeputeshowcase.vercel.app",
+      ["next.js", "tailwind css", "vercel"],
+    ),
+    role: "full-stack developer",
+  },
   {
     title: "otter lane",
     category: "web development & design",
-    role: "app developer",
+    role: "full-stack developer",
     description:
       "a group-ride app for cyclists and bike clubs in bacolod city, with runs as a second sport. riders host or join rides filtered by sport, time, and pace, chat with each ride's group, share live location during the ride, and add friends and groups. ollie the otter, the app's mascot, cheers you on. in development, built solo.",
     image: "/works/web development and design/otter-lane-home.webp",
@@ -217,7 +180,7 @@ export const works: Work[] = [
   {
     title: "betacode",
     category: "web development & design",
-    role: "web developer",
+    role: "full-stack developer",
     description:
       "open-source, local-first ai coding agent: open a project, describe what you want, and it inspects the code, edits files, runs your tests, reads the failures, and fixes them - every change shown as a diff, every risky action behind an approval. desktop app and cli, talking to any openai-compatible endpoint (local models included, no api key needed).",
     image: "/works/web development and design/screenshot-betacode.webp",
@@ -390,6 +353,7 @@ export const works: Work[] = [
   {
     title: "simplabots",
     category: "web development & design",
+    role: "ai developer",
     description:
       "ai platform with multiple agents and bots that help businesses automate and scale.",
     image: "/works/web development and design/live-simplabots.webp",
@@ -406,7 +370,8 @@ export const works: Work[] = [
   {
     title: "budyet",
     category: "web development & design",
-    description: "design and build for a budgeting web app.",
+    role: "backend developer",
+    description: "backend development for a budgeting web app.",
     image: "/works/web development and design/BudYet.png",
   },
   webProject(
@@ -687,44 +652,10 @@ export const works: Work[] = [
     ),
   },
   {
-    title: "vi+cola new year poster",
+    title: "VI+Cola logo",
     category: "digital art",
-    description:
-      "new year poster for vi+cola: a three can gift box of the flavor line under red spotlights and fireworks, with the headline taste the new beginnings and a 20% off badge.",
-    image: "/works/graphics/vi-cola-new-year/poster.webp",
-  },
-  {
-    title: "vi+cola glow poster",
-    category: "digital art",
-    description:
-      "poster for the vi+cola glow flavor, enriched with collagen: a pink poster with the headline taste the glow in every sip, a can splashing out of a cola wave, and the flavor's benefit list.",
-    image: "/works/graphics/vi-cola-posters/glow.webp",
-  },
-  {
-    title: "vi+cola recovery poster",
-    category: "digital art",
-    description:
-      "poster for the vi+cola recovery flavor, enriched with magnesium glycinate: a teal poster with the headline taste the recovery in every sip and the line recharge your day.",
-    image: "/works/graphics/vi-cola-posters/recovery.webp",
-  },
-  {
-    title: "vi+cola strength poster",
-    category: "digital art",
-    description:
-      "poster for the vi+cola strength flavor, enriched with b-complex vitamins and electrolytes: a charcoal poster with the headline taste the vitality in every sip and the line unleash your power.",
-    image: "/works/graphics/vi-cola-posters/strength.webp",
-  },
-  {
-    title: "vi+cola flavor line",
-    category: "digital art",
-    description:
-      "packaging design for the vi+cola flavor line: strength, recovery, and glow. each flavor gets its own wraparound can label on the same black base, with its own accent color and one benefit icon: magnesium glycinate for recovery, collagen for glow. shown as three wraps and a three can mockup of the full line.",
-    images: [
-      "/works/graphics/vi-cola-flavors/cans-mockup.webp",
-      "/works/graphics/vi-cola-flavors/wrap-strength.webp",
-      "/works/graphics/vi-cola-flavors/wrap-recovery.webp",
-      "/works/graphics/vi-cola-flavors/wrap-glow.webp",
-    ],
+    description: "The VI+Cola wordmark pairs italic lettering with a yellow plus sign and orange accents.",
+    image: "/portfolio/vi-cola-logo.png",
   },
   {
     title: "pulse cola can label",
@@ -793,54 +724,6 @@ export const works: Work[] = [
     description:
       "wide brand banner for georepute.ai built around its logo mark and the line: see where your business is recognized, recommended and chosen.",
     image: "/works/graphics/gintex/gintexbanner.png",
-  },
-  {
-    title: "wisker pubmat",
-    category: "digital art",
-    description: "publication material designed for wisker.",
-    image: "/works/graphics/wiskerpubmat.png",
-  },
-  {
-    title: "wisker",
-    category: "digital art",
-    description: "social media graphic for wisker.",
-    image: "/works/graphics/wisker2.jpg",
-  },
-  {
-    title: "handyranie",
-    category: "digital art",
-    description: "brand graphic for handyranie.",
-    image: "/works/graphics/handyranie.png",
-  },
-  {
-    title: "haulivo",
-    category: "digital art",
-    description: "brand graphic for haulivo.",
-    image: "/works/graphics/haulivo.png",
-  },
-  {
-    title: "hayde park hotel",
-    category: "digital art",
-    description: "graphic design for hayde park hotel.",
-    image: "/works/graphics/haydeparkhotel.png",
-  },
-  {
-    title: "legality",
-    category: "digital art",
-    description: "graphic design for legality.",
-    image: "/works/graphics/legality.png",
-  },
-  {
-    title: "thoughts",
-    category: "digital art",
-    description: "brand graphic for thoughts.",
-    image: "/works/graphics/thoughts.png",
-  },
-  {
-    title: "vireonest",
-    category: "digital art",
-    description: "brand graphic for vireonest.",
-    image: "/works/graphics/vireonest.png",
   },
 ];
 

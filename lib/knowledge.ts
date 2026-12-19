@@ -1,6 +1,5 @@
-import { refContent } from "@/components/stage/content";
 import { blogPosts } from "@/lib/blog";
-import { career, routeSeo } from "@/lib/seo";
+import { career, routeSeo, homeSeo, portfolioWorks } from "@/lib/seo";
 import { about, contact, devProfile, services, siteConfig, skillGroups } from "@/lib/site";
 
 /**
@@ -18,7 +17,7 @@ export function portfolioMarkdown(): string {
   const lines = [
     "# Ron Deniele D. Paragoso",
     "",
-    `> ${devProfile.pitch} Based in the Philippines, ${devProfile.availability}, working remotely.`,
+    `> ${homeSeo.headline} Ron is ${devProfile.availability} remotely.`,
     "",
     about.lede,
     "",
@@ -46,11 +45,8 @@ export function portfolioMarkdown(): string {
     ...crafts.flatMap(({ id, label }) => [
       `## Selected work: ${label}`,
       "",
-      ...refContent[id].sections.flatMap((s) => s.items.map((w) => `- ${w.title}${w.liveUrl ? ` (${w.liveUrl})` : ""}: ${w.description}`)),
+      ...portfolioWorks[id].map(w => `- ${w.title}${w.liveUrl ? ` (${w.liveUrl})` : ""}: ${w.description}`),
       "",
-      ...(refContent[id].other.length
-        ? [`### More ${label.toLowerCase()} work`, "", ...refContent[id].other.map((w) => `- ${w.title}: ${w.description}`), ""]
-        : []),
     ]),
     "## Experience",
     "",
@@ -58,7 +54,7 @@ export function portfolioMarkdown(): string {
     "",
     "## Questions",
     "",
-    ...crafts.flatMap(({ id }) => routeSeo[id].faq.flatMap(({ q, a }) => [`### ${q}`, "", a, ""])),
+    ...[homeSeo, ...Object.values(routeSeo)].flatMap(page => page.faq.flatMap(({ q, a }) => [`### ${q}`, "", a, ""])),
     "## Blog posts",
     "",
     ...blogPosts.map((p) => `- [${p.title}](${url(`/blog/${p.slug}`)}): ${p.description}`),

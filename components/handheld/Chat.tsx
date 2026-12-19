@@ -8,25 +8,25 @@ export type ChatHandle = { press: (button: ChatInput) => void };
 
 /** questions worth asking, the kind a recruiter or client would; the first four open the chat */
 const QUESTIONS = [
-  "what does ron build?",
-  "what ai work has he done?",
-  "is he open to work?",
-  "what's his stack?",
-  "what's his best project?",
-  "where has he worked?",
-  "what video work has he done?",
-  "what design work has he done?",
-  "what services does he offer?",
-  "how does he work with clients?",
-  "what's his story?",
-  "how do i contact him?",
+  "What does Ron build?",
+  "What AI work has he done?",
+  "Is he open to work?",
+  "What's his stack?",
+  "What's his best project?",
+  "Where has he worked?",
+  "What video work has he done?",
+  "What design work has he done?",
+  "What services does he offer?",
+  "How does he work with clients?",
+  "What's his story?",
+  "How do I contact him?",
 ];
 const SUGGESTIONS = QUESTIONS.slice(0, 4);
 
 /** three questions not asked yet, turning through the list as the chat goes on */
 function nextQuestions(log: Line[]): string[] {
   const asked = new Set(log.filter((l) => l.role === "user").map((l) => l.content.trim().toLowerCase()));
-  const rest = QUESTIONS.filter((q) => !asked.has(q));
+  const rest = QUESTIONS.filter((q) => !asked.has(q.toLowerCase()));
   if (!rest.length) return [];
   const start = (asked.size * 3) % rest.length;
   return [...rest.slice(start), ...rest.slice(0, start)].slice(0, 3);
@@ -58,7 +58,10 @@ export default function Chat({ ref, art }: { ref?: Ref<ChatHandle>; art?: ReactN
   const abort = useRef<AbortController | null>(null);
 
   useEffect(() => {
-    if (!busy) sessionStorage.setItem(KEY, JSON.stringify(log.slice(-20)));
+    if (!busy) {
+      try { sessionStorage.setItem(KEY, JSON.stringify(log.slice(-20))); }
+      catch { /* Keep chatting when tab storage is unavailable. */ }
+    }
     const el = scroller.current;
     if (el) el.scrollTop = el.scrollHeight;
   }, [log, busy]);
@@ -136,7 +139,7 @@ export default function Chat({ ref, art }: { ref?: Ref<ChatHandle>; art?: ReactN
         {log.length === 0 ? (
           <>
             {art}
-            <p className="hh-chat-intro">ask anything about ron&apos;s work, skills or availability. answers come only from this portfolio.</p>
+            <p className="hh-chat-intro">Ask about Ron’s work, skills or availability. This AI uses Ron’s portfolio and can make mistakes.</p>
             <ul className="hh-chat-picks">
               {SUGGESTIONS.map((s, i) => (
                 <li key={s}>
@@ -180,13 +183,13 @@ export default function Chat({ ref, art }: { ref?: Ref<ChatHandle>; art?: ReactN
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Escape") { e.stopPropagation(); input.current?.blur(); } }}
-          placeholder={busy ? "thinking..." : "type a question"}
+          placeholder={busy ? "Thinking..." : "Ask about Ron"}
           maxLength={600}
           autoComplete="off"
           enterKeyHint="send"
           disabled={busy}
         />
-        <button type="submit" disabled={busy || !draft.trim()}>ask</button>
+        <button type="submit" disabled={busy || !draft.trim()}>Ask</button>
       </form>
     </div>
   );

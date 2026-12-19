@@ -1,70 +1,44 @@
 import { works, type Work } from "@/lib/site";
 
-export const chapters = [
-  {
-    id: "web", title: "Full-stack developer", role: "Full-stack developer",
-    intro: "I design websites and build the interfaces, APIs, and databases behind them. I also develop mobile apps, desktop software, games, and AI tools that automate everyday tasks.",
-    formats: "Web design, web development, mobile apps, software, games, and AI automation",
-    tools: ["Figma", "Next.js", "React Native", "TypeScript", "Node.js", "Python", "PostgreSQL", "Godot"],
-    pitch: "I’m a full-stack developer building web and mobile apps, desktop software, games, and AI tools.",
+export const chapters = {
+  web: {
+    title: "Full-stack development",
+    skills: [
+      ["Front end", ["html", "css", "javascript", "react", "nextjs", "tailwind"]],
+      ["Back end", ["node", "express", "php", "laravel", "python", "django", "dotnet"]],
+      ["Databases", ["postgres", "mysql", "supabase"]],
+      ["Design & site builders", ["figma", "wix", "webflow", "wordpress", "shopify"]],
+      ["Developer tools & AI", ["vscode", "github", "claude"]],
+      ["Marketing analytics", ["analytics", "tagmanager"]],
+    ],
   },
-  {
-    id: "video-editor", title: "Video Editing", role: "Video editor",
-    intro: "I write scripts and cut ads, demos, and short videos for the feed. I start with a strong hook, then use pacing, sound, and captions to keep the story clear.",
-    formats: "TikTok, YouTube Shorts, Instagram Reels, ads, and podcasts",
-    tools: ["Premiere Pro", "CapCut", "ElevenLabs", "Higgsfield", "Claude"],
-    pitch: "I turn scripts and footage into ads, demos, and short films.",
+  "video-editor": {
+    title: "Video editing",
+    skills: [
+      ["Video editing & generation", ["capcut", "higgsfield"]],
+      ["Scripts & voiceovers", ["claude", "elevenlabs"]],
+    ],
   },
-  {
-    id: "art", title: "Graphic Design & Social Content", role: "Graphic designer & digital artist",
-    intro: "I design carousels that teach, posts that introduce product features, and banners that carry a brand across platforms. I also use AI image generation for characters and concepts.",
-    formats: "Carousels, launch posts, banners, packaging, and brand graphics",
-    tools: ["Canva", "Figma", "Higgsfield", "Claude"],
-    pitch: "I design launch posts, brand graphics, and social campaigns.",
+  art: {
+    title: "Art & graphic design",
+    skills: [
+      ["Graphic design", ["canva", "figma"]],
+      ["AI image generation & editing", ["higgsfield"]],
+    ],
   },
-  {
-    id: "marketing", title: "Marketing, Analytics & Email", role: "Digital marketer",
-    intro: "I set up tracking to see where people drop off, then use that data to improve campaigns. I plan emails around who the audience is and what they already buy.",
-    formats: "Event tracking, reporting dashboards, audience personas, and email campaigns",
-    tools: ["Google Analytics 4", "Tag Manager", "Canva", "Figma", "Claude"],
-    pitch: "",
-  },
-] as const;
+} as const;
 
-export type Discipline = Exclude<typeof chapters[number]["id"], "marketing">;
+export type Discipline = keyof typeof chapters;
 
-export const developmentSkills = [
-  {
-    title: "Web design & development",
-    intro: "I design responsive sites and build everything from the interface to the database. For Camel House, I turned a property listing into a tour that unfolds as you scroll.",
-    tools: ["Figma", "Next.js", "React", "Node.js", "PostgreSQL"],
-  },
-  {
-    title: "Mobile apps & software development",
-    intro: "I build mobile and desktop apps. Tambay brings voice rooms, screen sharing, and a shared music queue to Android, Windows, and the web from one codebase.",
-    tools: ["React Native", "Expo", "Capacitor", "Tauri"],
-  },
-  {
-    title: "AI-native development",
-    intro: "I build products around AI. Wisker turns study materials into quizzes and flashcards. Foxtrot Mind runs a language model directly on an Android phone so it works offline.",
-    tools: ["AI development", "LLM integration", "On-device inference"],
-  },
-  {
-    title: "AI-assisted development",
-    intro: "I use Claude Code and Codex to plan features, write code, and test changes. I also built BetaCode, a local coding agent that shows its edits for review.",
-    tools: ["Claude Code", "Codex", "BetaCode"],
-  },
-  {
-    title: "AI automations",
-    intro: "I connect AI models to APIs and content management systems. For Gintex AI, I built a workflow that turns a list of topics into posts and publishes them automatically.",
-    tools: ["APIs", "CMS integration", "Automated publishing"],
-  },
-  {
-    title: "Game development",
-    intro: "I built Habal-Habal Simulator, a 3D motorcycle taxi game set in Bacolod City. Players take bookings, navigate traffic, and manage a driver’s daily expenses.",
-    tools: ["Godot 4", "GDScript", "Windows"],
-  },
-];
+export const toolNames = {
+  html: "HTML5", css: "CSS3", javascript: "JavaScript", react: "React", nextjs: "Next.js",
+  tailwind: "Tailwind CSS", node: "Node.js", express: "Express", php: "PHP", laravel: "Laravel",
+  python: "Python", django: "Django", dotnet: ".NET Core", postgres: "PostgreSQL",
+  mysql: "MySQL", supabase: "Supabase", figma: "Figma", wix: "Wix", webflow: "Webflow",
+  wordpress: "WordPress", shopify: "Shopify", vscode: "Visual Studio Code", github: "GitHub",
+  claude: "Claude", analytics: "Google Analytics", tagmanager: "Google Tag Manager",
+  capcut: "CapCut", elevenlabs: "ElevenLabs", higgsfield: "Higgsfield", canva: "Canva",
+};
 
 const websites: Work[] = [
   ["The Rise Collective", "rise", "rise-collective.com", "Real estate investing, lending, and tax strategy."],
