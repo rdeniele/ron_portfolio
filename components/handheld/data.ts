@@ -40,7 +40,7 @@ export type CartData = {
 };
 
 export const carts: { id: StageId; path: string; cart: string }[] = [
-  { id: "dev", path: "/web", cart: "dev" },
+  { id: "dev", path: "/dev", cart: "dev" },
   { id: "video", path: "/video-editor", cart: "video" },
   { id: "art", path: "/art", cart: "art" },
 ];

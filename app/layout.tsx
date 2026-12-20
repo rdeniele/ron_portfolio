@@ -13,11 +13,11 @@ export const metadata: Metadata = {
   keywords: siteConfig.keywords,
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
-  alternates: { canonical: "/" },
+  alternates: { canonical: "/dev" },
   openGraph: {
     type: "website",
     locale: "en_US",
-    url: siteConfig.url,
+    url: siteConfig.url + "/dev",
     siteName: siteConfig.name,
     title: siteConfig.title,
     description: siteConfig.description,

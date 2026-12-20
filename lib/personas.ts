@@ -4,8 +4,7 @@ import { experience, works, type Work, type WorkCategory } from "@/lib/site";
 
 /* ---------------------------------------------------------------------------
  * routes
- * The three discipline links are the ones already on shared resumes, so their
- * paths never change. The game persona lives one level under /web.
+ * Older /web links redirect to /dev. The game persona lives one level under /web.
  * ------------------------------------------------------------------------- */
 
 export type PersonaId = "web" | "game" | "video" | "art";
@@ -18,19 +17,19 @@ export type Discipline = {
 };
 
 export const disciplines: Discipline[] = [
-  { id: "web", path: "/web", nav: "dev" },
+  { id: "web", path: "/dev", nav: "dev" },
   { id: "video-editor", path: "/video-editor", nav: "video" },
   { id: "art", path: "/art", nav: "art" },
 ];
 
-export const defaultPath = "/web";
+export const defaultPath = "/dev";
 
 export const personaMeta: Record<
   PersonaId,
   { path: string; discipline: Discipline["id"]; title: string; description: string }
 > = {
   web: {
-    path: "/web",
+    path: "/dev",
     discipline: "web",
     title: "full stack web & app developer",
     description:

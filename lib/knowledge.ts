@@ -1,3 +1,4 @@
+import { certificates } from "./certificates";
 import { chapters, toolNames } from "@/components/portfolio/collection";
 import type { StageId } from "@/components/stage/config";
 import { blogPosts } from "@/lib/blog";
@@ -56,11 +57,13 @@ export function portfolioMarkdown(): string {
     "",
     "## Questions",
     "",
-    ...[homeSeo, ...Object.values(routeSeo)].flatMap(page => page.faq.flatMap(({ q, a }) => [`### ${q}`, "", a, ""])),
+    ...[homeSeo, routeSeo.video, routeSeo.art].flatMap(page => page.faq.flatMap(({ q, a }) => [`### ${q}`, "", a, ""])),
     "## Blog posts",
     "",
     ...blogPosts.map((p) => `- [${p.title}](${url(`/blog/${p.slug}`)}): ${p.description}`),
     "",
+    "## Certificates",
+    ...Object.values(certificates).flat().map(c => `- [${c.title}](${url("/certificates/" + c.file)}) · ${c.issuer}, ${c.date}`),
     "## Contact",
     "",
     `- Email: ${contact.email}`,
@@ -80,6 +83,7 @@ export function specialistProfile(id: StageId) {
     `Ron is ${devProfile.availability} remotely. Contact: ${contact.email}`,
     siteConfig.url + page.path,
     ...chapter.skills.map(([group, tools]) => group + ": " + tools.map(t => toolNames[t]).join(", ")),
+    ...certificates[id].map(c => [c.title, c.issuer, c.date, siteConfig.url + "/certificates/" + c.file].join(" ")),
     ...page.ai.filter(line => !line.startsWith("design to code:")),
     ...portfolioWorks[id].map(w => [w.title, w.description, w.liveUrl, w.links?.[0]?.href].filter(Boolean).join(" ")),
     ...page.faq.filter(item => !item.q.includes("working website")).map(({q, a}) => q + " " + a),

@@ -87,7 +87,7 @@ export default function GamePersona() {
             ))}
           </ul>
         </nav>
-        <Link href="/web" className="px-btn inline-flex min-h-10 items-center gap-2 px-3">
+        <Link href="/dev" className="px-btn inline-flex min-h-10 items-center gap-2 px-3">
           <Browser size={16} weight="bold" aria-hidden="true" />
           web dev
         </Link>

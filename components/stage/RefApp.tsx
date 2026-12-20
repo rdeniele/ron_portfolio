@@ -8,7 +8,7 @@ import Portrait from "./Portrait";
 import Works from "./Works";
 import "./ref.css";
 
-const paths: Record<StageId, string> = { dev: "/web", video: "/video-editor", art: "/art" };
+const paths: Record<StageId, string> = { dev: "/dev", video: "/video-editor", art: "/art" };
 
 export default function RefApp({ id }: { id: StageId }) {
   const { intro, role, sections, other, worksTitle } = refContent[id];

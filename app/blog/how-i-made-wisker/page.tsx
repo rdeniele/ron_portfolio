@@ -169,7 +169,7 @@ export default function BlogPostHowIMadeWisker() {
 
       <Reveal>
         <p className="text-sm text-muted">
-          <Link href="/" className="transition-colors hover:text-foreground">
+          <Link href="/dev" className="transition-colors hover:text-foreground">
             home
           </Link>{" "}
           /{" "}

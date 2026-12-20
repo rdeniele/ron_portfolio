@@ -100,14 +100,10 @@ const art = curate(personaWorks.art, [
   ["drinks", "Beverage Brands", [
     "VI+Cola New Beginnings",
     "VI+Cola poster series",
-    "pulse cola can label",
   ]],
   ["campaigns", "Campaigns & Social", [
     "tambay feature posts",
     "copyup ai carousel",
-    "georepute pre-marketing review",
-    "georepute banner",
-    "glass skeleton character - ai image generation",
   ]],
   ["identity", "Brand Identity", [
     "VI+Cola logo",

@@ -4,9 +4,9 @@ export const siteConfig = {
   name: "ron deniele d. paragoso",
   alternateName: "ronddpixels",
   initials: "rdp",
-  title: "Ron Paragoso | Full-Stack Developer in the Philippines",
+  title: "Ron Paragoso | Full-Stack Developer & AI Engineer",
   description:
-    "Ron Paragoso is a full-stack developer in the Philippines available for remote work. Explore his web apps, AI tools, video editing and graphic design projects.",
+    "Full-stack developer and AI engineer in the Philippines. Explore Ron Paragoso’s web apps, local AI tools and mobile projects. Available for remote work.",
   email: "work.rparagoso@gmail.com",
   ogImage: "/works/ron_hero_image.png",
   keywords: [
@@ -658,26 +658,6 @@ export const works: Work[] = [
     image: "/portfolio/vi-cola-logo.png",
   },
   {
-    title: "pulse cola can label",
-    category: "digital art",
-    description:
-      "packaging design for pulse cola, a concept sports soda with vitamin b complex for athletes 18 to 35: a wraparound can label and a three view can mockup.",
-    images: [
-      "/works/graphics/pulse-cola/can-mockup.webp",
-      "/works/graphics/pulse-cola/label.webp",
-    ],
-  },
-  {
-    title: "glass skeleton character - ai image generation",
-    category: "digital art",
-    description:
-      "ai-generated character model for a short-form explainer series: a translucent glass body with the full skeleton visible, shown plain and in a lab coat.",
-    images: [
-      "/works/graphics/glass-skeleton/glass-body.webp",
-      "/works/graphics/glass-skeleton/lab-coat.webp",
-    ],
-  },
-  {
     title: "copyup ai carousel",
     category: "digital art",
     description:
@@ -710,20 +690,6 @@ export const works: Work[] = [
       "themes-make-it-yours",
       "voice-messages-say-it-out-loud",
     ].map((name) => `/works/graphics/tambay/${name}.webp`),
-  },
-  {
-    title: "georepute pre-marketing review",
-    category: "digital art",
-    description:
-      "social post for georepute.ai promoting its pre-marketing review: see what google shows, see what ai says, and know the gap before you spend.",
-    image: "/works/graphics/gintex/banner1.png",
-  },
-  {
-    title: "georepute banner",
-    category: "digital art",
-    description:
-      "wide brand banner for georepute.ai built around its logo mark and the line: see where your business is recognized, recommended and chosen.",
-    image: "/works/graphics/gintex/gintexbanner.png",
   },
 ];
 

@@ -1,3 +1,4 @@
+import { certificates } from "./certificates";
 import type { Metadata } from "next";
 import type { StageId } from "@/components/stage/config";
 import { contact, devProfile, experience, services, siteConfig, type Work } from "@/lib/site";
@@ -41,10 +42,10 @@ const svc = (match: RegExp) =>
 
 export const routeSeo: Record<StageId, RouteSeo> = {
   dev: {
-    path: "/web",
+    path: "/dev",
     title: "Full-Stack & AI Developer | Next.js, React and Node.js",
     description: "Hire Ron Paragoso for remote full-stack development. Ron has built 15+ responsive sites, Next.js SaaS interfaces and AI tools.",
-    jobTitle: "Full-Stack Developer",
+    jobTitle: "Full-Stack Developer & AI Engineer",
 
     headline: "Ron Paragoso is a full-stack developer in the Philippines. He builds Next.js websites, SaaS dashboards, AI tools and cross-platform apps for remote teams.",
     keywords: [
@@ -207,7 +208,7 @@ export const routeSeo: Record<StageId, RouteSeo> = {
   art: {
     path: "/art",
     title: "Graphic Designer | Branding, Packaging & Social Media",
-    description: "Explore Ron Paragoso’s graphic design portfolio from the Philippines. See VI+Cola logos and posters, Pulse Cola packaging and social campaigns for SaaS teams.",
+    description: "Explore Ron Paragoso’s graphic design portfolio from the Philippines. See the VI+Cola wordmark and posters, a CopyUp AI carousel and Tambay launch posts.",
     jobTitle: "Graphic Designer and Digital Artist",
     headline: "Ron Paragoso is a graphic designer and digital artist in the Philippines. He designs brand identities, beverage packaging and social campaigns.",
     keywords: [
@@ -232,23 +233,22 @@ export const routeSeo: Record<StageId, RouteSeo> = {
       "hire graphic designer",
     ],
     ai: [
-      "ai image generation: the glass skeleton character, a translucent glass body with the full skeleton visible, made for a short-form explainer series.",
-      "brand campaigns for ai companies: georepute.ai banners and posts, and a copyup.ai carousel.",
+      "brand campaigns for ai companies: a six-slide carousel for CopyUp AI.",
       "design to code: figma, figma-to-code and claude to move from a design to a finished page (holistic seo digital).",
     ],
     services: svc(/art|marketing/),
     faq: [
       {
         q: "What design work does Ron Paragoso do?",
-        a: "Brand identity and logos like the VI+Cola wordmark, packaging like the Pulse Cola can label, posters, social media carousels and launch posts, and AI-generated characters.",
+        a: "Ron designs logos, posters, social media carousels and launch campaigns. His work includes the VI+Cola wordmark and a series of feature posts for Tambay.",
       },
       {
         q: "Can Ron design a drink brand from logo to launch?",
-        a: "The VI+Cola concept shows a wordmark, a four-poster product series and a New Year campaign. The Pulse Cola project shows a wraparound can label and a three-view mockup.",
+        a: "The VI+Cola concept shows a wordmark, a four-poster product series and a New Year campaign.",
       },
       {
         q: "Does Ron design social posts for tech companies?",
-        a: "Yes. Ron designed a CopyUp AI carousel, a GeoRepute banner and campaign graphics, and feature posts for Tambay. He works with Figma and Canva.",
+        a: "Yes. Ron designed a CopyUp AI carousel and feature posts for Tambay. He works with Figma and Canva.",
       },
       {
         q: "Can Ron turn a brand design into a working website?",
@@ -256,7 +256,7 @@ export const routeSeo: Record<StageId, RouteSeo> = {
       },
       {
         q: "Does Ron Paragoso use AI for design?",
-        a: "Yes, for AI image generation such as the Glass Skeleton character, alongside hand design. He started with drawing and painting and brought both into his digital work.",
+        a: "Yes. Ron uses AI image generation alongside hand drawing. He started with drawing and painting and brought both into his digital work.",
       },
       {
         q: "Is Ron Paragoso available for design work?",
@@ -291,11 +291,12 @@ export function routeMetadata(id: StageId): Metadata {
 /* -------------------------------------------------------------- json-ld */
 
 export const homeSeo = {
-  path: "/",
+  path: routeSeo.dev.path,
   title: siteConfig.title,
   description: siteConfig.description,
-  headline: "Ron Deniele D. Paragoso is a full-stack developer based in the Philippines. He builds websites, apps and AI tools, and takes on video editing and graphic design projects.",
+  headline: "Ron Deniele D. Paragoso is a full-stack developer and AI engineer based in the Philippines. He builds websites, cross-platform apps and AI tools for remote teams.",
   faq: [
+    ...routeSeo.dev.faq.slice(0, -1),
     {
       q: "What remote roles is Ron available for?",
       a: `Ron is ${devProfile.availability}. His main focus is full-stack development, including front-end work for SaaS teams, backend APIs, AI chatbots and workflow automation.`,
@@ -338,20 +339,24 @@ export function routeJsonLd(id: StageId | "home") {
     "@id": personId,
     name,
     alternateName: [siteConfig.alternateName, "Ron Paragoso", "Ron Deniele Paragoso"],
-    url: siteConfig.url,
+    url: siteConfig.url + homeSeo.path,
     image: `${siteConfig.url}${siteConfig.ogImage}`,
     email: contact.email,
     jobTitle: routeSeo.dev.jobTitle,
     description: homeSeo.headline,
     address: { "@type": "PostalAddress", addressCountry: "PH" },
     sameAs: siteConfig.sameAs,
+    hasCredential: certificates[id === "home" ? "dev" : id].map(c => ({
+      "@type": "EducationalOccupationalCredential", name: c.title, credentialCategory: "Certificate of completion",
+      url: siteConfig.url + "/certificates/" + c.file,
+    })),
     knowsAbout: [...devProfile.stack, "AI automation", "Video editing", "Graphic design"],
     hasOccupation: Object.values(routeSeo).map(role => ({
       "@type": "Occupation", name: role.jobTitle,
       occupationLocation: { "@type": "Country", name: "Philippines" },
     })),
   };
-  const items = id === "home" ? [] : portfolioWorks[id];
+  const items = portfolioWorks[id === "home" ? "dev" : id];
 
   return {
     "@context": "https://schema.org",
@@ -380,10 +385,11 @@ export function routeJsonLd(id: StageId | "home") {
           "@type": "BreadcrumbList",
           "@id": `${url}#breadcrumb`,
           itemListElement: [
-            { "@type": "ListItem", position: 1, name: siteConfig.name, item: siteConfig.url },
+            { "@type": "ListItem", position: 1, name: siteConfig.name, item: siteConfig.url + homeSeo.path },
             { "@type": "ListItem", position: 2, name: routeSeo[id].jobTitle, item: url },
           ],
         },
+      ]),
         {
           "@type": "ItemList",
           name: `Selected work by ${name}`,
@@ -401,7 +407,6 @@ export function routeJsonLd(id: StageId | "home") {
             },
           })),
         },
-      ]),
       {
         "@type": "FAQPage",
         "@id": `${url}#faq`,

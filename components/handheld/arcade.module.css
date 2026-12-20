@@ -1,10 +1,5 @@
-.link {
-  position:fixed;bottom:var(--gap);left:50%;transform:translateX(-50%);
-  display:flex;gap:8px;align-items:center;min-height:46px;white-space:nowrap;
-  color:var(--paper);font-size:14px;font-weight:600;
-}
+.link {display:flex;align-items:center;gap:8px;min-height:44px;font-size:14px;font-weight:600}
 .link:hover {text-decoration:underline;text-underline-offset:4px}
-.link.link:active {transform:translateX(-50%) scale(.97)}
 .modal {position:fixed;inset:0;margin:auto;width:100vw;height:100dvh;max-width:none;max-height:none;background:transparent;color:var(--paper);overflow:hidden}
 .modal::backdrop {background:#13161ff5}
 .modal .room {
@@ -44,18 +39,10 @@
   .guide button {position:static}
 }
 @media(max-width:700px){
-  .link {left:var(--gap);transform:none;font-size:clamp(10px,3vw,14px);gap:4px}
-  .link.link:active {transform:scale(.97)}
   .guide {font-size:12px;gap:7px;padding:0 8px}
 }
 @media(max-height:500px){
-  .link {left:4vw;transform:none;font-size:12px}
-  .link.link:active {transform:scale(.97)}
   .modal .room {inset:0;--dev-w:54dvh}
   .keys {gap:5px}
   .guide {right:2vw;width:24vw;bottom:12px;font-size:11px;text-align:center}
-}
-@media(max-width:365px){ .link {max-width:45vw;white-space:normal} }
-@media(max-height:500px) and (max-width:800px) {
-  .link {left:2vw;max-width:35vw;white-space:normal;font-size:11px}
 }

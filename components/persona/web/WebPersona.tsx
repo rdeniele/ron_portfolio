@@ -289,7 +289,7 @@ export default function WebPersona() {
   return (
     <div className="flex min-h-dvh flex-col md:h-full md:min-h-0">
       <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3 md:px-6 lg:px-8">
-        <Link href="/web" className="flex items-center gap-3">
+        <Link href="/dev" className="flex items-center gap-3">
           <span className="grid h-9 w-9 place-items-center rounded-md bg-accent font-mono text-label font-semibold text-on-accent">
             rdp
           </span>
