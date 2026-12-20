@@ -6,9 +6,9 @@ import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { certificates } from "@/lib/certificates";
 import d from "./developer.module.css";
 
-export default function Certificates({ field }: { field: "dev" | "art" }) {
+export default function Certificates({ field }: { field: keyof typeof certificates }) {
   const [active, setActive] = useState(0);
-  const preview = (file: string) => "/certificates/" + (field === "art" ? "canva-badge.png" : file.replace(".pdf", ".png"));
+  const preview = (file: string) => "/certificates/" + (file === "canva.pdf" ? "canva-badge.png" : file.replace(".pdf", ".png"));
   const item = certificates[field][active];
   return <section id="certificates" className={d.certificates}>
     <div className={d.proof}>

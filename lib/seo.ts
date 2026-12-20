@@ -347,7 +347,8 @@ export function routeJsonLd(id: StageId | "home") {
     address: { "@type": "PostalAddress", addressCountry: "PH" },
     sameAs: siteConfig.sameAs,
     hasCredential: certificates[id === "home" ? "dev" : id].map(c => ({
-      "@type": "EducationalOccupationalCredential", name: c.title, credentialCategory: "Certificate of completion",
+      "@type": "EducationalOccupationalCredential", name: c.title, credentialCategory: "verification" in c ? "Course completion badge" : "Certificate of completion",
+      ...("verification" in c && { sameAs: c.verification }),
       url: siteConfig.url + "/certificates/" + c.file,
     })),
     knowsAbout: [...devProfile.stack, "AI automation", "Video editing", "Graphic design"],

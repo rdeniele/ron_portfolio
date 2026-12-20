@@ -162,7 +162,7 @@ export default function Portfolio({ discipline }: { discipline?: Discipline }) {
       </article>)}
     </section>
     <Gallery discipline={discipline} />
-    {discipline === "art" && <Certificates field="art" />}
+    <Certificates field={discipline === "art" ? "art" : "video"} />
     <HiringQuestions discipline={discipline} />
     <footer id="contact">
       <h2>Let’s talk</h2>

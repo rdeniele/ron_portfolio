@@ -63,7 +63,7 @@ export function portfolioMarkdown(): string {
     ...blogPosts.map((p) => `- [${p.title}](${url(`/blog/${p.slug}`)}): ${p.description}`),
     "",
     "## Certificates",
-    ...Object.values(certificates).flat().map(c => `- [${c.title}](${url("/certificates/" + c.file)}) · ${c.issuer}, ${c.date}`),
+    ...Array.from(new Set(Object.values(certificates).flat())).map(c => `- [${c.title}](${url("/certificates/" + c.file)}) · ${c.issuer}, ${c.date}`),
     "## Contact",
     "",
     `- Email: ${contact.email}`,
