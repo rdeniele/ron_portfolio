@@ -15,7 +15,7 @@ import s from "./portfolio.module.css";
 
 const pages = [
   { id: "video-editor", label: "Video", subject: "Videos", titles: ["georepute ai video ads", "still here - higgsfield talent contest", "airi chwan - tiktok edits", "wisker app demo ad"] },
-  { id: "art", label: "Art", subject: "Designs", titles: ["VI+Cola New Beginnings", "VI+Cola poster series", "VI+Cola logo", "tambay feature posts", "copyup ai carousel"] },
+  { id: "art", label: "Art", subject: "Designs", titles: ["Vitcola", "tambay feature posts", "copyup ai carousel"] },
 ] as const;
 
 const projectTypes: Record<string, string> = {
@@ -26,16 +26,14 @@ const projectTypes: Record<string, string> = {
   echolite: "Android app & website",
   "foxtrot mind": "On-device AI · Android",
   "otter lane": "Full-stack · mobile app",
-  "vi+cola store": "E-commerce",
+  "Vitcola store": "E-commerce",
+  Vitcola: "Brand identity & packaging",
 };
 
 function Card({ work, label }: { work: Work; label?: string }) {
   const title = work.title.split(" - ")[0];
-  const style = work.title === "VI+Cola New Beginnings" ? s.poster : work.title === "VI+Cola logo" ? s.wordmark : "";
-  return <article className={style ? `${s.card} ${style}` : s.card}>
-    {work.title === "VI+Cola poster series" ? <div className={s.posterSet}>
-      {work.images?.map((src, i) => <Viewer key={src} work={work} start={i} />)}
-    </div> : <Viewer work={work} />}
+  return <article className={s.card}>
+    <Viewer work={work} />
     <div className={s.caption}>
       <span>{label ?? projectTypes[work.title] ?? work.role ?? work.category}</span>
       <h3>{title}</h3>

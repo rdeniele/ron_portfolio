@@ -121,7 +121,7 @@ export const routeSeo: Record<StageId, RouteSeo> = {
       },
       {
         q: "Does Ron work with website builders and online stores?",
-        a: "Ron works with Wix, Webflow, WordPress and Shopify. His custom e-commerce work includes the VI+Cola storefront with an interactive product display and shopping cart.",
+        a: "Ron works with Wix, Webflow, WordPress and Shopify. His custom e-commerce work includes the Vitcola storefront with an interactive product display and shopping cart.",
       },
       {
         q: "Does Ron Paragoso have AI development experience?",
@@ -208,7 +208,7 @@ export const routeSeo: Record<StageId, RouteSeo> = {
   art: {
     path: "/art",
     title: "Graphic Designer | Branding, Packaging & Social Media",
-    description: "Explore Ron Paragoso’s graphic design portfolio from the Philippines. See the VI+Cola wordmark and posters, a CopyUp AI carousel and Tambay launch posts.",
+    description: "Explore Ron Paragoso’s graphic design portfolio from the Philippines. See the Vitcola brand kit and packaging, a CopyUp AI carousel and Tambay launch posts.",
     jobTitle: "Graphic Designer and Digital Artist",
     headline: "Ron Paragoso is a graphic designer and digital artist in the Philippines. He designs brand identities, beverage packaging and social campaigns.",
     keywords: [
@@ -240,11 +240,11 @@ export const routeSeo: Record<StageId, RouteSeo> = {
     faq: [
       {
         q: "What design work does Ron Paragoso do?",
-        a: "Ron designs logos, posters, social media carousels and launch campaigns. His work includes the VI+Cola wordmark and a series of feature posts for Tambay.",
+        a: "Ron designs logos, posters, social media carousels and launch campaigns. His work includes the Vitcola wordmark and a series of feature posts for Tambay.",
       },
       {
         q: "Can Ron design a drink brand from logo to launch?",
-        a: "The VI+Cola concept shows a wordmark, a four-poster product series and a New Year campaign.",
+        a: "The Vitcola brand kit brings the logo, palette, typography, can design, merchandise and business cards together in one project.",
       },
       {
         q: "Does Ron design social posts for tech companies?",
@@ -252,7 +252,7 @@ export const routeSeo: Record<StageId, RouteSeo> = {
       },
       {
         q: "Can Ron turn a brand design into a working website?",
-        a: "Yes. The VI+Cola design work continues into an interactive storefront in his development portfolio. Ron also builds landing pages from Figma and Canva layouts.",
+        a: "Yes. The Vitcola design work continues into an interactive storefront in his development portfolio. Ron also builds landing pages from Figma and Canva layouts.",
       },
       {
         q: "Does Ron Paragoso use AI for design?",
@@ -307,7 +307,7 @@ export const homeSeo = {
     },
     {
       q: "Which projects should I look at first?",
-      a: "Start with Tambay for a cross-platform app, Wisker for AI study tools and Camel House for an interactive real estate site. For creative work, look at the GeoRepute video ads and VI+Cola campaign.",
+      a: "Start with Tambay for a cross-platform app, Wisker for AI study tools and Camel House for an interactive real estate site. For creative work, look at the GeoRepute video ads and Vitcola brand kit.",
     },
     {
       q: "Can Ron handle both development and launch content?",

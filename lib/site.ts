@@ -45,6 +45,7 @@ export type Work = {
   video?: string;
   /** two or more images shown side by side instead of a single thumbnail */
   images?: string[];
+  imageLabels?: string[];
   /** blur the thumbnail - for confidential client work */
   blurImage?: boolean;
   /**
@@ -110,8 +111,8 @@ export const works: Work[] = [
   },
   {
     ...webProject(
-      "vi+cola store",
-      "storefront for vi+cola, a concept cola with b-complex vitamins and electrolytes and no caffeine. a shakeable can hero over a fizzing cola wave, scroll-driven sections for the strength, recovery, and glow flavors, an athletes section, and a fridge cart for ordering 12-packs.",
+      "Vitcola store",
+      "storefront for Vitcola, a concept cola with b-complex vitamins and electrolytes and no caffeine. a shakeable can hero over a fizzing cola wave, scroll-driven sections for the strength, recovery, and glow flavors, an athletes section, and a fridge cart for ordering 12-packs.",
       "live-vicola-store",
       "https://vitcola-store.vercel.app/index.html",
       [...STATIC_SITE, "gsap", "lenis", "vercel"],
@@ -183,7 +184,13 @@ export const works: Work[] = [
     role: "full-stack developer",
     description:
       "open-source, local-first ai coding agent: open a project, describe what you want, and it inspects the code, edits files, runs your tests, reads the failures, and fixes them - every change shown as a diff, every risky action behind an approval. desktop app and cli, talking to any openai-compatible endpoint (local models included, no api key needed).",
-    image: "/works/web development and design/screenshot-betacode.webp",
+    image: "/portfolio/betacode/editor.png",
+    images: [
+      "/portfolio/betacode/editor.png",
+      "/portfolio/betacode/workspace.png",
+      "/portfolio/betacode/models.png",
+    ],
+    imageLabels: ["Chat and code editor", "New session workspace", "AI model settings"],
     technologies: [
       "react",
       "tauri",
@@ -636,26 +643,23 @@ export const works: Work[] = [
 
   // digital art
   {
-    title: "VI+Cola New Beginnings",
+    title: "Vitcola",
     category: "digital art",
+    role: "Brand identity & packaging",
     description:
-      "New Year gift box poster for VI+Cola. A red bow frames the three flavors, with fireworks, flowers, and a 27% discount badge.",
-    image: "/works/graphics/vi-cola-campaign/new-year.webp",
-  },
-  {
-    title: "VI+Cola poster series",
-    category: "digital art",
-    description:
-      "A product introduction followed by Strength, Glow, and Recovery. The tilted can and cola splash carry through all four posters, while the colors and headlines change with each flavor.",
-    images: ["intro", "strength", "glow", "recovery"].map(
-      name => `/works/graphics/vi-cola-campaign/poster-${name}.webp`,
-    ),
-  },
-  {
-    title: "VI+Cola logo",
-    category: "digital art",
-    description: "The VI+Cola wordmark pairs italic lettering with a yellow plus sign and orange accents.",
-    image: "/portfolio/vi-cola-logo.png",
+      "The yellow plus replaces the T in Vitcola. The orange C and O form a sideways eight, a nod to the eight B vitamins behind the concept. The concept mockups show how the identity works on a matte-black can, an embroidered cap, a T-shirt and business cards.",
+    image: "/portfolio/vitcola/cover.png",
+    images: [
+      "/portfolio/vitcola/brand-board.png",
+      "/portfolio/vitcola/applications.png",
+      "/portfolio/vitcola/mockups.png",
+      "/portfolio/vi-cola-logo.png",
+    ],
+    imageLabels: ["Brand board", "Brand applications", "Can, merchandise and business cards", "Wordmark"],
+    links: [
+      { label: "View brand kit (PDF)", href: "/portfolio/vitcola/vitcola-brand-kit.pdf" },
+      { label: "Visit storefront", href: "https://vitcola-store.vercel.app/index.html" },
+    ],
   },
   {
     title: "copyup ai carousel",

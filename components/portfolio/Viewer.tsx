@@ -23,24 +23,25 @@ function Clip({ src, poster }: { src: string; poster?: string }) {
   return <video ref={video} src={src} poster={poster} muted loop playsInline preload="none" aria-hidden="true" />;
 }
 
-export default function Viewer({ work, start = 0 }: { work: Work; start?: number }) {
+export default function Viewer({ work }: { work: Work }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const clip = useRef<HTMLVideoElement>(null);
-  const [index, setIndex] = useState(start);
+  const [index, setIndex] = useState(0);
   const images = work.images ?? (work.image ? [work.image] : []);
   const count = images.length;
   const step = (by: number) => setIndex(i => (i + by + count) % count);
   const title = work.title;
+  const label = work.imageLabels?.[index];
   return (
     <>
-      <button className={s.thumb} aria-label={`View ${title}${count > 1 ? " " + (start + 1) : ""}`}
+      <button className={s.thumb} data-screenshot={label && work.category === "web development & design" ? true : undefined} aria-label={`View ${title}`}
         onClick={() => {
-          setIndex(start);
+          setIndex(0);
           dialog.current?.showModal();
           if (!stillOnly()) clip.current?.play().catch(() => {});
         }}>
-        {work.video ? <Clip src={work.video} poster={images[start]} /> :
-          <Image src={images[start]} alt="" fill sizes="(max-width: 650px) 90vw, 400px"
+        {work.video ? <Clip src={work.video} poster={work.image ?? images[0]} /> :
+          <Image src={work.image ?? images[0]} alt="" fill sizes={label ? "(max-width: 760px) 90vw, 46vw" : "(max-width: 650px) 90vw, 400px"}
             className={work.blurImage ? s.blur : undefined} />}
       </button>
       <dialog ref={dialog} className={s.dialog} aria-label={title}
@@ -51,16 +52,20 @@ export default function Viewer({ work, start = 0 }: { work: Work; start?: number
           if (e.key === "ArrowRight") step(1);
         }}>
         <header><h3>{title}</h3><button onClick={() => dialog.current?.close()}>Close ×</button></header>
-        <div className={s.preview}>
+        <div className={work.title === "Vitcola" ? s.preview + " " + s.brandKit : s.preview}>
           {work.video ? <video ref={clip} src={work.video} poster={images[0]} muted loop playsInline controls preload="none"
             aria-label={`${title}, scroll-through of the live site`} /> :
-            <Image src={images[index]} alt={`${title}, image ${index + 1}`} fill unoptimized
+            <Image src={images[index]} alt={label ? `${title} — ${label}` : `${title}, image ${index + 1}`} fill unoptimized
               className={work.blurImage ? s.blur : undefined} />}
         </div>
         {count > 1 && <div className={s.controls}>
           <button onClick={() => step(-1)}>Previous</button>
           <span>{index + 1} / {count}</span>
           <button onClick={() => step(1)}>Next</button>
+        </div>}
+        {label && <div className={s.screenshotLabel} aria-live="polite">
+          <span>{label}</span>
+          <a href={images[index]} target="_blank" rel="noreferrer">Open full size ↗</a>
         </div>}
         <p>{work.description}</p>
         {work.technologies && <p>{work.technologies.join(" · ")}</p>}

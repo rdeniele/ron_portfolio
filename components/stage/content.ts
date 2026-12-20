@@ -65,7 +65,7 @@ const curate = (pool: Work[], groups: [id: string, title: string, titles: string
 const dev = curate(personaWorks.web, [
   ["works", "My Works", [
     "camelback road",
-    "vi+cola store",
+    "Vitcola store",
     "tambay",
     "wisker",
     "betacode",
@@ -97,16 +97,12 @@ const video = curate(personaWorks.video, [
 /* ---------------------------------------------------------------- art */
 
 const art = curate(personaWorks.art, [
-  ["drinks", "Beverage Brands", [
-    "VI+Cola New Beginnings",
-    "VI+Cola poster series",
-  ]],
   ["campaigns", "Campaigns & Social", [
     "tambay feature posts",
     "copyup ai carousel",
   ]],
   ["identity", "Brand Identity", [
-    "VI+Cola logo",
+    "Vitcola",
   ]],
 ]);
 

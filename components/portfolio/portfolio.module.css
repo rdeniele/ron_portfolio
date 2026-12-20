@@ -121,14 +121,7 @@
 .grid {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap)}
 .grid h3 {font-size:clamp(23px,2vw,48px)}
 .grid .card .thumb :is(img,video) {object-fit:contain}
-.wordmark :is(.thumb,.preview) {background:var(--night);border-radius:5px}
-.card.wordmark .thumb img,.wordmark .preview img {object-fit:cover;object-position:center}
-.card.wordmark .preview {aspect-ratio:16/9;height:auto;max-height:50dvh;max-width:89dvh;margin:14px auto;overflow:hidden}
-.card.poster .thumb {aspect-ratio:1985/2807;width:min(100%,62svh * 1985 / 2807);margin:auto;background:transparent}
-.card.poster .thumb img,.card .posterSet .thumb img {object-fit:contain}
-.posterSet {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:50svh;margin:auto}
-.posterSet .thumb {aspect-ratio:4/5}
-.poster .preview,.posterSet .preview {height:65dvh}
+.preview.brandKit {height:62dvh;background:#0e0e0e;border-radius:5px}
 .book footer {background:var(--ink);border:none;color:#fffbe9}
 .book.brand footer {background:var(--night);color:var(--paper);border-top:1px solid #ffffff30}
 .brand footer>h2::after {content:".";color:var(--orange)}
@@ -241,3 +234,6 @@
 .gear img {width:100%;height:auto}
 .gear span {padding:18px 8px;font:400 clamp(16px,1.6vw,25px)/1.2 var(--type);letter-spacing:-.02em}
 @media(max-width:650px) {.gear {grid-template-columns:1fr}}
+.screenshotLabel {display:flex;justify-content:center;align-items:center;gap:0 18px;flex-wrap:wrap;font-weight:650}
+.screenshotLabel a {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.dialog:has(.screenshotLabel) .preview:not(.brandKit) {height:auto;aspect-ratio:16/10;max-height:58dvh}
