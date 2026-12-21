@@ -93,7 +93,7 @@ export const routeSeo: Record<StageId, RouteSeo> = {
       "ai-native workflow: claude code and codex across the whole process, plan, architect, design, build, ship and manage.",
       "ai agents: betacode, an open-source, local-first ai coding agent that inspects a project, edits files, runs the tests, reads failures and fixes them, with every change shown as a diff and risky actions behind an approval.",
       "on-device llms: foxtrot mind, a private, offline ai companion for android that runs a qwen3 model on the phone through llama.rn, with streamed replies.",
-      "ai products: wisker, a study platform that turns pdfs, slides and images into summaries, quizzes and flashcards.",
+      "Wisker is an interactive learning app for children. Parents and teachers are the intended subscribers, with one seat per child.",
       "ai automation: landing pages wired to a cms, ai and a backend that keep publishing on their own, turning a list of topics into seo-tuned posts (gintex.ai).",
       "front-end for ai saas platforms with next.js and tailwind css, on a 3-person front-end team (outrank strategy).",
     ],
@@ -124,8 +124,12 @@ export const routeSeo: Record<StageId, RouteSeo> = {
         a: "Ron works with Wix, Webflow, WordPress and Shopify. His custom e-commerce work includes the Vitcola storefront with an interactive product display and shopping cart.",
       },
       {
+        q: "How does Wisker help children learn through play?",
+        a: "Children practice counting by filling a fruit bowl and explore fractions by breaking a chocolate bar into equal parts. Ron is building Wisker for families and classrooms, with a planned subscription of one seat per child.",
+      },
+      {
         q: "Does Ron Paragoso have AI development experience?",
-        a: "Ron built Wisker to turn study materials into quizzes and flashcards, BetaCode to help developers edit and test local code, and Foxtrot Mind to run an AI companion offline on Android.",
+        a: "Ron built the original version of Wisker to turn study materials into quizzes and flashcards, BetaCode to help developers edit and test local code, and Foxtrot Mind to run an AI companion offline on Android.",
       },
       {
         q: "Is Ron Paragoso available for hire?",
@@ -185,7 +189,7 @@ export const routeSeo: Record<StageId, RouteSeo> = {
       },
       {
         q: "Where can I see a product demo or app walkthrough?",
-        a: "The video gallery includes two Wisker app demos showing how the AI study platform works. The GeoRepute series shows how Ron condenses a software pitch into a short ad.",
+        a: "The video gallery includes two demos of Wisker’s original AI study tools. The GeoRepute series shows how Ron condenses a software pitch into a short ad.",
       },
       {
         q: "Does Ron edit vertical videos for TikTok, Reels and YouTube Shorts?",
@@ -307,7 +311,7 @@ export const homeSeo = {
     },
     {
       q: "Which projects should I look at first?",
-      a: "Start with Tambay for a cross-platform app, Wisker for AI study tools and Camel House for an interactive real estate site. For creative work, look at the GeoRepute video ads and Vitcola brand kit.",
+      a: "Start with Tambay for a cross-platform app, Wisker for interactive children’s lessons and Camel House for an interactive real estate site. For creative work, look at the GeoRepute video ads and Vitcola brand kit.",
     },
     {
       q: "Can Ron handle both development and launch content?",

@@ -43,7 +43,7 @@ export const metadata: Metadata = {
 const tools = [
   { name: "notion", purpose: "note-taking and organization" },
   { name: "google calendar", purpose: "scheduling and deadlines" },
-  { name: "wisker", purpose: "studying and review" },
+  { name: "wisker", purpose: "interactive lessons for kids" },
   { name: "youtube", purpose: "free educational resources" },
   { name: "google drive", purpose: "cloud storage and file sharing" },
   { name: "canva", purpose: "presentations and graphics" },
@@ -76,8 +76,8 @@ const toolMedia: Record<number, ToolMedia> = {
     links: [{ label: "visit google calendar", url: "https://calendar.google.com" }],
   },
   3: {
-    image: "/blog/wisker-hero.webp",
-    imageAlt: "the wisker ai study app landing page",
+    image: "/portfolio/wisker/fruit.png",
+    imageAlt: "Counting fruit in Wisker",
     links: [{ label: "visit wisker", url: "https://www.wisker.app" }],
   },
   4: {
@@ -458,68 +458,16 @@ export default function BlogPostStudentTools() {
         </P>
 
         <Divider />
-        <H2>3. wisker: for reviewing and studying</H2>
+        <H2>3. Wisker for hands-on practice</H2>
         <ToolImage tool={3} />
         <P>
-          studying is one of the biggest parts of being a student, especially
-          when exams are coming up.
+          I originally built Wisker to turn notes into practice questions.
+          Today I’m building interactive lessons for children. Kids can sort
+          fruit, count stars or break a chocolate bar in half to explore fractions.
         </P>
         <P>
-          this is where{" "}
-          <a
-            href="https://www.wisker.app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium text-foreground underline decoration-line underline-offset-4 transition-colors hover:decoration-foreground"
-          >
-            wisker
-          </a>{" "}
-          can be useful.
-        </P>
-        <P>
-          wisker is an ai-powered study tool that can help turn your existing
-          study materials into resources for review.
-        </P>
-        <P>you can use materials such as:</P>
-        <ul className="mt-4 list-disc space-y-2 pl-5 leading-relaxed text-muted">
-          <li>pdfs</li>
-          <li>images</li>
-          <li>lecture notes</li>
-          <li>manually entered notes</li>
-        </ul>
-        <P>
-          then use wisker to help create quizzes and flashcards that you can
-          use for practice.
-        </P>
-        <P>instead of only rereading your notes, you can test yourself.</P>
-        <P>
-          for example, you might have a long lecture pdf that you need to
-          review before an exam.
-        </P>
-        <P>
-          rather than spending a lot of time manually creating questions and
-          flashcards, you can use wisker to help turn that material into
-          something you can actively practice with.
-        </P>
-        <P>
-          this is particularly useful when you have several subjects to
-          review and limited time to prepare your study materials.
-        </P>
-
-        <H3>why i recommend it</H3>
-        <P>
-          one of the biggest problems i experienced as a student was spending
-          so much time preparing to study that i had less time to actually
-          study.
-        </P>
-        <P>
-          creating flashcards, writing practice questions, and organizing
-          notes can take hours.
-        </P>
-        <P>tools like wisker can help reduce some of that preparation work.</P>
-        <P>
-          you still need to understand the material yourself, but having
-          study resources ready can make the review process easier.
+          Parents and teachers are the intended subscribers, with one seat per child.
+          {" "}<Link href="/blog/how-i-made-wisker" className="underline">Read the story behind Wisker.</Link>
         </P>
 
         <Divider />
@@ -900,7 +848,7 @@ export default function BlogPostStudentTools() {
           </li>
           <li>
             <span className="font-medium text-foreground">wisker:</span>{" "}
-            turn your study materials into quizzes and flashcards.
+            practice counting and fractions through play.
           </li>
           <li>
             <span className="font-medium text-foreground">youtube:</span>{" "}
@@ -949,7 +897,7 @@ export default function BlogPostStudentTools() {
           <li>google calendar for managing deadlines.</li>
           <li>google drive for keeping files organized.</li>
           <li>notion for notes and personal organization.</li>
-          <li>wisker for reviewing and practicing.</li>
+          <li>wisker for interactive lessons for children.</li>
           <li>google scholar for academic research.</li>
           <li>canva for presentations and visual work.</li>
         </ul>

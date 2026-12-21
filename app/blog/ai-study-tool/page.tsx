@@ -62,8 +62,8 @@ const faqs = [
     a: "a traditional quiz maker generally requires you to create questions manually. an ai quiz generator can use your existing information to help generate questions automatically.",
   },
   {
-    q: "is wisker an ai study assistant?",
-    a: "wisker is an ai-powered study tool designed to help students transform their existing materials into quizzes, flashcards, and other study resources.",
+    q: "How did Wisker start?",
+    a: "The original version of Wisker was an AI study tool designed to help students transform their existing materials into quizzes, flashcards, and other study resources.",
   },
   {
     q: "can wisker create quizzes from pdfs?",
@@ -187,6 +187,10 @@ export default function BlogPost1() {
         </div>
       </Reveal>
 
+      <aside className="mt-8 border-l-2 border-current pl-4">
+        This article covers the original student version of Wisker.
+        {" "}<Link className="underline" href="/blog/how-i-made-wisker">See how Wisker now helps children learn through play.</Link>
+      </aside>
       <Reveal delay={100}>
         <div className="relative mt-8 aspect-video overflow-hidden rounded-lg border border-line bg-line/50">
           <Image
@@ -683,7 +687,7 @@ export default function BlogPost1() {
             rel="noopener noreferrer"
             className="mt-8 inline-block rounded-full bg-foreground px-6 py-2.5 text-sm text-background transition-opacity hover:opacity-80"
           >
-            start studying with wisker ↗
+            See Wisker today ↗
           </a>
         </div>
 

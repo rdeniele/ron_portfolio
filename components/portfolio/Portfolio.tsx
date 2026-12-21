@@ -21,7 +21,7 @@ const pages = [
 const projectTypes: Record<string, string> = {
   tambay: "Full-stack · web, mobile & desktop apps",
   "Camel House": "Web design & development",
-  wisker: "AI study platform",
+  wisker: "Interactive learning for kids",
   betacode: "Full-stack · AI coding agent",
   echolite: "Android app & website",
   "foxtrot mind": "On-device AI · Android",

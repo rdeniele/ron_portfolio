@@ -58,10 +58,10 @@ export const blogPosts: BlogPost[] = [
   {
     slug: "ai-study-tool",
     title:
-      "Wisker: An AI Study Tool for Quizzes, Flashcards, and Smarter Studying",
-    shortTitle: "Wisker: An AI Study Tool for Smarter Studying",
+      "The original Wisker study tool for quizzes and flashcards",
+    shortTitle: "Wisker’s original study tools",
     description:
-      "Wisker is an AI study tool that turns PDFs, notes, and slides into quizzes and flashcards. See how an AI quiz generator and flashcard maker can help you study smarter.",
+      "An archived walkthrough of the original Wisker study app, which turned notes, PDFs and slides into practice questions and flashcards.",
     date: "2026-08-10",
     image:
       "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?auto=format&fit=crop&w=1600&q=80",
@@ -109,17 +109,18 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-i-made-wisker",
-    title: "How I Made Wisker: From a Study Idea to an AI Study App",
+    title: "How Wisker grew from a study tool into a learning app for kids",
     shortTitle: "How I Made Wisker",
     description:
-      "The story of building Wisker, an AI study app, from a NoteJewel prototype and active recall study technique to a Next.js and React Native product with 20 users.",
+      "I started Wisker to help students study. Now I’m building interactive lessons for children and a subscription for parents and teachers, with one seat per child.",
     date: "2026-08-10",
-    image: "/blog/wisker-hero.webp",
-    imageAlt: "the wisker landing page, with a quiz generated from a lecture pdf",
+    image: "/portfolio/wisker/fruit.png",
+    imageAlt: "Wisker asks a child to put two apples and three oranges in a bowl",
     keywords: [
       "how i made wisker",
       "wisker app story",
-      "building an ai study app",
+      "interactive learning for kids",
+      "educational games for children",
       "indie hacker story",
       "active recall",
       "notejewel",

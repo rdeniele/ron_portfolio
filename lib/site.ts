@@ -41,6 +41,7 @@ export type Work = {
   description: string;
   /** path under /public, e.g. /works/wisker.jpg */
   image?: string;
+  mobilePreview?: string;
   /** a muted scroll-through recording under /public; plays on the card, image is its poster */
   video?: string;
   /** two or more images shown side by side instead of a single thumbnail */
@@ -123,8 +124,11 @@ export const works: Work[] = [
     title: "wisker",
     category: "web development & design",
     description:
-      "ai-assisted study platform that turns pdfs, slides, and images into summaries, quizzes, and flashcards for active recall.",
-    image: "/works/web development and design/live-wisker.webp",
+      "Wisker gives parents and teachers a way to turn screen time into hands-on practice. Children count stars, sort bowls of fruit and break a chocolate bar into fractions. The planned subscription assigns one seat to each child. The curriculum spans math, natural sciences, literacy, history and geography, logic and thinking, technology, arts and creativity, health and physical education, life skills, and financial literacy.",
+    image: "/portfolio/wisker/fruit.png",
+    mobilePreview: "/portfolio/wisker/stars.png",
+    images: ["fruit", "sort", "fractions", "stars"].map(name => `/portfolio/wisker/${name}.png`),
+    imageLabels: ["Counting apples and oranges", "Ordering bowls from fewest to most", "Finding half a chocolate bar", "Counting stars"],
     liveUrl: "https://wisker-web.vercel.app",
     links: [{ label: "visit site", href: "https://wisker-web.vercel.app" }],
   },
@@ -499,7 +503,7 @@ export const works: Work[] = [
   {
     title: "wisker app demo ad",
     category: "video editing",
-    description: "app demo ad walking through the wisker experience.",
+    description: "A demo of Wisker’s original student study tools.",
     image: "/works/video/wisker-demo.webp",
     links: [
       {
@@ -511,7 +515,7 @@ export const works: Work[] = [
   {
     title: "wisker app demo ad 2",
     category: "video editing",
-    description: "follow-up demo ad for the wisker app.",
+    description: "A second demo of the original version of Wisker for students.",
     image: "/works/video/wisker-demo-2.webp",
     links: [
       {

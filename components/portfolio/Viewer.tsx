@@ -34,13 +34,18 @@ export default function Viewer({ work }: { work: Work }) {
   const label = work.imageLabels?.[index];
   return (
     <>
-      <button className={s.thumb} data-screenshot={label && work.category === "web development & design" ? true : undefined} aria-label={`View ${title}`}
+      <button className={s.thumb} data-screenshot={label && work.category === "web development & design" ? title.toLowerCase() : undefined} aria-label={`View ${title}`}
         onClick={() => {
           setIndex(0);
           dialog.current?.showModal();
           if (!stillOnly()) clip.current?.play().catch(() => {});
         }}>
-        {work.video ? <Clip src={work.video} poster={work.image ?? images[0]} /> :
+        {work.mobilePreview && work.image ? (
+          <span className={s.screenPair}>
+            <Image src={work.image} alt="" width={1366} height={768} sizes="(max-width: 760px) 70vw, 36vw" />
+            <Image src={work.mobilePreview} alt="" width={390} height={844} sizes="(max-width: 760px) 18vw, 11vw" />
+          </span>
+        ) : work.video ? <Clip src={work.video} poster={work.image ?? images[0]} /> :
           <Image src={work.image ?? images[0]} alt="" fill sizes={label ? "(max-width: 760px) 90vw, 46vw" : "(max-width: 650px) 90vw, 400px"}
             className={work.blurImage ? s.blur : undefined} />}
       </button>
@@ -52,7 +57,7 @@ export default function Viewer({ work }: { work: Work }) {
           if (e.key === "ArrowRight") step(1);
         }}>
         <header><h3>{title}</h3><button onClick={() => dialog.current?.close()}>Close ×</button></header>
-        <div className={work.title === "Vitcola" ? s.preview + " " + s.brandKit : s.preview}>
+        <div data-gallery={label ? title.toLowerCase() : undefined} className={work.title === "Vitcola" ? s.preview + " " + s.brandKit : s.preview}>
           {work.video ? <video ref={clip} src={work.video} poster={images[0]} muted loop playsInline controls preload="none"
             aria-label={`${title}, scroll-through of the live site`} /> :
             <Image src={images[index]} alt={label ? `${title} — ${label}` : `${title}, image ${index + 1}`} fill unoptimized

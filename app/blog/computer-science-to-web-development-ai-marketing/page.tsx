@@ -614,8 +614,8 @@ export default function BlogPostCareerJourney() {
           >
             wisker
           </a>
-          , an ai-powered study tool designed to help students prepare for
-          exams and study more effectively.
+          , which started as an AI study tool for exam prep. I’m now building
+          interactive lessons for kids, with parents and teachers in mind.
         </P>
         <P>wisker was inspired by my own experience as a student and my interest in active recall.</P>
         <P>building wisker gave me another opportunity to combine many of the skills i had developed.</P>

@@ -26,8 +26,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: post.image,
-        width: 1200,
-        height: 630,
+        width: 1366,
+        height: 768,
         alt: post.imageAlt,
       },
     ],
@@ -182,7 +182,7 @@ export default function BlogPostHowIMadeWisker() {
           / {post.slug}
         </p>
         <h1 className="mt-3 text-3xl font-semibold leading-tight sm:text-4xl">
-          {post.title.toLowerCase()}
+          {post.title}
         </h1>
         <div className="mt-4 flex items-center gap-3 text-sm text-muted">
           <time dateTime={post.date}>
@@ -211,6 +211,57 @@ export default function BlogPostHowIMadeWisker() {
       </Reveal>
 
       <div className="mt-10">
+        <P>
+          Ask a child what half of eight is and you might get a blank look.
+          Give them a chocolate bar with eight squares and ask them to share
+          it equally with a friend. Now they have something to try.
+        </P>
+        <P>
+          That’s the idea behind the Wisker I’m building today. I wanted to
+          give parents and teachers another option when a child reaches for
+          a screen. A few minutes that might go to another YouTube video can
+          become a game where the child makes a choice, checks it and tries again.
+        </P>
+        <H2>What a lesson feels like</H2>
+        <P>
+          In the fruit bowl lesson, kids first put three bowls in order from
+          fewest to most. Then they build their own bowl with two apples and
+          three oranges. They can tap or drag, undo a move and count again.
+        </P>
+        <StoryImage src="/portfolio/wisker/sort.png" alt="Three bowls of fruit to arrange from fewest to most" />
+        <div className="mt-8 grid grid-cols-2 gap-4">
+          {[
+            ["fractions", "Break off half a chocolate bar"],
+            ["stars", "Place two stars in the sky"],
+          ].map(([file, task]) => <figure key={file}>
+            <Image src={`/portfolio/wisker/${file}.png`} alt={task} width={390} height={844}
+              className="w-full rounded-lg border border-line" />
+            <figcaption className="mt-2 text-sm text-muted">{task}</figcaption>
+          </figure>)}
+        </div>
+        <H2>One child, one seat</H2>
+        <P>
+          I’m designing the subscription for parents and teachers. Each child
+          gets one seat, so a parent subscribing for two children would need
+          two seats. A teacher subscribing for a class of 20 would need 20.
+        </P>
+        <P>
+          The math activities above are a starting point. I’m planning lessons
+          across ten subject areas.
+        </P>
+        <ul className="mt-4 grid list-disc gap-2 pl-5 text-muted sm:grid-cols-2">
+          {["Math", "Natural sciences", "Literacy", "History and geography",
+            "Logic and thinking", "Technology", "Arts and creativity",
+            "Health and physical education", "Life skills", "Financial literacy"]
+            .map(subject => <li key={subject}>{subject}</li>)}
+        </ul>
+        <Divider />
+        <H2>How it started</H2>
+        <P>
+          Wisker began as a study tool for students. The story below is from
+          that first chapter, when I was still figuring out how to turn my
+          own study habits into an app.
+        </P>
         <P>wisker started with a simple idea:</P>
         <Quote>how can i help students prepare better for their exams and studies?</Quote>
         <P>i did not start with a big business plan or a complicated product strategy.</P>
@@ -552,84 +603,20 @@ export default function BlogPostHowIMadeWisker() {
         </P>
 
         <Divider />
-        <H2>what comes next for wisker?</H2>
-        <P>right now, my priorities are relatively simple.</P>
-
-        <H3>1. improve the product</H3>
-        <P>continue improving wisker based on what i learn from users.</P>
-
-        <H3>2. finish the mobile demo</H3>
-        <P>continue developing the react native and expo version of wisker.</P>
-
-        <H3>3. build learn with wisky</H3>
-        <P>create educational content around studying, active recall, and learning techniques.</P>
-
-        <H3>4. grow the audience</H3>
-        <P>focus on facebook, tiktok, and instagram to reach more students.</P>
-
-        <H3>5. understand user retention</H3>
-        <P>the goal is not simply to get more registrations.</P>
+        <H2>What I’m keeping from the first version</H2>
         <P>
-          i want to understand why students return, why they stop using
-          wisker, and what would make the product genuinely useful in their
-          daily study routine.
+          When I was studying for exams, the part that helped me most was
+          closing my notes and trying to answer a question on my own.
+          I still want that moment in Wisker. These days, it might look like
+          a child counting the pieces of chocolate they’ve left for a friend.
         </P>
-
-        <Divider />
-        <H2>from notejewel to wisker</H2>
-        <P>looking back, wisker has already changed quite a bit.</P>
-        <P>it started as a simple prototype called notejewel.</P>
-        <P>then came the rebrand.</P>
-        <P>then the new interface.</P>
-        <P>then wisky.</P>
-        <P>then the ai features.</P>
-        <P>then the mobile application.</P>
-        <P>
-          now the focus is shifting toward marketing, content, and actually
-          getting students to use the product.
-        </P>
-        <P>there is still a long way to go.</P>
-        <P>but i think that is part of what makes building a product interesting.</P>
-        <P>you don&apos;t start with the final version.</P>
-        <P>you start with an idea.</P>
-        <P>you build something.</P>
-        <P>you learn.</P>
-        <P>you change it.</P>
-        <P>you launch it.</P>
-        <P>you see what happens.</P>
-        <P>then you build again.</P>
-
-        <Divider />
-        <H2>why i built wisker</H2>
-        <P>at the end of the day, wisker comes back to the reason i started it.</P>
-        <P>i was once a student who struggled academically.</P>
-        <P>later, i discovered study techniques that helped me become a better student.</P>
-        <P>active recall was one of the ideas that made a difference for me.</P>
-        <P>now i want to build something that can help other students discover better ways to study too.</P>
-        <P>wisker is still a work in progress.</P>
-        <P>the product is not perfect.</P>
-        <P>the user base is still small.</P>
-        <P>the mobile app is still being developed.</P>
-        <P>the marketing is still being figured out.</P>
-        <P>but it exists.</P>
-        <P>and it is growing.</P>
-        <P>
-          for now, i&apos;m going to keep building, keep learning, and keep
-          trying to make wisker a better study companion for students.
-        </P>
-        <P>
-          from a high school student who struggled with studying, to
-          building an ai study app for students.
-        </P>
-        <p className="mt-4 font-medium text-foreground">that&apos;s the story of wisker so far.</p>
-
         <a
-          href="https://www.wisker.app"
+          href="https://wisker-web.vercel.app"
           target="_blank"
           rel="noopener noreferrer"
           className="mt-8 inline-block rounded-full bg-foreground px-6 py-2.5 text-sm text-background transition-opacity hover:opacity-80"
         >
-          try wisker ↗
+          Visit Wisker ↗
         </a>
       </div>
 

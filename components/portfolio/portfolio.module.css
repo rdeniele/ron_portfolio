@@ -100,6 +100,17 @@
 .preview video {display:block;width:min(100%,60dvh * 1.6);aspect-ratio:16/10;margin:auto;border-radius:5px}
 .thumb :is(img,video) {transition:transform .45s cubic-bezier(.2,.7,.25,1)}
 .thumb:hover :is(img,video) {transform:scale(1.05)}
+.screenPair {
+  position:absolute;inset:0;display:flex;align-items:center;padding:0 5%;
+  background:linear-gradient(125deg,#ded9ff,#afa4fa);
+  container-type:inline-size;
+}
+.screenPair img {
+  flex:none;height:auto;background:#fff9f2;outline:.55cqw solid #242544;
+  box-shadow:0 2cqw 3cqw #21174e38;
+}
+.screenPair img:first-child {width:86%;border-radius:1.7cqw}
+.screenPair img:last-child {position:relative;width:23%;margin-left:-9%;border-radius:3cqw;outline-width:.8cqw;top:4%}
 .card:has(.caption) .thumb :is(img,video) {object-fit:cover;object-position:center 25%}
 .card:has(.caption) .thumb video {object-position:top}
 .blur {filter:blur(16px)}
@@ -237,3 +248,4 @@
 .screenshotLabel {display:flex;justify-content:center;align-items:center;gap:0 18px;flex-wrap:wrap;font-weight:650}
 .screenshotLabel a {display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
 .dialog:has(.screenshotLabel) .preview:not(.brandKit) {height:auto;aspect-ratio:16/10;max-height:58dvh}
+.dialog:has(.screenshotLabel) .preview[data-gallery="wisker"] {aspect-ratio:auto;height:48dvh;background:#fff9f2;border-radius:8px;overflow:hidden}

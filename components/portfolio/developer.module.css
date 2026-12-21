@@ -73,6 +73,7 @@
 .projects article>button:focus-visible {outline:3px solid var(--ink)}
 .work article>button :is(img,video) {object-fit:cover;object-position:center top}
 .work article>button[data-screenshot] {aspect-ratio:16/10;background:#101016}
+.work article>button[data-screenshot="wisker"] {aspect-ratio:1366/768;background:#fff9f2}
 .work article>button[data-screenshot] img {object-fit:contain;transform:none}
 .archive {border-block:1px solid #17191d60}
 .archive summary {padding:20px 0;font-weight:650}

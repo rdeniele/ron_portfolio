@@ -9,7 +9,7 @@ import { blogPosts } from "@/lib/blog";
 export const metadata: Metadata = {
   title: "blog",
   description:
-    "articles on building ai products like wisker, tools for studying smarter, and my journey across web development, ai, and marketing, written by ron deniele d. paragoso.",
+    "articles on building learning apps like wisker, tools for studying smarter, and my journey across web development, ai, and marketing, written by ron deniele d. paragoso.",
   alternates: {
     canonical: "/blog",
   },
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     url: `${siteConfig.url}/blog`,
     title: `blog | ${siteConfig.name}`,
     description:
-      "articles on building ai products like wisker, tools for studying smarter, and my journey across web development, ai, and marketing.",
+      "articles on building learning apps like wisker, tools for studying smarter, and my journey across web development, ai, and marketing.",
     images: [
       {
         url: siteConfig.ogImage,

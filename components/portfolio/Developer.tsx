@@ -14,7 +14,7 @@ import d from "./developer.module.css";
 const selected = [
   ["tambay", "Tambay", "Community app", "I built voice rooms, screen sharing and a shared music queue for friends across web, Android and Windows. Tambay reached 336 signups in its first three days."],
   ["betacode", "BetaCode", "AI coding agent", "I built a desktop app and CLI that edit code, run tests and show each change for review. Developers can connect a local model and keep their code on their machine."],
-  ["wisker", "Wisker", "AI study platform", "I built a study tool that turns slides, PDFs and images into summaries, flashcards and practice quizzes."],
+  ["wisker", "Wisker", "Interactive learning for kids", "I’m building Wisker so kids can practice math by counting fruit and sharing chocolate. Parents and teachers will be able to subscribe with one seat per child."],
   ["Vitcola store", "Vitcola", "Interactive storefront", "I built a concept store where shoppers can shake a virtual can, scroll through three flavors and fill a fridge with 12-packs."],
   ["Camel House", "Camel House", "Interactive web design", "I turned a property listing into a room-by-room tour that unfolds as visitors scroll."],
 ] as const;
