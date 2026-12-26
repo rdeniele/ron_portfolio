@@ -12,6 +12,7 @@ import Viewer from "./Viewer";
 import d from "./developer.module.css";
 
 const selected = [
+  ["Run Thru", "Run Thru", "Browser rhythm game", "I rebuilt my first college game in JavaScript and Canvas. Pick a runner and punch, swing or kick to the beat. The music clock keeps every hit in sync, even on mute."],
   ["tambay", "Tambay", "Community app", "I built voice rooms, screen sharing and a shared music queue for friends across web, Android and Windows. Tambay reached 336 signups in its first three days."],
   ["betacode", "BetaCode", "AI coding agent", "I built a desktop app and CLI that edit code, run tests and show each change for review. Developers can connect a local model and keep their code on their machine."],
   ["wisker", "Wisker", "Interactive learning for kids", "I’m building Wisker so kids can practice math by counting fruit and sharing chocolate. Parents and teachers will be able to subscribe with one seat per child."],
@@ -52,7 +53,7 @@ export function Projects() {
             <small><span aria-hidden="true">{String(index + 1).padStart(2, "0")} / {String(selected.length).padStart(2, "0")}</span>{kind}</small>
             <h3>{name}</h3>
             <p>{copy}</p>
-            {url && <a href={url} target="_blank" rel="noreferrer">{project.liveUrl ? "Visit site" : project.links?.[0].label} <ArrowUpRight /></a>}
+            {url && <a href={url} target="_blank" rel="noreferrer">{project.category === "game development" ? "Play game" : project.liveUrl ? "Visit site" : project.links?.[0].label} <ArrowUpRight /></a>}
             {(title === "tambay" || title === "wisker") && <Link href={title === "tambay" ? "/blog/how-i-built-tambay" : "/blog/how-i-made-wisker"}>Read the story <ArrowUpRight /></Link>}
           </div>
         </article>;

@@ -77,7 +77,7 @@ export default function Viewer({ work }: { work: Work }) {
         <div className={s.actions}>
           {work.links?.map(link => <a key={link.href} href={link.href} target="_blank" rel="noreferrer">{link.label} ↗</a>)}
           {work.liveUrl && !work.links?.some(link => link.href === work.liveUrl) &&
-            <a href={work.liveUrl} target="_blank" rel="noreferrer">Visit site ↗</a>}
+            <a href={work.liveUrl} target="_blank" rel="noreferrer">{work.category === "game development" ? "Play game" : "Visit site"} ↗</a>}
         </div>
       </dialog>
     </>

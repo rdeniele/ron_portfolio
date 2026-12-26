@@ -395,6 +395,32 @@ export const works: Work[] = [
 
   // game development
   {
+    title: "Run Thru",
+    category: "game development",
+    role: "game developer",
+    description:
+      "In Airi’s Sunrise Relay, every song brings Airi closer to saving her campus relay team. I used my original Airi sketches as references for AI-generated artwork and gave each runner a different fighting style.",
+    liveUrl: "https://runthru-nine.vercel.app/",
+    technologies: ["JavaScript", "Canvas 2D"],
+    images: [
+      "title", "rhythm1", "superhold", "runners-v2", "strikes-v2", "shadow",
+      "snacks", "reactions", "victory", "defeat-v2", "menu",
+    ].map(file => `/portfolio/run-thru/${file}.webp`),
+    imageLabels: [
+      "Airi’s Sunrise Relay title screen",
+      "Mina takes on King Bun",
+      "Jun chains kicks on a Super Hold",
+      "Run cycles for Airi, Mina and Jun",
+      "Boxing, pickleball and taekwondo poses",
+      "Shadow attack animation frames",
+      "Food and obstacle sprites",
+      "Runner reactions",
+      "Victory portraits",
+      "Defeat portraits",
+      "Title screen illustration",
+    ],
+  },
+  {
     title: "habal-habal simulator",
     category: "game development",
     role: "game developer",
