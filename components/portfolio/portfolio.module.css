@@ -98,6 +98,7 @@
 .thumb video {position:absolute;inset:0;width:100%;height:100%}
 .preview:has(video) {height:auto}
 .preview video {display:block;width:min(100%,60dvh * 1.6);aspect-ratio:16/10;margin:auto;border-radius:5px}
+.preview video[data-gameplay] {width:min(100%,60dvh * 16 / 9);aspect-ratio:16/9}
 .thumb :is(img,video) {transition:transform .45s cubic-bezier(.2,.7,.25,1)}
 .thumb:hover :is(img,video) {transform:scale(1.05)}
 .screenPair {

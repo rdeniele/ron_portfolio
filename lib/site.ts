@@ -42,9 +42,9 @@ export type Work = {
   /** path under /public, e.g. /works/wisker.jpg */
   image?: string;
   mobilePreview?: string;
-  /** a muted scroll-through recording under /public; plays on the card, image is its poster */
+  /** Muted card preview and first gallery item. Uses image or the first still as its poster. */
   video?: string;
-  /** two or more images shown side by side instead of a single thumbnail */
+  /** Gallery stills in display order. */
   images?: string[];
   imageLabels?: string[];
   /** blur the thumbnail - for confidential client work */
@@ -401,6 +401,7 @@ export const works: Work[] = [
     description:
       "In Airi’s Sunrise Relay, every song brings Airi closer to saving her campus relay team. I used my original Airi sketches as references for AI-generated artwork and gave each runner a different fighting style.",
     liveUrl: "https://runthru-nine.vercel.app/",
+    video: "/portfolio/run-thru/gameplay.mp4",
     technologies: ["JavaScript", "Canvas 2D"],
     images: [
       "title", "rhythm1", "superhold", "runners-v2", "strikes-v2", "shadow",
